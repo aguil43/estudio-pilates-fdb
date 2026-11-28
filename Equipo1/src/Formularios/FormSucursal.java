@@ -58,19 +58,20 @@ public class FormSucursal extends javax.swing.JFrame {
         jLabel_Nombre = new javax.swing.JLabel();
         jTextField_Nombre = new javax.swing.JTextField();
         jLabel_Calle = new javax.swing.JLabel();
-        jButton_Crear = new javax.swing.JButton();
-        jButton_Modificar = new javax.swing.JButton();
-        jButton_Mostrar = new javax.swing.JButton();
-        jButton_Eliminar = new javax.swing.JButton();
+        jTextField_Calle = new javax.swing.JTextField();
         jLabel_Numero = new javax.swing.JLabel();
         jTextField_Numero = new javax.swing.JTextField();
         jLabel_Colonia = new javax.swing.JLabel();
         jTextField_Colonia = new javax.swing.JTextField();
-        jTextField_Calle = new javax.swing.JTextField();
         jLabel_cp = new javax.swing.JLabel();
         jTextField_cp = new javax.swing.JTextField();
         jLabel_Ciudad = new javax.swing.JLabel();
         jTextField_Ciudad = new javax.swing.JTextField();
+        jButton_Crear = new javax.swing.JButton();
+        jButton_Modificar = new javax.swing.JButton();
+        jButton_Mostrar = new javax.swing.JButton();
+        jButton_Eliminar = new javax.swing.JButton();
+        jButton_Aleatorios = new javax.swing.JButton();
         jButtonSiguiente = new javax.swing.JButton();
         jMenuBar = new javax.swing.JMenuBar();
         jMenuInicio = new javax.swing.JMenu();
@@ -167,33 +168,10 @@ public class FormSucursal extends javax.swing.JFrame {
         jLabel_Calle.setText("Calle:");
         jPanel_Propiedades.add(jLabel_Calle, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 10, -1, 30));
 
-        jButton_Crear.setBackground(new java.awt.Color(172, 115, 153));
-        jButton_Crear.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
-        jButton_Crear.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Crear.setText("Crear");
-        jButton_Crear.addActionListener(this::jButton_CrearActionPerformed);
-        jPanel_Propiedades.add(jButton_Crear, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 30, 260, 60));
-
-        jButton_Modificar.setBackground(new java.awt.Color(172, 115, 153));
-        jButton_Modificar.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
-        jButton_Modificar.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Modificar.setText("Modificar");
-        jButton_Modificar.addActionListener(this::jButton_ModificarActionPerformed);
-        jPanel_Propiedades.add(jButton_Modificar, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 30, 260, 60));
-
-        jButton_Mostrar.setBackground(new java.awt.Color(172, 115, 153));
-        jButton_Mostrar.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
-        jButton_Mostrar.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Mostrar.setText("Mostrar");
-        jButton_Mostrar.addActionListener(this::jButton_MostrarActionPerformed);
-        jPanel_Propiedades.add(jButton_Mostrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 30, 260, -1));
-
-        jButton_Eliminar.setBackground(new java.awt.Color(172, 115, 153));
-        jButton_Eliminar.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
-        jButton_Eliminar.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Eliminar.setText("Eliminar");
-        jButton_Eliminar.addActionListener(this::jButton_EliminarActionPerformed);
-        jPanel_Propiedades.add(jButton_Eliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 30, 260, 60));
+        jTextField_Calle.setBackground(new java.awt.Color(194, 141, 177));
+        jTextField_Calle.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
+        jTextField_Calle.setForeground(new java.awt.Color(51, 51, 51));
+        jPanel_Propiedades.add(jTextField_Calle, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 10, 120, -1));
 
         jLabel_Numero.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
         jLabel_Numero.setForeground(new java.awt.Color(0, 0, 0));
@@ -215,11 +193,6 @@ public class FormSucursal extends javax.swing.JFrame {
         jTextField_Colonia.setForeground(new java.awt.Color(51, 51, 51));
         jPanel_Propiedades.add(jTextField_Colonia, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 50, 120, -1));
 
-        jTextField_Calle.setBackground(new java.awt.Color(194, 141, 177));
-        jTextField_Calle.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_Calle.setForeground(new java.awt.Color(51, 51, 51));
-        jPanel_Propiedades.add(jTextField_Calle, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 10, 120, -1));
-
         jLabel_cp.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
         jLabel_cp.setForeground(new java.awt.Color(0, 0, 0));
         jLabel_cp.setText("Código postal:");
@@ -239,6 +212,41 @@ public class FormSucursal extends javax.swing.JFrame {
         jTextField_Ciudad.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
         jTextField_Ciudad.setForeground(new java.awt.Color(51, 51, 51));
         jPanel_Propiedades.add(jTextField_Ciudad, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 90, 120, -1));
+
+        jButton_Crear.setBackground(new java.awt.Color(167, 95, 144));
+        jButton_Crear.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        jButton_Crear.setForeground(new java.awt.Color(255, 255, 255));
+        jButton_Crear.setText("Crear");
+        jButton_Crear.addActionListener(this::jButton_CrearActionPerformed);
+        jPanel_Propiedades.add(jButton_Crear, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 30, 220, 60));
+
+        jButton_Modificar.setBackground(new java.awt.Color(172, 115, 153));
+        jButton_Modificar.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        jButton_Modificar.setForeground(new java.awt.Color(255, 255, 255));
+        jButton_Modificar.setText("Modificar");
+        jButton_Modificar.addActionListener(this::jButton_ModificarActionPerformed);
+        jPanel_Propiedades.add(jButton_Modificar, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 30, 220, 60));
+
+        jButton_Mostrar.setBackground(new java.awt.Color(172, 115, 153));
+        jButton_Mostrar.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        jButton_Mostrar.setForeground(new java.awt.Color(255, 255, 255));
+        jButton_Mostrar.setText("Mostrar");
+        jButton_Mostrar.addActionListener(this::jButton_MostrarActionPerformed);
+        jPanel_Propiedades.add(jButton_Mostrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 30, 220, -1));
+
+        jButton_Eliminar.setBackground(new java.awt.Color(172, 115, 153));
+        jButton_Eliminar.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        jButton_Eliminar.setForeground(new java.awt.Color(255, 255, 255));
+        jButton_Eliminar.setText("Eliminar");
+        jButton_Eliminar.addActionListener(this::jButton_EliminarActionPerformed);
+        jPanel_Propiedades.add(jButton_Eliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 30, 220, 60));
+
+        jButton_Aleatorios.setBackground(new java.awt.Color(217, 180, 205));
+        jButton_Aleatorios.setForeground(new java.awt.Color(212, 167, 212));
+        jButton_Aleatorios.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/BotonAleatorio.png"))); // NOI18N
+        jButton_Aleatorios.setOpaque(true);
+        jButton_Aleatorios.addActionListener(this::jButton_AleatoriosActionPerformed);
+        jPanel_Propiedades.add(jButton_Aleatorios, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 30, 50, 60));
 
         jPanel1.add(jPanel_Propiedades, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 450, 1000, 120));
 
@@ -344,9 +352,9 @@ public class FormSucursal extends javax.swing.JFrame {
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String nombre = jTextField_Nombre.getText();
         String calle = jTextField_Calle.getText();
-        int num = Integer.parseInt(this.jTextField_Numero.getText());
+        String num = jTextField_Numero.getText();
         String colonia = jTextField_Colonia.getText();
-        int cp = Integer.parseInt(this.jTextField_cp.getText());
+        String cp = jTextField_cp.getText();
         String cd = jTextField_Ciudad.getText();
     }//GEN-LAST:event_jButton_ModificarActionPerformed
 
@@ -403,6 +411,7 @@ public class FormSucursal extends javax.swing.JFrame {
         jButton_Mostrar.setVisible(false);
         jButton_Crear.setVisible(true);
         jComboBox_Id.setVisible(false);
+        jTextField_Id.setVisible(true);
     }//GEN-LAST:event_jMenuItemInsertarActionPerformed
 
     private void jMenuItemModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemModificarActionPerformed
@@ -446,6 +455,10 @@ public class FormSucursal extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_jMenuItemRegresarActionPerformed
 
+    private void jButton_AleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_AleatoriosActionPerformed
+        // Botón de aleatorios
+    }//GEN-LAST:event_jButton_AleatoriosActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -457,6 +470,7 @@ public class FormSucursal extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonSiguiente;
+    private javax.swing.JButton jButton_Aleatorios;
     private javax.swing.JButton jButton_Crear;
     private javax.swing.JButton jButton_Eliminar;
     private javax.swing.JButton jButton_Modificar;
