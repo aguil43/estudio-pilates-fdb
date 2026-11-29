@@ -37,7 +37,6 @@ public class FormMenu extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel_Logo = new javax.swing.JLabel();
         jLabel_Titulo = new javax.swing.JLabel();
-        jLabel_Fondo1 = new javax.swing.JLabel();
         jLabel_Select = new javax.swing.JLabel();
         jButton_Membresia = new javax.swing.JButton();
         jLabel_Fondo2 = new javax.swing.JLabel();
@@ -51,7 +50,6 @@ public class FormMenu extends javax.swing.JFrame {
         jLabel_Fondo6 = new javax.swing.JLabel();
         jButton_Cliente = new javax.swing.JButton();
         jLabel_Fondo7 = new javax.swing.JLabel();
-        jLabel_Fondo8 = new javax.swing.JLabel();
         jButton_Instructor = new javax.swing.JButton();
         jLabel_Fondo9 = new javax.swing.JLabel();
         jButton_Recepcionista = new javax.swing.JButton();
@@ -88,9 +86,6 @@ public class FormMenu extends javax.swing.JFrame {
         jLabel_Titulo.setText("Estudio de Pilates");
         jPanel1.add(jLabel_Titulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 50, -1, 65));
 
-        jLabel_Fondo1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 190, -1, 60));
-
         jLabel_Select.setFont(new java.awt.Font("High Tower Text", 2, 24)); // NOI18N
         jLabel_Select.setForeground(new java.awt.Color(0, 0, 0));
         jLabel_Select.setText("Seleccione la tabla a la que quiera ingresar:");
@@ -101,163 +96,160 @@ public class FormMenu extends javax.swing.JFrame {
         jButton_Membresia.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Membresia.setText("MEMBRESIA");
         jButton_Membresia.addActionListener(this::jButton_MembresiaActionPerformed);
-        jPanel1.add(jButton_Membresia, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 200, 140, 40));
+        jPanel1.add(jButton_Membresia, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 190, 140, 40));
 
         jLabel_Fondo2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo2, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 190, -1, 60));
+        jPanel1.add(jLabel_Fondo2, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 180, -1, 60));
 
         jButton_Sucursal.setBackground(new java.awt.Color(167, 95, 144));
         jButton_Sucursal.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 18)); // NOI18N
         jButton_Sucursal.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Sucursal.setText("SUCURSAL");
         jButton_Sucursal.addActionListener(this::jButton_SucursalActionPerformed);
-        jPanel1.add(jButton_Sucursal, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 200, 140, 40));
+        jPanel1.add(jButton_Sucursal, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 190, 140, 40));
 
         jLabel_Fondo3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo3, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 190, -1, 60));
+        jPanel1.add(jLabel_Fondo3, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 180, -1, 60));
 
         jButton_Maquina.setBackground(new java.awt.Color(167, 95, 144));
         jButton_Maquina.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 18)); // NOI18N
         jButton_Maquina.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Maquina.setText("MAQUINA");
         jButton_Maquina.addActionListener(this::jButton_MaquinaActionPerformed);
-        jPanel1.add(jButton_Maquina, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 200, 140, 40));
+        jPanel1.add(jButton_Maquina, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 190, 140, 40));
 
         jLabel_Fondo4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo4, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 190, -1, 60));
+        jPanel1.add(jLabel_Fondo4, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 180, -1, 60));
 
         jButton_Clase.setBackground(new java.awt.Color(167, 95, 144));
         jButton_Clase.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 18)); // NOI18N
         jButton_Clase.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Clase.setText("CLASE");
         jButton_Clase.addActionListener(this::jButton_ClaseActionPerformed);
-        jPanel1.add(jButton_Clase, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 270, 140, 40));
+        jPanel1.add(jButton_Clase, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 190, 140, 40));
 
         jLabel_Fondo5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo5, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 260, -1, 60));
+        jPanel1.add(jLabel_Fondo5, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 180, -1, 60));
 
         jButton_Certificacion.setBackground(new java.awt.Color(167, 95, 144));
         jButton_Certificacion.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 14)); // NOI18N
         jButton_Certificacion.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Certificacion.setText("CERTIFICACIÓN");
         jButton_Certificacion.addActionListener(this::jButton_CertificacionActionPerformed);
-        jPanel1.add(jButton_Certificacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 270, 140, 40));
+        jPanel1.add(jButton_Certificacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 270, 140, 40));
 
         jLabel_Fondo6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo6, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 260, -1, 60));
+        jPanel1.add(jLabel_Fondo6, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 260, -1, 60));
 
         jButton_Cliente.setBackground(new java.awt.Color(167, 95, 144));
         jButton_Cliente.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 18)); // NOI18N
         jButton_Cliente.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Cliente.setText("CLIENTE");
         jButton_Cliente.addActionListener(this::jButton_ClienteActionPerformed);
-        jPanel1.add(jButton_Cliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 270, 140, 40));
+        jPanel1.add(jButton_Cliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 270, 140, 40));
 
         jLabel_Fondo7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo7, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 260, -1, 60));
-
-        jLabel_Fondo8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo8, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 260, -1, 60));
+        jPanel1.add(jLabel_Fondo7, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 260, -1, 60));
 
         jButton_Instructor.setBackground(new java.awt.Color(167, 95, 144));
         jButton_Instructor.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 18)); // NOI18N
         jButton_Instructor.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Instructor.setText("INSTRUCTOR");
         jButton_Instructor.addActionListener(this::jButton_InstructorActionPerformed);
-        jPanel1.add(jButton_Instructor, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 340, 140, 40));
+        jPanel1.add(jButton_Instructor, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 270, 140, 40));
 
         jLabel_Fondo9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo9, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 330, -1, 60));
+        jPanel1.add(jLabel_Fondo9, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 260, -1, 60));
 
         jButton_Recepcionista.setBackground(new java.awt.Color(167, 95, 144));
         jButton_Recepcionista.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 14)); // NOI18N
         jButton_Recepcionista.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Recepcionista.setText("RECEPCIONISTA");
         jButton_Recepcionista.addActionListener(this::jButton_RecepcionistaActionPerformed);
-        jPanel1.add(jButton_Recepcionista, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 340, 140, 40));
+        jPanel1.add(jButton_Recepcionista, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 270, 140, 40));
 
         jLabel_Fondo10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo10, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 330, -1, 60));
+        jPanel1.add(jLabel_Fondo10, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 260, -1, 60));
 
         jButton_Historial.setBackground(new java.awt.Color(167, 95, 144));
         jButton_Historial.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 16)); // NOI18N
         jButton_Historial.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Historial.setText("HIST_MEDICO");
         jButton_Historial.addActionListener(this::jButton_HistorialActionPerformed);
-        jPanel1.add(jButton_Historial, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 340, 140, 40));
+        jPanel1.add(jButton_Historial, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 350, 140, 40));
 
         jLabel_Fondo11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo11, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 330, -1, 60));
+        jPanel1.add(jLabel_Fondo11, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 340, -1, 60));
 
         jButton_Visita.setBackground(new java.awt.Color(167, 95, 144));
         jButton_Visita.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 18)); // NOI18N
         jButton_Visita.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Visita.setText("VISITA");
         jButton_Visita.addActionListener(this::jButton_VisitaActionPerformed);
-        jPanel1.add(jButton_Visita, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 340, 140, 40));
+        jPanel1.add(jButton_Visita, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 350, 140, 40));
 
         jLabel_Fondo12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo12, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 330, -1, 60));
+        jPanel1.add(jLabel_Fondo12, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 340, -1, 60));
 
         jButton_Reservacion.setBackground(new java.awt.Color(167, 95, 144));
         jButton_Reservacion.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 16)); // NOI18N
         jButton_Reservacion.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Reservacion.setText("RESERVACIÓN");
         jButton_Reservacion.addActionListener(this::jButton_ReservacionActionPerformed);
-        jPanel1.add(jButton_Reservacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 410, 140, 40));
+        jPanel1.add(jButton_Reservacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 350, 140, 40));
 
         jLabel_Fondo13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo13, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 400, -1, 60));
+        jPanel1.add(jLabel_Fondo13, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 340, -1, 60));
 
         jButton_Sala.setBackground(new java.awt.Color(167, 95, 144));
         jButton_Sala.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 18)); // NOI18N
         jButton_Sala.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Sala.setText("SALA");
         jButton_Sala.addActionListener(this::jButton_SalaActionPerformed);
-        jPanel1.add(jButton_Sala, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 410, 140, 40));
+        jPanel1.add(jButton_Sala, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 350, 140, 40));
 
         jLabel_Fondo14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo14, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 400, -1, 60));
+        jPanel1.add(jLabel_Fondo14, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 340, -1, 60));
 
         jButton_Mtto.setBackground(new java.awt.Color(167, 95, 144));
         jButton_Mtto.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 18)); // NOI18N
         jButton_Mtto.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Mtto.setText("MTTO");
         jButton_Mtto.addActionListener(this::jButton_MttoActionPerformed);
-        jPanel1.add(jButton_Mtto, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 410, 140, 40));
+        jPanel1.add(jButton_Mtto, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 430, 140, 40));
 
         jLabel_Fondo15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo15, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 400, -1, 60));
+        jPanel1.add(jLabel_Fondo15, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 420, -1, 60));
 
         jButton_Playlist.setBackground(new java.awt.Color(167, 95, 144));
         jButton_Playlist.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 18)); // NOI18N
         jButton_Playlist.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Playlist.setText("PLAYLIST");
         jButton_Playlist.addActionListener(this::jButton_PlaylistActionPerformed);
-        jPanel1.add(jButton_Playlist, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 410, 140, 40));
+        jPanel1.add(jButton_Playlist, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 430, 140, 40));
 
         jLabel_Fondo16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo16, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 400, -1, 60));
+        jPanel1.add(jLabel_Fondo16, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 420, -1, 60));
 
         jButton_Sesion.setBackground(new java.awt.Color(167, 95, 144));
         jButton_Sesion.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 18)); // NOI18N
         jButton_Sesion.setForeground(new java.awt.Color(255, 255, 255));
         jButton_Sesion.setText("SESIÓN");
         jButton_Sesion.addActionListener(this::jButton_SesionActionPerformed);
-        jPanel1.add(jButton_Sesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 480, 140, 40));
+        jPanel1.add(jButton_Sesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 430, 140, 40));
 
         jLabel_Fondo17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo17, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 470, -1, 60));
+        jPanel1.add(jLabel_Fondo17, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 420, -1, 60));
 
         jButtonCerrar.setBackground(new java.awt.Color(167, 95, 144));
         jButtonCerrar.setFont(new java.awt.Font("Berlin Sans FB", 1, 18)); // NOI18N
         jButtonCerrar.setForeground(new java.awt.Color(255, 255, 255));
         jButtonCerrar.setText("CERRAR");
         jButtonCerrar.addActionListener(this::jButtonCerrarActionPerformed);
-        jPanel1.add(jButtonCerrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 480, 140, 40));
+        jPanel1.add(jButtonCerrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 430, 140, 40));
 
         jLabel_Fondo18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/Boton.png"))); // NOI18N
-        jPanel1.add(jLabel_Fondo18, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 470, -1, 60));
+        jPanel1.add(jLabel_Fondo18, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 420, -1, 60));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 888, 570));
 
@@ -398,7 +390,6 @@ public class FormMenu extends javax.swing.JFrame {
     private javax.swing.JButton jButton_Sesion;
     private javax.swing.JButton jButton_Sucursal;
     private javax.swing.JButton jButton_Visita;
-    private javax.swing.JLabel jLabel_Fondo1;
     private javax.swing.JLabel jLabel_Fondo10;
     private javax.swing.JLabel jLabel_Fondo11;
     private javax.swing.JLabel jLabel_Fondo12;
@@ -414,7 +405,6 @@ public class FormMenu extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel_Fondo5;
     private javax.swing.JLabel jLabel_Fondo6;
     private javax.swing.JLabel jLabel_Fondo7;
-    private javax.swing.JLabel jLabel_Fondo8;
     private javax.swing.JLabel jLabel_Fondo9;
     private javax.swing.JLabel jLabel_Logo;
     private javax.swing.JLabel jLabel_Select;
