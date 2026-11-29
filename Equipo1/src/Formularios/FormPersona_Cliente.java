@@ -4,6 +4,7 @@
  */
 package Formularios;
 
+import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.JOptionPane;
 
 /**
@@ -21,6 +22,22 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
     public FormPersona_Cliente() {
         initComponents();
 
+        //DATOS PERSONALES
+        this.jTextField_Id.putClientProperty("JTextField.placeholderText", "Ej:   #####");
+        this.jTextField_Nombre1.putClientProperty("JTextField.placeholderText", "Ej:   Sofia");
+        this.jTextField_Nombre2.putClientProperty("JTextField.placeholderText", "Ej:   Valentina");
+        this.jTextField_ApPat.putClientProperty("JTextField.placeholderText", "Ej:   Mendoza");
+        this.jTextField_ApMat.putClientProperty("JTextField.placeholderText", "Ej:   Ríos");
+        this.jTextField_FechaNac.putClientProperty("JTextField.placeholderText", "Ej:   AAAA-MM-DD");
+        
+        //DATOS ADICIONALES
+        this.jTextField_FechaRegistro.putClientProperty("JTextField.placeholderText", "Ej:   AAAA-MM-DD");
+        this.jTextField_Duracion.putClientProperty("JTextField.placeholderText", "Ej:   ### (Horas)");
+        this.jTextField_FechaAdq.putClientProperty("JTextField.placeholderText", "Ej:   AAAA-MM-DD");
+        this.jTextField_Telefono1.putClientProperty("JTextField.placeholderText", "Ej:   +52 871 123 4567");
+        this.jTextField_Telefono2.putClientProperty("JTextField.placeholderText", "Ej:   +52 871 123 4567");
+        this.jTextField_Telefono3.putClientProperty("JTextField.placeholderText", "Ej:   +52 871 123 4567");
+        
         jPanelDatosPersonales.addMouseListener(new java.awt.event.MouseAdapter() {});
         jPanelDatosPersonales.setVisible(false);
         jPanelDatosAdicionales.addMouseListener(new java.awt.event.MouseAdapter() {});
@@ -35,13 +52,13 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         this.jTextField_Telefono2.setVisible(false);
         this.jButton_MasTelefonos1.setVisible(false);
         this.jTextField_Telefono3.setVisible(false);
+        this.jComboBox_Id.setSelectedIndex(-1);
+        this.jComboBox_IdSesion.setSelectedIndex(-1);
         jComboBox_IdMembresia.setSelectedIndex(-1);
         jComboBox_IdReferente.setSelectedIndex(-1);
         jComboBox_IdClase.setSelectedIndex(-1);
         this.pack();
         this.setLocationRelativeTo(null);
-
-        
     }
 
     /**
@@ -62,6 +79,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel_Id = new javax.swing.JLabel();
         jTextField_Id = new javax.swing.JTextField();
+        jComboBox_Id = new javax.swing.JComboBox<>();
         jLabel_Nombre1 = new javax.swing.JLabel();
         jTextField_Nombre1 = new javax.swing.JTextField();
         jLabel_Nombre2 = new javax.swing.JLabel();
@@ -98,8 +116,14 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jButton_MasTelefonos1 = new javax.swing.JButton();
         jButton_Aleatorios2 = new javax.swing.JButton();
         jButton_Guardar = new javax.swing.JButton();
+        jButton_Actualizar = new javax.swing.JButton();
+        jButton_Mostrar = new javax.swing.JButton();
+        jButton_Eliminar = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable = new javax.swing.JTable();
+        jPanel = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
         jMenuBar = new javax.swing.JMenuBar();
         jMenuInicio = new javax.swing.JMenu();
         jMenuItemRegresar = new javax.swing.JMenuItem();
@@ -119,21 +143,21 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel_Logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/logoMar.png"))); // NOI18N
-        jPanel1.add(jLabel_Logo, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 10, -1, 100));
+        jPanel1.add(jLabel_Logo, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 20, 110, 110));
 
-        jLabel_Titulo.setFont(new java.awt.Font("Script MT Bold", 3, 75)); // NOI18N
+        jLabel_Titulo.setFont(new java.awt.Font("Script MT Bold", 3, 100)); // NOI18N
         jLabel_Titulo.setForeground(new java.awt.Color(183, 53, 150));
         jLabel_Titulo.setText("Cliente");
-        jPanel1.add(jLabel_Titulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 40, 220, 60));
+        jPanel1.add(jLabel_Titulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 40, 330, 80));
 
         jButtonSiguiente.setBackground(new java.awt.Color(253, 195, 253));
         jButtonSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/next.png"))); // NOI18N
         jButtonSiguiente.addActionListener(this::jButtonSiguienteActionPerformed);
-        jPanel1.add(jButtonSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(1240, 580, -1, 70));
+        jPanel1.add(jButtonSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(1330, 590, 60, 50));
 
         jLayeredPaneDatos.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanelDatosPersonales.setBackground(new java.awt.Color(234, 189, 211));
+        jPanelDatosPersonales.setBackground(new java.awt.Color(233, 191, 220));
         jPanelDatosPersonales.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setFont(new java.awt.Font("Cooper Black", 3, 24)); // NOI18N
@@ -148,8 +172,14 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 
         jTextField_Id.setBackground(new java.awt.Color(197, 143, 180));
         jTextField_Id.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_Id.setForeground(new java.awt.Color(51, 51, 51));
+        jTextField_Id.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosPersonales.add(jTextField_Id, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 150, 210, -1));
+
+        jComboBox_Id.setBackground(new java.awt.Color(197, 143, 180));
+        jComboBox_Id.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
+        jComboBox_Id.setForeground(new java.awt.Color(255, 255, 255));
+        jComboBox_Id.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jPanelDatosPersonales.add(jComboBox_Id, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 150, 210, -1));
 
         jLabel_Nombre1.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
         jLabel_Nombre1.setForeground(new java.awt.Color(0, 0, 0));
@@ -158,7 +188,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 
         jTextField_Nombre1.setBackground(new java.awt.Color(197, 143, 180));
         jTextField_Nombre1.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_Nombre1.setForeground(new java.awt.Color(51, 51, 51));
+        jTextField_Nombre1.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosPersonales.add(jTextField_Nombre1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 220, 210, -1));
 
         jLabel_Nombre2.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -168,7 +198,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 
         jTextField_Nombre2.setBackground(new java.awt.Color(197, 143, 180));
         jTextField_Nombre2.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_Nombre2.setForeground(new java.awt.Color(51, 51, 51));
+        jTextField_Nombre2.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosPersonales.add(jTextField_Nombre2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 290, 210, -1));
 
         jLabel_ApPat.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -178,7 +208,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 
         jTextField_ApPat.setBackground(new java.awt.Color(197, 143, 180));
         jTextField_ApPat.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_ApPat.setForeground(new java.awt.Color(51, 51, 51));
+        jTextField_ApPat.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosPersonales.add(jTextField_ApPat, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 360, 210, -1));
 
         jLabel_ApMat.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -188,7 +218,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 
         jTextField_ApMat.setBackground(new java.awt.Color(197, 143, 180));
         jTextField_ApMat.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_ApMat.setForeground(new java.awt.Color(51, 51, 51));
+        jTextField_ApMat.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosPersonales.add(jTextField_ApMat, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 430, 210, -1));
 
         jLabel_FechaNac.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -198,7 +228,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 
         jTextField_FechaNac.setBackground(new java.awt.Color(197, 143, 180));
         jTextField_FechaNac.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_FechaNac.setForeground(new java.awt.Color(51, 51, 51));
+        jTextField_FechaNac.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosPersonales.add(jTextField_FechaNac, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 500, 210, -1));
 
         jButton_Siguiente.setBackground(new java.awt.Color(196, 137, 177));
@@ -215,9 +245,9 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jButton_Aleatorios1.addActionListener(this::jButton_Aleatorios1ActionPerformed);
         jPanelDatosPersonales.add(jButton_Aleatorios1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 590, 50, 50));
 
-        jLayeredPaneDatos.add(jPanelDatosPersonales, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 260, 680));
+        jLayeredPaneDatos.add(jPanelDatosPersonales, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 260, 700));
 
-        jPanelDatosAdicionales.setBackground(new java.awt.Color(234, 189, 211));
+        jPanelDatosAdicionales.setBackground(new java.awt.Color(233, 191, 220));
         jPanelDatosAdicionales.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel2.setFont(new java.awt.Font("Cooper Black", 3, 24)); // NOI18N
@@ -232,7 +262,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 
         jTextField_FechaRegistro.setBackground(new java.awt.Color(197, 143, 180));
         jTextField_FechaRegistro.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_FechaRegistro.setForeground(new java.awt.Color(51, 51, 51));
+        jTextField_FechaRegistro.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosAdicionales.add(jTextField_FechaRegistro, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 90, 210, -1));
 
         jLabel_idMembresia.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -241,6 +271,8 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jPanelDatosAdicionales.add(jLabel_idMembresia, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 120, -1, 30));
 
         jComboBox_IdMembresia.setBackground(new java.awt.Color(197, 143, 180));
+        jComboBox_IdMembresia.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
+        jComboBox_IdMembresia.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosAdicionales.add(jComboBox_IdMembresia, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 150, 210, 31));
 
         jLabel_Duracion.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -250,7 +282,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 
         jTextField_Duracion.setBackground(new java.awt.Color(197, 143, 180));
         jTextField_Duracion.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_Duracion.setForeground(new java.awt.Color(51, 51, 51));
+        jTextField_Duracion.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosAdicionales.add(jTextField_Duracion, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 210, 210, -1));
 
         jLabel_FechaAdq.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -260,7 +292,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 
         jTextField_FechaAdq.setBackground(new java.awt.Color(197, 143, 180));
         jTextField_FechaAdq.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_FechaAdq.setForeground(new java.awt.Color(51, 51, 51));
+        jTextField_FechaAdq.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosAdicionales.add(jTextField_FechaAdq, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 270, 210, -1));
 
         jLabel_IdReferente.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -269,27 +301,28 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jPanelDatosAdicionales.add(jLabel_IdReferente, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 300, -1, 30));
 
         jComboBox_IdReferente.setBackground(new java.awt.Color(197, 143, 180));
+        jComboBox_IdReferente.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
+        jComboBox_IdReferente.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosAdicionales.add(jComboBox_IdReferente, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 330, 210, 31));
 
         jLabel_Telefono.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
         jLabel_Telefono.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel_Telefono.setText("Telefóno/s:");
+        jLabel_Telefono.setText("Teléfono/s:");
         jPanelDatosAdicionales.add(jLabel_Telefono, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 480, -1, 30));
 
         jTextField_Telefono1.setBackground(new java.awt.Color(197, 143, 180));
         jTextField_Telefono1.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_Telefono1.setForeground(new java.awt.Color(51, 51, 51));
+        jTextField_Telefono1.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosAdicionales.add(jTextField_Telefono1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 510, 170, -1));
 
         jTextField_Telefono2.setBackground(new java.awt.Color(197, 143, 180));
         jTextField_Telefono2.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_Telefono2.setForeground(new java.awt.Color(51, 51, 51));
-        jTextField_Telefono2.addActionListener(this::jTextField_Telefono2ActionPerformed);
+        jTextField_Telefono2.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosAdicionales.add(jTextField_Telefono2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 540, 170, -1));
 
         jTextField_Telefono3.setBackground(new java.awt.Color(197, 143, 180));
         jTextField_Telefono3.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_Telefono3.setForeground(new java.awt.Color(51, 51, 51));
+        jTextField_Telefono3.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosAdicionales.add(jTextField_Telefono3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 570, 170, -1));
 
         jLabel_IdClase.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -298,6 +331,8 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jPanelDatosAdicionales.add(jLabel_IdClase, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 360, -1, 30));
 
         jComboBox_IdClase.setBackground(new java.awt.Color(197, 143, 180));
+        jComboBox_IdClase.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
+        jComboBox_IdClase.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosAdicionales.add(jComboBox_IdClase, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 390, 210, 31));
 
         jLabel_IdSesion.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -306,6 +341,8 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jPanelDatosAdicionales.add(jLabel_IdSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 420, -1, 30));
 
         jComboBox_IdSesion.setBackground(new java.awt.Color(197, 143, 180));
+        jComboBox_IdSesion.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
+        jComboBox_IdSesion.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosAdicionales.add(jComboBox_IdSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 450, 210, 31));
 
         jButton_MasTelefonos.setBackground(new java.awt.Color(196, 137, 177));
@@ -335,13 +372,37 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jButton_Guardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/3.png"))); // NOI18N
         jButton_Guardar.setText("Guardar");
         jButton_Guardar.addActionListener(this::jButton_GuardarActionPerformed);
-        jPanelDatosAdicionales.add(jButton_Guardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 620, 140, -1));
+        jPanelDatosAdicionales.add(jButton_Guardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 620, 150, -1));
 
-        jLayeredPaneDatos.add(jPanelDatosAdicionales, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 260, 680));
+        jButton_Actualizar.setBackground(new java.awt.Color(196, 137, 177));
+        jButton_Actualizar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
+        jButton_Actualizar.setForeground(new java.awt.Color(255, 255, 255));
+        jButton_Actualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/4.png"))); // NOI18N
+        jButton_Actualizar.setText("Actualizar");
+        jButton_Actualizar.addActionListener(this::jButton_ActualizarActionPerformed);
+        jPanelDatosAdicionales.add(jButton_Actualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 620, 150, -1));
 
-        jPanel1.add(jLayeredPaneDatos, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 260, 680));
+        jButton_Mostrar.setBackground(new java.awt.Color(196, 137, 177));
+        jButton_Mostrar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
+        jButton_Mostrar.setForeground(new java.awt.Color(255, 255, 255));
+        jButton_Mostrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/5.png"))); // NOI18N
+        jButton_Mostrar.setText("Mostrar");
+        jButton_Mostrar.addActionListener(this::jButton_MostrarActionPerformed);
+        jPanelDatosAdicionales.add(jButton_Mostrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 620, 150, -1));
 
-        jTable.setBackground(new java.awt.Color(234, 189, 211));
+        jButton_Eliminar.setBackground(new java.awt.Color(196, 137, 177));
+        jButton_Eliminar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
+        jButton_Eliminar.setForeground(new java.awt.Color(255, 255, 255));
+        jButton_Eliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/6.png"))); // NOI18N
+        jButton_Eliminar.setText("Eliminar");
+        jButton_Eliminar.addActionListener(this::jButton_EliminarActionPerformed);
+        jPanelDatosAdicionales.add(jButton_Eliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 620, 150, -1));
+
+        jLayeredPaneDatos.add(jPanelDatosAdicionales, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 260, 700));
+
+        jPanel1.add(jLayeredPaneDatos, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 260, 700));
+
+        jTable.setBackground(new java.awt.Color(236, 202, 218));
         jTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -368,11 +429,27 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
             jTable.getColumnModel().getColumn(13).setPreferredWidth(25);
         }
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 120, 1380, -1));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 150, 1390, -1));
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1410, 680));
+        jPanel.setBackground(new java.awt.Color(224, 186, 212));
+        jPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jMenuBar.setBackground(new java.awt.Color(200, 128, 177));
+        jLabel3.setBackground(new java.awt.Color(204, 204, 204));
+        jLabel3.setFont(new java.awt.Font("High Tower Text", 0, 16)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(102, 0, 51));
+        jLabel3.setText("Estudio de Pilates");
+        jPanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(639, 5, -1, -1));
+
+        jLabel4.setFont(new java.awt.Font("High Tower Text", 0, 16)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(102, 0, 51));
+        jLabel4.setText("Dulce María Ayala Ortega & Pedro Alejandro Garza Águilar");
+        jPanel.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 20, -1, -1));
+
+        jPanel1.add(jPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 660, 1410, 40));
+
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1410, -1));
+
+        jMenuBar.setBackground(new java.awt.Color(216, 166, 200));
         jMenuBar.setForeground(new java.awt.Color(255, 255, 255));
         jMenuBar.setFont(new java.awt.Font("Rockwell Condensed", 3, 24)); // NOI18N
         jMenuBar.setOpaque(true);
@@ -469,26 +546,67 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
     }//GEN-LAST:event_jMenuItemCerrarActionPerformed
 
     private void jMenuItemInsertarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemInsertarActionPerformed
+        limpiarCampos();
+        
         jPanelDatosPersonales.setVisible(true);
+        jPanelDatosAdicionales.setVisible(false);
+        jComboBox_Id.setVisible(false);
+        jTextField_Id.setVisible(true);
+        jButton_Guardar.setVisible(true);
+        jButton_Actualizar.setVisible(false);
+        jButton_Mostrar.setVisible(false);
+        jButton_Eliminar.setVisible(false);
     }//GEN-LAST:event_jMenuItemInsertarActionPerformed
 
     private void jMenuItemModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemModificarActionPerformed
+        limpiarCampos();
         
+        jPanelDatosPersonales.setVisible(true);
+        jPanelDatosAdicionales.setVisible(false);
+        jTextField_Id.setVisible(false);
+        jComboBox_Id.setVisible(true);
+        jButton_Guardar.setVisible(false);
+        jButton_Actualizar.setVisible(true);
+        jButton_Mostrar.setVisible(false);
+        jButton_Eliminar.setVisible(false);
     }//GEN-LAST:event_jMenuItemModificarActionPerformed
 
     private void jMenuItemMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarActionPerformed
+        limpiarCampos();
         
+        jPanelDatosPersonales.setVisible(true);
+        jPanelDatosAdicionales.setVisible(false);
+        jTextField_Id.setVisible(false);
+        jComboBox_Id.setVisible(true);
+        jButton_Guardar.setVisible(false);
+        jButton_Actualizar.setVisible(false);
+        jButton_Mostrar.setVisible(true);
+        jButton_Eliminar.setVisible(false);
     }//GEN-LAST:event_jMenuItemMostrarActionPerformed
 
     private void jMenuItemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemEliminarActionPerformed
+        limpiarCampos();
         
+        jPanelDatosPersonales.setVisible(true);
+        jPanelDatosAdicionales.setVisible(false);
+        jTextField_Id.setVisible(false);
+        jComboBox_Id.setVisible(true);
+        jButton_Guardar.setVisible(false);
+        jButton_Actualizar.setVisible(false);
+        jButton_Mostrar.setVisible(false);
+        jButton_Eliminar.setVisible(true);
     }//GEN-LAST:event_jMenuItemEliminarActionPerformed
 
     private void jMenuItemMostrarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarTodoActionPerformed
-        
+        limpiarCampos();
+        jPanelDatosPersonales.setVisible(false);
+        jPanelDatosAdicionales.setVisible(false);
+        //Mostrar todos los registros
     }//GEN-LAST:event_jMenuItemMostrarTodoActionPerformed
 
     private void jButtonSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSiguienteActionPerformed
+        FormPersona_Instructor instructor = new FormPersona_Instructor();
+        instructor.setVisible(true);
         
         this.dispose();
     }//GEN-LAST:event_jButtonSiguienteActionPerformed
@@ -499,13 +617,6 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 
     private void jButton_SiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_SiguienteActionPerformed
         //Se guardan los datos de la tabla de persona
-        int id = Integer.parseInt(this.jTextField_Id.getText());
-        String primNombre = this.jTextField_Nombre1.getText();
-        String segNombre = this.jTextField_Nombre2.getText();
-        String apPat = this.jTextField_ApPat.getText();
-        String apMat = this.jTextField_ApMat.getText();
-        String fechaNac = this.jTextField_FechaNac.getText();
-        
         jPanelDatosPersonales.setVisible(false);
         jPanelDatosAdicionales.setVisible(true);
     }//GEN-LAST:event_jButton_SiguienteActionPerformed
@@ -524,6 +635,13 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_MasTelefonos1ActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
+        // Se guardan los datos de persona
+        int id = Integer.parseInt(this.jTextField_Id.getText());
+        String primNombre = this.jTextField_Nombre1.getText();
+        String segNombre = this.jTextField_Nombre2.getText();
+        String apPat = this.jTextField_ApPat.getText();
+        String apMat = this.jTextField_ApMat.getText();
+        String fechaNac = this.jTextField_FechaNac.getText();
         // Se guardan los elementos de la tabla Cliente, el multivaluado telefono y la relacion cliente_sesion
         String fechaReg = this.jTextField_FechaRegistro.getText();
         int idMembresia = Integer.parseInt(this.jComboBox_IdMembresia.getSelectedItem().toString());
@@ -539,33 +657,145 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
-    private void jTextField_Telefono2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField_Telefono2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField_Telefono2ActionPerformed
+    private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
+        // Se actualizan los elementos de persona
+        int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
+        String primNombre = this.jTextField_Nombre1.getText();
+        String segNombre = this.jTextField_Nombre2.getText();
+        String apPat = this.jTextField_ApPat.getText();
+        String apMat = this.jTextField_ApMat.getText();
+        String fechaNac = this.jTextField_FechaNac.getText();
+        // Se actualizan los elementos de la tabla Cliente, el multivaluado telefono y la relacion cliente_sesion
+        String fechaReg = this.jTextField_FechaRegistro.getText();
+        int idMembresia = Integer.parseInt(this.jComboBox_IdMembresia.getSelectedItem().toString());
+        int duracion = Integer.parseInt(this.jTextField_Duracion.getText());
+        String fechaAdq = this.jTextField_FechaAdq.getText();
+        int idReferente = Integer.parseInt(this.jComboBox_IdReferente.getSelectedItem().toString());
+        String telefono1 = this.jTextField_Telefono1.getText();
+        String telefono2 = this.jTextField_Telefono2.getText();
+        String telefono3 = this.jTextField_Telefono3.getText();
+        int idClase = Integer.parseInt(this.jComboBox_IdClase.getSelectedItem().toString());
+        int idSesion = Integer.parseInt(this.jComboBox_IdSesion.getSelectedItem().toString());
+        
+        this.jPanelDatosAdicionales.setVisible(false);
+    }//GEN-LAST:event_jButton_ActualizarActionPerformed
+
+    private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
+        // Se muestran los elementos de persona
+        int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
+        String primNombre = this.jTextField_Nombre1.getText();
+        String segNombre = this.jTextField_Nombre2.getText();
+        String apPat = this.jTextField_ApPat.getText();
+        String apMat = this.jTextField_ApMat.getText();
+        String fechaNac = this.jTextField_FechaNac.getText();
+        // Se muestran los elementos de la tabla Cliente, el multivaluado telefono y la relacion cliente_sesion
+        String fechaReg = this.jTextField_FechaRegistro.getText();
+        int idMembresia = Integer.parseInt(this.jComboBox_IdMembresia.getSelectedItem().toString());
+        int duracion = Integer.parseInt(this.jTextField_Duracion.getText());
+        String fechaAdq = this.jTextField_FechaAdq.getText();
+        int idReferente = Integer.parseInt(this.jComboBox_IdReferente.getSelectedItem().toString());
+        String telefono1 = this.jTextField_Telefono1.getText();
+        String telefono2 = this.jTextField_Telefono2.getText();
+        String telefono3 = this.jTextField_Telefono3.getText();
+        int idClase = Integer.parseInt(this.jComboBox_IdClase.getSelectedItem().toString());
+        int idSesion = Integer.parseInt(this.jComboBox_IdSesion.getSelectedItem().toString());
+        
+        this.jPanelDatosAdicionales.setVisible(false);
+    }//GEN-LAST:event_jButton_MostrarActionPerformed
+
+    private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
+        // Se eliminan los elementos de persona
+        int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
+        String primNombre = this.jTextField_Nombre1.getText();
+        String segNombre = this.jTextField_Nombre2.getText();
+        String apPat = this.jTextField_ApPat.getText();
+        String apMat = this.jTextField_ApMat.getText();
+        String fechaNac = this.jTextField_FechaNac.getText();
+        // Se eliminan los elementos de la tabla Cliente, el multivaluado telefono y la relacion cliente_sesion
+        String fechaReg = this.jTextField_FechaRegistro.getText();
+        int idMembresia = Integer.parseInt(this.jComboBox_IdMembresia.getSelectedItem().toString());
+        int duracion = Integer.parseInt(this.jTextField_Duracion.getText());
+        String fechaAdq = this.jTextField_FechaAdq.getText();
+        int idReferente = Integer.parseInt(this.jComboBox_IdReferente.getSelectedItem().toString());
+        String telefono1 = this.jTextField_Telefono1.getText();
+        String telefono2 = this.jTextField_Telefono2.getText();
+        String telefono3 = this.jTextField_Telefono3.getText();
+        int idClase = Integer.parseInt(this.jComboBox_IdClase.getSelectedItem().toString());
+        int idSesion = Integer.parseInt(this.jComboBox_IdSesion.getSelectedItem().toString());
+        
+        int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres eliminar este registro?");
+        if (opc == 0) 
+        {
+            int op = JOptionPane.showConfirmDialog(rootPane, "¿De verdad estás seguro de querer eliminar el registro?");
+            if(op == 0)
+            {
+                //Eliminar
+            }
+        }
+        
+        this.jPanelDatosAdicionales.setVisible(false);
+    }//GEN-LAST:event_jButton_EliminarActionPerformed
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
+    
+    private void limpiarCampos() 
+    {
+        // Datos personales
+        jTextField_Id.setText("");
+        jTextField_Nombre1.setText("");
+        jTextField_Nombre2.setText("");
+        jTextField_ApPat.setText("");
+        jTextField_ApMat.setText("");
+        jTextField_FechaNac.setText("");
 
+        // Datos adicionales
+        jTextField_FechaRegistro.setText("");
+        jTextField_Duracion.setText("");
+        jTextField_FechaAdq.setText("");
+        jTextField_Telefono1.setText("");
+        jTextField_Telefono2.setText("");
+        jTextField_Telefono3.setText("");
+
+        // ComboBox sin selección
+        jComboBox_Id.setSelectedIndex(-1);
+        jComboBox_IdMembresia.setSelectedIndex(-1);
+        jComboBox_IdReferente.setSelectedIndex(-1);
+        jComboBox_IdClase.setSelectedIndex(-1);
+        jComboBox_IdSesion.setSelectedIndex(-1);
+
+        // Ocultar de nuevo los teléfonos extra
+        jTextField_Telefono2.setVisible(false);
+        jTextField_Telefono3.setVisible(false);
+        jButton_MasTelefonos1.setVisible(false);
+    }
+    public static void main(String args[]) {
+        FlatLightLaf.setup();
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new FormPersona_Cliente().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonSiguiente;
+    private javax.swing.JButton jButton_Actualizar;
     private javax.swing.JButton jButton_Aleatorios1;
     private javax.swing.JButton jButton_Aleatorios2;
+    private javax.swing.JButton jButton_Eliminar;
     private javax.swing.JButton jButton_Guardar;
     private javax.swing.JButton jButton_MasTelefonos;
     private javax.swing.JButton jButton_MasTelefonos1;
+    private javax.swing.JButton jButton_Mostrar;
     private javax.swing.JButton jButton_Siguiente;
+    private javax.swing.JComboBox<String> jComboBox_Id;
     private javax.swing.JComboBox<String> jComboBox_IdClase;
     private javax.swing.JComboBox<String> jComboBox_IdMembresia;
     private javax.swing.JComboBox<String> jComboBox_IdReferente;
     private javax.swing.JComboBox<String> jComboBox_IdSesion;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel_ApMat;
     private javax.swing.JLabel jLabel_ApPat;
     private javax.swing.JLabel jLabel_Duracion;
@@ -593,6 +823,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
     private javax.swing.JMenuItem jMenuItemMostrarTodo;
     private javax.swing.JMenuItem jMenuItemRegresar;
     private javax.swing.JMenu jMenuMetodos;
+    private javax.swing.JPanel jPanel;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanelDatosAdicionales;
     private javax.swing.JPanel jPanelDatosPersonales;
