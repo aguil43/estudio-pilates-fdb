@@ -24,7 +24,7 @@ public class Equipo1 {
         
         int[] indexes = {0, 2, 3};
         
-        rd.readTable(StrongTable.persona.class);
+        rd.readTable(StrongTable.persona.class, indexes);
         System.out.println("--------------------------");
         //rd.readTable(WeakTable.sesion.class);
 //        System.out.println("--------------------------");
