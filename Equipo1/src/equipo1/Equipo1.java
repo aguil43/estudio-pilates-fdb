@@ -4,6 +4,10 @@
  */
 package equipo1;
 
+import Manager.Connector;
+import Manager.ReadDB;
+import Tables.StrongTable;
+
 /**
  *
  * @author orteg
@@ -15,6 +19,19 @@ public class Equipo1 {
      */
     public static void main(String[] args) {
         // TODO code application logic here
+        Connector con = new Connector();
+        ReadDB rd = new ReadDB(con);
+        
+        int[] indexes = {0, 2, 3};
+        
+        rd.readTable(StrongTable.persona.class);
+        System.out.println("--------------------------");
+        //rd.readTable(WeakTable.sesion.class);
+//        System.out.println("--------------------------");
+//        rd.readTable(WeakTable.sala.class, indexes);
+//        System.out.println("--------------------------");
+//        rd.readTable(WeakTable.sesion.class, indexes);
+//        System.out.println("--------------------------");
+//        rd.readRowTable(WeakTable.sesion.class, 0, "0");
     }
-    
 }
