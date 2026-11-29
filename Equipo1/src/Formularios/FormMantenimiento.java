@@ -4,10 +4,12 @@
  */
 package Formularios;
 
+import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.JOptionPane;
 
 /**
  * Entidad Débil
+ *
  * @author orteg
  */
 public class FormMantenimiento extends javax.swing.JFrame {
@@ -15,22 +17,29 @@ public class FormMantenimiento extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormMantenimiento.class.getName());
 
     /**
-     * Creates new form FormPersona
+     * Creates new form FormMantenimiento
      */
     public FormMantenimiento() {
         initComponents();
 
-         java.awt.Font fuenteMenu = new java.awt.Font("Rockwell Condensed", java.awt.Font.BOLD | java.awt.Font.ITALIC, 24);
+        //DATOS
+        this.jTextField_Folio.putClientProperty("JTextField.placeholderText", "Ej:  ####");
+        this.jTextField_FechaMtto.putClientProperty("JTextField.placeholderText", "Ej:  AAAA-MM-DD");
+        this.jTextField_HoraInicio.putClientProperty("JTextField.placeholderText", "Ej:  ##.##");
+        this.jTextField_HoraFin.putClientProperty("JTextField.placeholderText", "Ej:  ##.##");
+        
+        java.awt.Font fuenteMenu = new java.awt.Font("Rockwell Condensed", java.awt.Font.BOLD | java.awt.Font.ITALIC, 24);
         for (javax.swing.JMenu m : new javax.swing.JMenu[]{jMenuInicio, jMenuMetodos}) {
             m.setFont(fuenteMenu);
             m.setForeground(java.awt.Color.WHITE);
         }
+        
+        this.jPanelDatos.setVisible(false);
         jComboBox_IdMaquina.setSelectedIndex(-1);
         jComboBox_Folio.setSelectedIndex(-1);
+        
         this.pack();
         this.setLocationRelativeTo(null);
-
-        jPanel_Propiedades.setVisible(false);
     }
 
     /**
@@ -42,71 +51,196 @@ public class FormMantenimiento extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jMenu1 = new javax.swing.JMenu();
-        menuBar1 = new java.awt.MenuBar();
-        menu1 = new java.awt.Menu();
-        menu2 = new java.awt.Menu();
         jPanel1 = new javax.swing.JPanel();
         jLabel_Logo = new javax.swing.JLabel();
         jLabel_Titulo = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jPanel_Propiedades = new javax.swing.JPanel();
+        jButtonSiguiente = new javax.swing.JButton();
+        jLayeredPaneDatos = new javax.swing.JLayeredPane();
+        jPanelDatos = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
         jLabel_IdMaquina = new javax.swing.JLabel();
         jComboBox_IdMaquina = new javax.swing.JComboBox<>();
         jLabel_Folio = new javax.swing.JLabel();
-        jComboBox_Folio = new javax.swing.JComboBox<>();
         jTextField_Folio = new javax.swing.JTextField();
-        jLabel_HoraIni = new javax.swing.JLabel();
-        jTextField_HoraIni = new javax.swing.JTextField();
-        jLabel_HoraFin = new javax.swing.JLabel();
-        jTextField_HoraFin = new javax.swing.JTextField();
+        jComboBox_Folio = new javax.swing.JComboBox<>();
         jLabel_FechaMtto = new javax.swing.JLabel();
         jTextField_FechaMtto = new javax.swing.JTextField();
-        jButton_Crear = new javax.swing.JButton();
-        jButton_Mostrar = new javax.swing.JButton();
         jButton_Aleatorios = new javax.swing.JButton();
-        jButtonSiguiente = new javax.swing.JButton();
+        jButton_Guardar = new javax.swing.JButton();
+        jButton_Actualizar = new javax.swing.JButton();
+        jButton_Mostrar = new javax.swing.JButton();
+        jButton_Eliminar = new javax.swing.JButton();
+        jLabel_HoraInicio = new javax.swing.JLabel();
+        jTextField_HoraInicio = new javax.swing.JTextField();
+        jLabel_HoraFin = new javax.swing.JLabel();
+        jTextField_HoraFin = new javax.swing.JTextField();
+        jPanel = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable = new javax.swing.JTable();
         jMenuBar = new javax.swing.JMenuBar();
         jMenuInicio = new javax.swing.JMenu();
         jMenuItemRegresar = new javax.swing.JMenuItem();
         jMenuItemCerrar = new javax.swing.JMenuItem();
         jMenuMetodos = new javax.swing.JMenu();
         jMenuItemInsertar = new javax.swing.JMenuItem();
+        jMenuItemModificar = new javax.swing.JMenuItem();
         jMenuItemMostrar = new javax.swing.JMenuItem();
+        jMenuItemEliminar = new javax.swing.JMenuItem();
         jMenuItemMostrarTodo = new javax.swing.JMenuItem();
-
-        jMenu1.setText("jMenu1");
-
-        menu1.setLabel("File");
-        menuBar1.add(menu1);
-
-        menu2.setLabel("Edit");
-        menuBar1.add(menu2);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setUndecorated(true);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(232, 209, 254));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel_Logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/logoMar.png"))); // NOI18N
-        jPanel1.add(jLabel_Logo, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, -1, 100));
+        jPanel1.add(jLabel_Logo, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 20, 110, 110));
 
-        jLabel_Titulo.setFont(new java.awt.Font("Vladimir Script", 3, 85)); // NOI18N
+        jLabel_Titulo.setFont(new java.awt.Font("Script MT Bold", 3, 100)); // NOI18N
         jLabel_Titulo.setForeground(new java.awt.Color(121, 70, 171));
         jLabel_Titulo.setText("Mantenimiento");
-        jPanel1.add(jLabel_Titulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 30, 480, 70));
+        jPanel1.add(jLabel_Titulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 30, 650, 100));
 
-        jTable1.setBackground(new java.awt.Color(201, 181, 220));
-        jTable1.setFont(new java.awt.Font("Nirmala UI", 1, 14)); // NOI18N
-        jTable1.setForeground(new java.awt.Color(0, 0, 0));
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        jButtonSiguiente.setBackground(new java.awt.Color(253, 195, 253));
+        jButtonSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/next.png"))); // NOI18N
+        jButtonSiguiente.addActionListener(this::jButtonSiguienteActionPerformed);
+        jPanel1.add(jButtonSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(1330, 590, 60, 50));
+
+        jLayeredPaneDatos.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jPanelDatos.setBackground(new java.awt.Color(210, 191, 229));
+        jPanelDatos.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel2.setFont(new java.awt.Font("Cooper Black", 3, 24)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("Datos");
+        jPanelDatos.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 50, 90, 50));
+
+        jLabel_IdMaquina.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
+        jLabel_IdMaquina.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel_IdMaquina.setText("Identificación de la Máquina:");
+        jPanelDatos.add(jLabel_IdMaquina, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 120, -1, 30));
+
+        jComboBox_IdMaquina.setBackground(new java.awt.Color(174, 150, 198));
+        jComboBox_IdMaquina.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
+        jComboBox_IdMaquina.setForeground(new java.awt.Color(255, 255, 255));
+        jPanelDatos.add(jComboBox_IdMaquina, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 150, 210, 31));
+
+        jLabel_Folio.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
+        jLabel_Folio.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel_Folio.setText("Folio de mantenimiento:");
+        jPanelDatos.add(jLabel_Folio, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 200, -1, 30));
+
+        jTextField_Folio.setBackground(new java.awt.Color(174, 150, 198));
+        jTextField_Folio.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
+        jTextField_Folio.setForeground(new java.awt.Color(255, 255, 255));
+        jPanelDatos.add(jTextField_Folio, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 230, 210, -1));
+
+        jComboBox_Folio.setBackground(new java.awt.Color(174, 150, 198));
+        jComboBox_Folio.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
+        jComboBox_Folio.setForeground(new java.awt.Color(255, 255, 255));
+        jPanelDatos.add(jComboBox_Folio, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 230, 210, 31));
+
+        jLabel_FechaMtto.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
+        jLabel_FechaMtto.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel_FechaMtto.setText("Fecha del Mantenimiento:");
+        jPanelDatos.add(jLabel_FechaMtto, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 280, 220, 30));
+
+        jTextField_FechaMtto.setBackground(new java.awt.Color(174, 150, 198));
+        jTextField_FechaMtto.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
+        jTextField_FechaMtto.setForeground(new java.awt.Color(255, 255, 255));
+        jPanelDatos.add(jTextField_FechaMtto, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 310, 210, -1));
+
+        jButton_Aleatorios.setBackground(new java.awt.Color(172, 155, 188));
+        jButton_Aleatorios.setForeground(new java.awt.Color(212, 167, 212));
+        jButton_Aleatorios.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/BotonAleatorio.png"))); // NOI18N
+        jButton_Aleatorios.setOpaque(true);
+        jButton_Aleatorios.addActionListener(this::jButton_AleatoriosActionPerformed);
+        jPanelDatos.add(jButton_Aleatorios, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 510, 50, 50));
+
+        jButton_Guardar.setBackground(new java.awt.Color(172, 155, 188));
+        jButton_Guardar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
+        jButton_Guardar.setForeground(new java.awt.Color(255, 255, 255));
+        jButton_Guardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/3.png"))); // NOI18N
+        jButton_Guardar.setText("Guardar");
+        jButton_Guardar.addActionListener(this::jButton_GuardarActionPerformed);
+        jPanelDatos.add(jButton_Guardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, 150, -1));
+
+        jButton_Actualizar.setBackground(new java.awt.Color(172, 155, 188));
+        jButton_Actualizar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
+        jButton_Actualizar.setForeground(new java.awt.Color(255, 255, 255));
+        jButton_Actualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/4.png"))); // NOI18N
+        jButton_Actualizar.setText("Actualizar");
+        jButton_Actualizar.addActionListener(this::jButton_ActualizarActionPerformed);
+        jPanelDatos.add(jButton_Actualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, 150, -1));
+
+        jButton_Mostrar.setBackground(new java.awt.Color(172, 155, 188));
+        jButton_Mostrar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
+        jButton_Mostrar.setForeground(new java.awt.Color(255, 255, 255));
+        jButton_Mostrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/5.png"))); // NOI18N
+        jButton_Mostrar.setText("Mostrar");
+        jButton_Mostrar.addActionListener(this::jButton_MostrarActionPerformed);
+        jPanelDatos.add(jButton_Mostrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, 150, -1));
+
+        jButton_Eliminar.setBackground(new java.awt.Color(172, 155, 188));
+        jButton_Eliminar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
+        jButton_Eliminar.setForeground(new java.awt.Color(255, 255, 255));
+        jButton_Eliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/6.png"))); // NOI18N
+        jButton_Eliminar.setText("Eliminar");
+        jButton_Eliminar.addActionListener(this::jButton_EliminarActionPerformed);
+        jPanelDatos.add(jButton_Eliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, 150, -1));
+
+        jLabel_HoraInicio.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
+        jLabel_HoraInicio.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel_HoraInicio.setText("Hora de Inicio:");
+        jPanelDatos.add(jLabel_HoraInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 350, 220, 30));
+
+        jTextField_HoraInicio.setBackground(new java.awt.Color(174, 150, 198));
+        jTextField_HoraInicio.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
+        jTextField_HoraInicio.setForeground(new java.awt.Color(255, 255, 255));
+        jPanelDatos.add(jTextField_HoraInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 380, 210, -1));
+
+        jLabel_HoraFin.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
+        jLabel_HoraFin.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel_HoraFin.setText("Hora de Final:");
+        jPanelDatos.add(jLabel_HoraFin, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 420, 220, 30));
+
+        jTextField_HoraFin.setBackground(new java.awt.Color(174, 150, 198));
+        jTextField_HoraFin.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
+        jTextField_HoraFin.setForeground(new java.awt.Color(255, 255, 255));
+        jPanelDatos.add(jTextField_HoraFin, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 450, 210, -1));
+
+        jLayeredPaneDatos.add(jPanelDatos, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 260, 700));
+
+        jPanel1.add(jLayeredPaneDatos, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 700));
+
+        jPanel.setBackground(new java.awt.Color(215, 200, 230));
+        jPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel3.setBackground(new java.awt.Color(204, 204, 204));
+        jLabel3.setFont(new java.awt.Font("High Tower Text", 0, 16)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(51, 0, 102));
+        jLabel3.setText("Estudio de Pilates");
+        jPanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(639, 5, -1, -1));
+
+        jLabel4.setFont(new java.awt.Font("High Tower Text", 0, 16)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(51, 0, 102));
+        jLabel4.setText("Dulce María Ayala Ortega & Pedro Alejandro Garza Águilar");
+        jPanel.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 20, -1, -1));
+
+        jPanel1.add(jPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 660, 1410, 40));
+
+        jTable.setBackground(new java.awt.Color(201, 181, 220));
+        jTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
             new String [] {
-                "Id Máquina", "Folio", "Fecha Mtto", "Hora Inicio", "Hora Fin"
+                "Identificación de la Máquina", "Folio de Mantenimiento", "Fecha de Mantenimiento", "Hora de Inicio", "Hora Final"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -117,100 +251,11 @@ public class FormMantenimiento extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jTable1.setGridColor(new java.awt.Color(102, 102, 102));
-        jTable1.setSelectionBackground(new java.awt.Color(176, 101, 150));
-        jTable1.setShowGrid(true);
-        jScrollPane1.setViewportView(jTable1);
-        if (jTable1.getColumnModel().getColumnCount() > 0) {
-            jTable1.getColumnModel().getColumn(0).setPreferredWidth(15);
-            jTable1.getColumnModel().getColumn(1).setPreferredWidth(18);
-            jTable1.getColumnModel().getColumn(2).setPreferredWidth(100);
-            jTable1.getColumnModel().getColumn(3).setPreferredWidth(80);
-        }
+        jScrollPane1.setViewportView(jTable);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 110, 990, 340));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 150, 1390, -1));
 
-        jPanel_Propiedades.setBackground(new java.awt.Color(232, 209, 254));
-        jPanel_Propiedades.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel_IdMaquina.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
-        jLabel_IdMaquina.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel_IdMaquina.setText("Id Máquina:");
-        jPanel_Propiedades.add(jLabel_IdMaquina, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, 30));
-
-        jComboBox_IdMaquina.setBackground(new java.awt.Color(200, 188, 211));
-        jPanel_Propiedades.add(jComboBox_IdMaquina, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 10, 100, 31));
-
-        jLabel_Folio.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
-        jLabel_Folio.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel_Folio.setText("Folio:");
-        jPanel_Propiedades.add(jLabel_Folio, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, -1, 30));
-
-        jComboBox_Folio.setBackground(new java.awt.Color(200, 188, 211));
-        jPanel_Propiedades.add(jComboBox_Folio, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 50, 100, 31));
-
-        jTextField_Folio.setBackground(new java.awt.Color(200, 188, 211));
-        jTextField_Folio.setFont(new java.awt.Font("Arial Black", 3, 14)); // NOI18N
-        jTextField_Folio.setForeground(new java.awt.Color(51, 51, 51));
-        jPanel_Propiedades.add(jTextField_Folio, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 50, 100, -1));
-
-        jLabel_HoraIni.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
-        jLabel_HoraIni.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel_HoraIni.setText("Hora de Inicio:");
-        jPanel_Propiedades.add(jLabel_HoraIni, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, -1, 30));
-
-        jTextField_HoraIni.setBackground(new java.awt.Color(200, 188, 211));
-        jTextField_HoraIni.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_HoraIni.setForeground(new java.awt.Color(51, 51, 51));
-        jPanel_Propiedades.add(jTextField_HoraIni, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 10, 120, -1));
-
-        jLabel_HoraFin.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
-        jLabel_HoraFin.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel_HoraFin.setText("Hora de Fin:");
-        jPanel_Propiedades.add(jLabel_HoraFin, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 50, -1, 30));
-
-        jTextField_HoraFin.setBackground(new java.awt.Color(200, 188, 211));
-        jTextField_HoraFin.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_HoraFin.setForeground(new java.awt.Color(51, 51, 51));
-        jPanel_Propiedades.add(jTextField_HoraFin, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 50, 120, -1));
-
-        jLabel_FechaMtto.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
-        jLabel_FechaMtto.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel_FechaMtto.setText("Fecha de Mtto:");
-        jPanel_Propiedades.add(jLabel_FechaMtto, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 30, -1, 30));
-
-        jTextField_FechaMtto.setBackground(new java.awt.Color(200, 188, 211));
-        jTextField_FechaMtto.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jTextField_FechaMtto.setForeground(new java.awt.Color(51, 51, 51));
-        jPanel_Propiedades.add(jTextField_FechaMtto, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 30, 120, -1));
-
-        jButton_Crear.setBackground(new java.awt.Color(178, 158, 198));
-        jButton_Crear.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
-        jButton_Crear.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Crear.setText("Crear");
-        jButton_Crear.addActionListener(this::jButton_CrearActionPerformed);
-        jPanel_Propiedades.add(jButton_Crear, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 10, 220, 60));
-
-        jButton_Mostrar.setBackground(new java.awt.Color(178, 158, 198));
-        jButton_Mostrar.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
-        jButton_Mostrar.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Mostrar.setText("Mostrar");
-        jButton_Mostrar.addActionListener(this::jButton_MostrarActionPerformed);
-        jPanel_Propiedades.add(jButton_Mostrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 10, 220, -1));
-
-        jButton_Aleatorios.setBackground(new java.awt.Color(189, 169, 210));
-        jButton_Aleatorios.setForeground(new java.awt.Color(212, 167, 212));
-        jButton_Aleatorios.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/BotonAleatorio.png"))); // NOI18N
-        jButton_Aleatorios.setOpaque(true);
-        jButton_Aleatorios.addActionListener(this::jButton_AleatoriosActionPerformed);
-        jPanel_Propiedades.add(jButton_Aleatorios, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 10, 50, 60));
-
-        jPanel1.add(jPanel_Propiedades, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 470, 1000, 100));
-
-        jButtonSiguiente.setBackground(new java.awt.Color(215, 194, 236));
-        jButtonSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/next.png"))); // NOI18N
-        jButtonSiguiente.addActionListener(this::jButtonSiguienteActionPerformed);
-        jPanel1.add(jButtonSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(1080, 531, -1, 40));
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1410, 700));
 
         jMenuBar.setBackground(new java.awt.Color(192, 169, 215));
         jMenuBar.setForeground(new java.awt.Color(255, 255, 255));
@@ -251,6 +296,15 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jMenuItemInsertar.addActionListener(this::jMenuItemInsertarActionPerformed);
         jMenuMetodos.add(jMenuItemInsertar);
 
+        jMenuItemModificar.setBackground(new java.awt.Color(210, 193, 227));
+        jMenuItemModificar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
+        jMenuItemModificar.setForeground(new java.awt.Color(255, 255, 255));
+        jMenuItemModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/4.png"))); // NOI18N
+        jMenuItemModificar.setText("Modificar");
+        jMenuItemModificar.setOpaque(true);
+        jMenuItemModificar.addActionListener(this::jMenuItemModificarActionPerformed);
+        jMenuMetodos.add(jMenuItemModificar);
+
         jMenuItemMostrar.setBackground(new java.awt.Color(210, 193, 227));
         jMenuItemMostrar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
         jMenuItemMostrar.setForeground(new java.awt.Color(255, 255, 255));
@@ -259,6 +313,15 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jMenuItemMostrar.setOpaque(true);
         jMenuItemMostrar.addActionListener(this::jMenuItemMostrarActionPerformed);
         jMenuMetodos.add(jMenuItemMostrar);
+
+        jMenuItemEliminar.setBackground(new java.awt.Color(210, 193, 227));
+        jMenuItemEliminar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
+        jMenuItemEliminar.setForeground(new java.awt.Color(255, 255, 255));
+        jMenuItemEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/6.png"))); // NOI18N
+        jMenuItemEliminar.setText("Eliminar");
+        jMenuItemEliminar.setOpaque(true);
+        jMenuItemEliminar.addActionListener(this::jMenuItemEliminarActionPerformed);
+        jMenuMetodos.add(jMenuItemEliminar);
 
         jMenuItemMostrarTodo.setBackground(new java.awt.Color(210, 193, 227));
         jMenuItemMostrarTodo.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
@@ -273,17 +336,6 @@ public class FormMantenimiento extends javax.swing.JFrame {
 
         setJMenuBar(jMenuBar);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1150, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 589, Short.MAX_VALUE)
-        );
-
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -293,7 +345,7 @@ public class FormMantenimiento extends javax.swing.JFrame {
     private void jMenuItemRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemRegresarActionPerformed
         FormMenu menu = new FormMenu();
         menu.setVisible(true);
-        
+
         this.dispose();
     }//GEN-LAST:event_jMenuItemRegresarActionPerformed
 
@@ -302,39 +354,57 @@ public class FormMantenimiento extends javax.swing.JFrame {
     }//GEN-LAST:event_jMenuItemCerrarActionPerformed
 
     private void jMenuItemInsertarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemInsertarActionPerformed
-        jPanel_Propiedades.setVisible(true);
-        jButton_Mostrar.setVisible(false);
-        jButton_Crear.setVisible(true);
-        jComboBox_Folio.setVisible(false);
+        limpiarCampos();
+        
+        jPanelDatos.setVisible(true);
         jTextField_Folio.setVisible(true);
+        jComboBox_Folio.setVisible(false);
+        jButton_Guardar.setVisible(true);
+        jButton_Actualizar.setVisible(false);
+        jButton_Mostrar.setVisible(false);
+        jButton_Eliminar.setVisible(false);
     }//GEN-LAST:event_jMenuItemInsertarActionPerformed
 
-    private void jMenuItemMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarActionPerformed
-        jPanel_Propiedades.setVisible(true);
-        jButton_Mostrar.setVisible(true);
-        jButton_Crear.setVisible(false);
+    private void jMenuItemModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemModificarActionPerformed
+        limpiarCampos();
+        
+        jPanelDatos.setVisible(true);
         jTextField_Folio.setVisible(false);
         jComboBox_Folio.setVisible(true);
+        jButton_Guardar.setVisible(false);
+        jButton_Actualizar.setVisible(true);
+        jButton_Mostrar.setVisible(false);
+        jButton_Eliminar.setVisible(false);
+    }//GEN-LAST:event_jMenuItemModificarActionPerformed
+
+    private void jMenuItemMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarActionPerformed
+        limpiarCampos();
+        
+        jPanelDatos.setVisible(true);
+        jTextField_Folio.setVisible(false);
+        jComboBox_Folio.setVisible(true);
+        jButton_Guardar.setVisible(false);
+        jButton_Actualizar.setVisible(false);
+        jButton_Mostrar.setVisible(true);
+        jButton_Eliminar.setVisible(false);
     }//GEN-LAST:event_jMenuItemMostrarActionPerformed
 
-    private void jButton_CrearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_CrearActionPerformed
-        int idCli = Integer.parseInt(this.jComboBox_IdMaquina.getSelectedItem().toString());
-        int idVis = Integer.parseInt(this.jTextField_Folio.getText());
-        String fechaMtto = jTextField_FechaMtto.getText();
-        String horaIni = jTextField_HoraIni.getText();
-        String horaFin = jTextField_HoraFin.getText();
-    }//GEN-LAST:event_jButton_CrearActionPerformed
-
-    private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
-        int idCli = Integer.parseInt(this.jComboBox_IdMaquina.getSelectedItem().toString());
-        int idVis = Integer.parseInt(this.jComboBox_Folio.getSelectedItem().toString());
-        String fechaMtto = jTextField_FechaMtto.getText();
-        String horaIni = jTextField_HoraIni.getText();
-        String horaFin = jTextField_HoraFin.getText();
-    }//GEN-LAST:event_jButton_MostrarActionPerformed
+    private void jMenuItemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemEliminarActionPerformed
+        limpiarCampos();
+        
+        jPanelDatos.setVisible(true);
+        jTextField_Folio.setVisible(false);
+        jComboBox_Folio.setVisible(true);
+        jButton_Guardar.setVisible(false);
+        jButton_Actualizar.setVisible(false);
+        jButton_Mostrar.setVisible(false);
+        jButton_Eliminar.setVisible(true);
+    }//GEN-LAST:event_jMenuItemEliminarActionPerformed
 
     private void jMenuItemMostrarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarTodoActionPerformed
-        jPanel_Propiedades.setVisible(false);
+        limpiarCampos();
+        jPanelDatos.setVisible(false);
+        //Mostrar todos los registros
     }//GEN-LAST:event_jMenuItemMostrarTodoActionPerformed
 
     private void jButtonSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSiguienteActionPerformed
@@ -345,51 +415,118 @@ public class FormMantenimiento extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonSiguienteActionPerformed
 
     private void jButton_AleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_AleatoriosActionPerformed
-        // Botón de aleatorios
+        //Aleatorios del Panel de datos
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
+
+    private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
+        int idMaquina = Integer.parseInt(this.jComboBox_IdMaquina.getSelectedItem().toString());
+        int folio = Integer.parseInt(this.jTextField_Folio.getText());
+        String fechaMtto = this.jTextField_FechaMtto.getText();
+        String horaInicio = this.jTextField_HoraInicio.getText();
+        String horaFin = this.jTextField_HoraFin.getText();
+        
+        this.jPanelDatos.setVisible(false);
+    }//GEN-LAST:event_jButton_GuardarActionPerformed
+
+    private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
+        int idMaquina = Integer.parseInt(this.jComboBox_IdMaquina.getSelectedItem().toString());
+        int folio = Integer.parseInt(this.jComboBox_Folio.getSelectedItem().toString());
+        String fechaMtto = this.jTextField_FechaMtto.getText();
+        String horaInicio = this.jTextField_HoraInicio.getText();
+        String horaFin = this.jTextField_HoraFin.getText();
+        
+        this.jPanelDatos.setVisible(false);
+    }//GEN-LAST:event_jButton_ActualizarActionPerformed
+
+    private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
+        int idMaquina = Integer.parseInt(this.jComboBox_IdMaquina.getSelectedItem().toString());
+        int folio = Integer.parseInt(this.jComboBox_Folio.getSelectedItem().toString());
+        String fechaMtto = this.jTextField_FechaMtto.getText();
+        String horaInicio = this.jTextField_HoraInicio.getText();
+        String horaFin = this.jTextField_HoraFin.getText();
+        
+        this.jPanelDatos.setVisible(false);
+    }//GEN-LAST:event_jButton_MostrarActionPerformed
+
+    private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
+        int idMaquina = Integer.parseInt(this.jComboBox_IdMaquina.getSelectedItem().toString());
+        int folio = Integer.parseInt(this.jComboBox_Folio.getSelectedItem().toString());
+        String fechaMtto = this.jTextField_FechaMtto.getText();
+        String horaInicio = this.jTextField_HoraInicio.getText();
+        String horaFin = this.jTextField_HoraFin.getText();
+        
+        int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres eliminar este registro?");
+        if (opc == 0) 
+        {
+            int op = JOptionPane.showConfirmDialog(rootPane, "¿De verdad estás seguro de querer eliminar el registro?");
+            if(op == 0)
+            {
+                //Eliminar
+            }
+        }
+        
+        this.jPanelDatos.setVisible(false);
+    }//GEN-LAST:event_jButton_EliminarActionPerformed
 
     /**
      * @param args the command line arguments
      */
+    
+    private void limpiarCampos() 
+    {
+        // Datos
+        jTextField_Folio.setText("");
+        jTextField_FechaMtto.setText("");
+        jTextField_HoraInicio.setText("");
+        jTextField_HoraFin.setText("");
+        // ComboBox sin selección
+        jComboBox_IdMaquina.setSelectedIndex(-1);
+        jComboBox_Folio.setSelectedIndex(-1);
+    }
     public static void main(String args[]) {
-        
+        FlatLightLaf.setup();
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new FormMantenimiento().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonSiguiente;
+    private javax.swing.JButton jButton_Actualizar;
     private javax.swing.JButton jButton_Aleatorios;
-    private javax.swing.JButton jButton_Crear;
+    private javax.swing.JButton jButton_Eliminar;
+    private javax.swing.JButton jButton_Guardar;
     private javax.swing.JButton jButton_Mostrar;
     private javax.swing.JComboBox<String> jComboBox_Folio;
     private javax.swing.JComboBox<String> jComboBox_IdMaquina;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel_FechaMtto;
     private javax.swing.JLabel jLabel_Folio;
     private javax.swing.JLabel jLabel_HoraFin;
-    private javax.swing.JLabel jLabel_HoraIni;
+    private javax.swing.JLabel jLabel_HoraInicio;
     private javax.swing.JLabel jLabel_IdMaquina;
     private javax.swing.JLabel jLabel_Logo;
     private javax.swing.JLabel jLabel_Titulo;
-    private javax.swing.JMenu jMenu1;
+    private javax.swing.JLayeredPane jLayeredPaneDatos;
     private javax.swing.JMenuBar jMenuBar;
     private javax.swing.JMenu jMenuInicio;
     private javax.swing.JMenuItem jMenuItemCerrar;
+    private javax.swing.JMenuItem jMenuItemEliminar;
     private javax.swing.JMenuItem jMenuItemInsertar;
+    private javax.swing.JMenuItem jMenuItemModificar;
     private javax.swing.JMenuItem jMenuItemMostrar;
     private javax.swing.JMenuItem jMenuItemMostrarTodo;
     private javax.swing.JMenuItem jMenuItemRegresar;
     private javax.swing.JMenu jMenuMetodos;
+    private javax.swing.JPanel jPanel;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel_Propiedades;
+    private javax.swing.JPanel jPanelDatos;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable jTable;
     private javax.swing.JTextField jTextField_FechaMtto;
     private javax.swing.JTextField jTextField_Folio;
     private javax.swing.JTextField jTextField_HoraFin;
-    private javax.swing.JTextField jTextField_HoraIni;
-    private java.awt.Menu menu1;
-    private java.awt.Menu menu2;
-    private java.awt.MenuBar menuBar1;
+    private javax.swing.JTextField jTextField_HoraInicio;
     // End of variables declaration//GEN-END:variables
 }

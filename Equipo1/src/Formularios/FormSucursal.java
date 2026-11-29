@@ -17,7 +17,7 @@ public class FormSucursal extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormSucursal.class.getName());
 
     /**
-     * Creates new form FormPersona
+     * Creates new form FormSucursal
      */
     public FormSucursal() {
         initComponents();

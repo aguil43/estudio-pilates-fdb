@@ -446,9 +446,9 @@ public class FormMembresia extends javax.swing.JFrame {
         // Datos
         jTextField_Id.setText("");
         jTextField_CostoMensual.setText("");
-
         // ComboBox sin selección
         jComboBox_Id.setSelectedIndex(-1);
+        jComboBox_Tipo.setSelectedIndex(-1);
 
     }
     public static void main(String args[]) {
