@@ -446,7 +446,7 @@ public class FormSucursal extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
-        // Se guardan los datos de persona
+        // Se guardan los datos de sucursal
         int id = Integer.parseInt(this.jTextField_Id.getText());
         String nomb = this.jTextField_Nombre.getText();
         String calle = this.jTextField_Calle.getText();
@@ -459,7 +459,7 @@ public class FormSucursal extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
-        // Se actualizan los elementos de persona
+        // Se actualizan los elementos de sucursal
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String nomb = this.jTextField_Nombre.getText();
         String calle = this.jTextField_Calle.getText();
@@ -472,7 +472,7 @@ public class FormSucursal extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
-        // Se muestran los elementos de persona
+        // Se muestran los elementos de sucursal
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String nomb = this.jTextField_Nombre.getText();
         String calle = this.jTextField_Calle.getText();
@@ -485,7 +485,7 @@ public class FormSucursal extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
-        // Se eliminan los elementos de persona
+        // Se eliminan los elementos de sucursal
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String nomb = this.jTextField_Nombre.getText();
         String calle = this.jTextField_Calle.getText();
@@ -513,15 +513,15 @@ public class FormSucursal extends javax.swing.JFrame {
     
     private void limpiarCampos() 
     {
-        // Datos personales
-        jTextField_Id.setText("");
-        jTextField_Calle.setText("");
-        
-
-        // Datos adicionales
+        // Datos
         jTextField_Id.setText("");
         jTextField_Nombre.setText("");
-
+        jTextField_Calle.setText("");
+        jTextField_Numero.setText("");
+        jTextField_Colonia.setText("");
+        jTextField_Cd.setText("");
+        jTextField_Cp.setText("");
+        
         // ComboBox sin selección
         jComboBox_Id.setSelectedIndex(-1);
     }

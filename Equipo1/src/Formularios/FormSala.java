@@ -396,8 +396,8 @@ public class FormSala extends javax.swing.JFrame {
     }//GEN-LAST:event_jMenuItemMostrarTodoActionPerformed
 
     private void jButtonSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSiguienteActionPerformed
-        FormReservacion reservacion = new FormReservacion();
-        reservacion.setVisible(true);
+        FormMantenimiento mtto = new FormMantenimiento();
+        mtto.setVisible(true);
         
         this.dispose();
     }//GEN-LAST:event_jButtonSiguienteActionPerformed
@@ -407,6 +407,7 @@ public class FormSala extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
+        // Se guardan los elementos de la Sala
         int idSucursal = Integer.parseInt(this.jComboBox_IdSucursal.getSelectedItem().toString());
         int numSala = Integer.parseInt(this.jTextField_NumSala.getText());
         String estado = this.jTextField_Estado.getText();
@@ -417,6 +418,7 @@ public class FormSala extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
+        // Se atualizan los elementos de la Sala
         int idSucursal = Integer.parseInt(this.jComboBox_IdSucursal.getSelectedItem().toString());
         int numSala = Integer.parseInt(this.jComboBox_NumSala.getSelectedItem().toString());
         String estado = this.jTextField_Estado.getText();
@@ -426,6 +428,7 @@ public class FormSala extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
+        // Se muestran los elementos de la Sala
         int idSucursal = Integer.parseInt(this.jComboBox_IdSucursal.getSelectedItem().toString());
         int numSala = Integer.parseInt(this.jComboBox_NumSala.getSelectedItem().toString());
         String estado = this.jTextField_Estado.getText();
@@ -435,6 +438,7 @@ public class FormSala extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
+        // Se eliminan los elementos de la Sala
         int idSucursal = Integer.parseInt(this.jComboBox_IdSucursal.getSelectedItem().toString());
         int numSala = Integer.parseInt(this.jComboBox_NumSala.getSelectedItem().toString());
         String estado = this.jTextField_Estado.getText();
@@ -463,6 +467,7 @@ public class FormSala extends javax.swing.JFrame {
         jTextField_NumSala.setText("");
         jTextField_Estado.setText("");
         jTextField_FechaUltUso.setText("");
+        
         // ComboBox sin selección
         jComboBox_IdSucursal.setSelectedIndex(-1);
         jComboBox_NumSala.setSelectedIndex(-1);

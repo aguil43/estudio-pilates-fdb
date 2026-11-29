@@ -26,10 +26,12 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         this.jTextField_IdHistorial.putClientProperty("JTextField.placeholderText", "Ej:  ####");
         this.jTextField_Descripcion.putClientProperty("JTextField.placeholderText", "Ej:  Sin lesiones previas");
         this.jTextField_FechaUltAct.putClientProperty("JTextField.placeholderText", "Ej:  AAAA-MM-DD");
+        //DATOS DEL ULTIMO DOCTOR
         this.jTextField_Nombre1.putClientProperty("JTextField.placeholderText", "Ej:   Sofia");
         this.jTextField_Nombre2.putClientProperty("JTextField.placeholderText", "Ej:   Valentina");
         this.jTextField_ApPat.putClientProperty("JTextField.placeholderText", "Ej:   Mendoza");
         this.jTextField_ApMat.putClientProperty("JTextField.placeholderText", "Ej:   Ríos");
+        
         this.jTextField_Hospital1.putClientProperty("JTextField.placeholderText", "Ej:   Hospital Angeles");
         this.jTextField_Hospital2.putClientProperty("JTextField.placeholderText", "Ej:   Hospital Angeles");
         
@@ -510,6 +512,7 @@ public class FormHistorialMedico extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
+        // Se guardan los elementos de Historial Medico y el multivaluado de hospital
         int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
         int idHistorial = Integer.parseInt(this.jTextField_IdHistorial.getText());
         String desc = this.jTextField_Descripcion.getText();
@@ -525,6 +528,7 @@ public class FormHistorialMedico extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
+        // Se actualizan los elementos de Historial Medico y el multivaluado de hospital
         int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
         int idHistorial = Integer.parseInt(this.jComboBox_IdHistorial.getSelectedItem().toString());
         String desc = this.jTextField_Descripcion.getText();
@@ -540,6 +544,7 @@ public class FormHistorialMedico extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
+        // Se muestran los elementos de Historial Medico y el multivaluado de hospital
         int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
         int idHistorial = Integer.parseInt(this.jComboBox_IdHistorial.getSelectedItem().toString());
         String desc = this.jTextField_Descripcion.getText();
@@ -555,6 +560,7 @@ public class FormHistorialMedico extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
+        // Se eliminan los elementos de Historial Medico y el multivaluado de hospital
         int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
         int idHistorial = Integer.parseInt(this.jComboBox_IdHistorial.getSelectedItem().toString());
         String desc = this.jTextField_Descripcion.getText();
@@ -580,6 +586,7 @@ public class FormHistorialMedico extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_EliminarActionPerformed
 
     private void jButtonOtroHospitalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonOtroHospitalActionPerformed
+        // Se muestra un segundo textfield para ingresar un hospital mas
         this.jTextField_Hospital2.setVisible(true);
     }//GEN-LAST:event_jButtonOtroHospitalActionPerformed
 
@@ -593,10 +600,16 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         jTextField_IdHistorial.setText("");
         jTextField_Descripcion.setText("");
         jTextField_FechaUltAct.setText("");
+        jTextField_Nombre1.setText("");
+        jTextField_Nombre2.setText("");
+        jTextField_ApPat.setText("");
+        jTextField_ApMat.setText("");
         jTextField_Hospital1.setText("");
-        jTextField_Hospital1.setText("");
+        jTextField_Hospital2.setText("");
+        
         // ComboBox sin selección
         jComboBox_IdCliente.setSelectedIndex(-1);
+        jComboBox_IdHistorial.setSelectedIndex(-1);
     }
     public static void main(String args[]) {
         FlatLightLaf.setup();

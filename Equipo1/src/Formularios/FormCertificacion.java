@@ -36,6 +36,9 @@ public class FormCertificacion extends javax.swing.JFrame {
         
         this.jPanelDatos.setVisible(false);
         this.jComboBox_Id.setSelectedIndex(-1);
+        this.jComboBox_Clasificacion1.setSelectedIndex(-1);
+        this.jComboBox_Clasificacion2.setSelectedIndex(-1);
+        this.jComboBox_IdInstructor.setSelectedIndex(-1);
         
         this.pack();
         this.setLocationRelativeTo(null);
@@ -229,7 +232,6 @@ public class FormCertificacion extends javax.swing.JFrame {
         jComboBox_IdInstructor.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
         jComboBox_IdInstructor.setForeground(new java.awt.Color(255, 255, 255));
         jComboBox_IdInstructor.setMaximumRowCount(3);
-        jComboBox_IdInstructor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "EXPERTO", "INTERMEDIO", "PRINCIPIANTE" }));
         jComboBox_IdInstructor.setSelectedIndex(-1);
         jPanelDatos.add(jComboBox_IdInstructor, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 390, 210, 31));
 
@@ -457,6 +459,7 @@ public class FormCertificacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
+        // Se guardan los elementos de la certificacion, el multivaluado de clasificacion y la relacion instructor_certificacion
         int id = Integer.parseInt(this.jTextField_Id.getText());
         String nombre = this.jTextField_Nombre.getText();
         String clasificacion1 = this.jComboBox_Clasificacion1.getSelectedItem().toString();
@@ -469,6 +472,7 @@ public class FormCertificacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
+        // Se actualizan los elementos de la certificacion, el multivaluado de clasificacion y la relacion instructor_certificacion
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String nombre = this.jTextField_Nombre.getText();
         String clasificacion1 = this.jComboBox_Clasificacion1.getSelectedItem().toString();
@@ -481,6 +485,7 @@ public class FormCertificacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
+        // Se muestran los elementos de la certificacion, el multivaluado de clasificacion y la relacion instructor_certificacion
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String nombre = this.jTextField_Nombre.getText();
         String clasificacion1 = this.jComboBox_Clasificacion1.getSelectedItem().toString();
@@ -493,6 +498,7 @@ public class FormCertificacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
+        // Se eliminan los elementos de la certificacion, el multivaluado de clasificacion y la relacion instructor_certificacion
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String nombre = this.jTextField_Nombre.getText();
         String clasificacion1 = this.jComboBox_Clasificacion1.getSelectedItem().toString();
@@ -529,10 +535,12 @@ public class FormCertificacion extends javax.swing.JFrame {
         jTextField_Nombre.setText("");
         jTextField_Validez.setText("");
         jTextField_FechaCertificacion.setText("");
+        
         // ComboBox sin selección
-        jComboBox_Id.setSelectedIndex(-1);
-        jComboBox_Clasificacion1.setSelectedIndex(-1);
-        jComboBox_Clasificacion2.setSelectedIndex(-1);
+        this.jComboBox_Id.setSelectedIndex(-1);
+        this.jComboBox_Clasificacion1.setSelectedIndex(-1);
+        this.jComboBox_Clasificacion2.setSelectedIndex(-1);
+        this.jComboBox_IdInstructor.setSelectedIndex(-1);
 
     }
     public static void main(String args[]) {

@@ -24,9 +24,9 @@ public class FormReservacion extends javax.swing.JFrame {
 
         //DATOS
         this.jTextField_IdReserva.putClientProperty("JTextField.placeholderText", "Ej:  ####");
-        this.jTextField_FechaReserva.putClientProperty("JTextField.placeholderText", "Ej:  ##:##");
-        this.jTextField_HoraInicio.putClientProperty("JTextField.placeholderText", "Ej:  AAAA-MM-DD");
-        this.jTextField_HoraFin.putClientProperty("JTextField.placeholderText", "Ej:  AAAA-MM-DD");
+        this.jTextField_FechaReserva.putClientProperty("JTextField.placeholderText", "Ej:  AAAA-MM-DD");
+        this.jTextField_HoraInicio.putClientProperty("JTextField.placeholderText", "Ej:  ##:##");
+        this.jTextField_HoraFin.putClientProperty("JTextField.placeholderText", "Ej:  ##:##");
         
         java.awt.Font fuenteMenu = new java.awt.Font("Rockwell Condensed", java.awt.Font.BOLD | java.awt.Font.ITALIC, 24);
         for (javax.swing.JMenu m : new javax.swing.JMenu[]{jMenuInicio, jMenuMetodos}) {
@@ -460,8 +460,8 @@ public class FormReservacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jMenuItemMostrarTodoActionPerformed
 
     private void jButtonSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSiguienteActionPerformed
-        FormMantenimiento mtto = new FormMantenimiento();
-        mtto.setVisible(true);
+        FormSala sala = new FormSala();
+        sala.setVisible(true);
         
         this.dispose();
     }//GEN-LAST:event_jButtonSiguienteActionPerformed
@@ -471,6 +471,7 @@ public class FormReservacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
+        // Se guardan los elementos de la Reservación
         int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
         int idReserva = Integer.parseInt(this.jTextField_IdReserva.getText());
         String fechaReserva = this.jTextField_FechaReserva.getText();
@@ -485,6 +486,7 @@ public class FormReservacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
+        // Se actualizan los elementos de la Reservación
         int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
         int idReserva = Integer.parseInt(this.jComboBox_IdReserva.getSelectedItem().toString());
         String fechaReserva = this.jTextField_FechaReserva.getText();
@@ -499,6 +501,7 @@ public class FormReservacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
+        // Se muestran los elementos de la Reservación
         int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
         int idReserva = Integer.parseInt(this.jComboBox_IdReserva.getSelectedItem().toString());
         String fechaReserva = this.jTextField_FechaReserva.getText();
@@ -513,6 +516,7 @@ public class FormReservacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
+        // Se eliminan los elementos de la Reservación
         int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
         int idReserva = Integer.parseInt(this.jComboBox_IdReserva.getSelectedItem().toString());
         String fechaReserva = this.jTextField_FechaReserva.getText();
@@ -547,6 +551,7 @@ public class FormReservacion extends javax.swing.JFrame {
         jTextField_FechaReserva.setText("");
         jTextField_HoraInicio.setText("");
         jTextField_HoraFin.setText("");
+        
         // ComboBox sin selección
         jComboBox_IdCliente.setSelectedIndex(-1);
         jComboBox_IdReserva.setSelectedIndex(-1);

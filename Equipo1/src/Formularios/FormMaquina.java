@@ -17,7 +17,7 @@ public class FormMaquina extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormMaquina.class.getName());
 
     /**
-     * Creates new form FormPersona
+     * Creates new form FormMaquina
      */
     public FormMaquina() {
         initComponents();
@@ -420,7 +420,7 @@ public class FormMaquina extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
-        // Se guardan los datos de persona
+        // Se guardan los datos de la Máquina
         int id = Integer.parseInt(this.jTextField_Id.getText());
         String marca = this.jTextField_Marca.getText();
         String modelo = this.jTextField_Modelo.getText();
@@ -431,7 +431,7 @@ public class FormMaquina extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
-        // Se actualizan los elementos de persona
+        // Se actualizan los elementos de la Máquina
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String marca = this.jTextField_Marca.getText();
         String modelo = this.jTextField_Modelo.getText();
@@ -442,7 +442,7 @@ public class FormMaquina extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
-        // Se muestran los elementos de persona
+        // Se muestran los elementos de la Máquina
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String marca = this.jTextField_Marca.getText();
         String modelo = this.jTextField_Modelo.getText();
@@ -453,7 +453,7 @@ public class FormMaquina extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
-        // Se eliminan los elementos de persona
+        // Se eliminan los elementos de la Máquina
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String marca = this.jTextField_Marca.getText();
         String modelo = this.jTextField_Modelo.getText();
@@ -479,6 +479,7 @@ public class FormMaquina extends javax.swing.JFrame {
     
     private void limpiarCampos() 
     {
+        // Datos
         jTextField_Id.setText("");
         jTextField_Marca.setText("");
         jTextField_Modelo.setText("");

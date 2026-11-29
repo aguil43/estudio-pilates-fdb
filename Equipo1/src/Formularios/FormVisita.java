@@ -396,8 +396,8 @@ public class FormVisita extends javax.swing.JFrame {
     }//GEN-LAST:event_jMenuItemMostrarTodoActionPerformed
 
     private void jButtonSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSiguienteActionPerformed
-        FormSala sala = new FormSala();
-        sala.setVisible(true);
+        FormReservacion reservacion = new FormReservacion();
+        reservacion.setVisible(true);
         
         this.dispose();
     }//GEN-LAST:event_jButtonSiguienteActionPerformed
@@ -407,6 +407,7 @@ public class FormVisita extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
+        //Se guardan los elementos de la visita
         int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
         int idVisita = Integer.parseInt(this.jTextField_IdVisita.getText());
         String fechaVisita = this.jTextField_FechaVisita.getText();
@@ -417,6 +418,7 @@ public class FormVisita extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
+        //Se actualizan los elementos de la visita
         int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
         int idVisita = Integer.parseInt(this.jComboBox_IdVisita.getSelectedItem().toString());
         String fechaVisita = this.jTextField_FechaVisita.getText();
@@ -426,6 +428,7 @@ public class FormVisita extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
+        //Se muestran los elementos de la visita
         int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
         int idVisita = Integer.parseInt(this.jComboBox_IdVisita.getSelectedItem().toString());
         String fechaVisita = this.jTextField_FechaVisita.getText();
@@ -435,6 +438,7 @@ public class FormVisita extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
+        //Se eliminan los elementos de la visita
         int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
         int idVisita = Integer.parseInt(this.jComboBox_IdVisita.getSelectedItem().toString());
         String fechaVisita = this.jTextField_FechaVisita.getText();
@@ -463,6 +467,7 @@ public class FormVisita extends javax.swing.JFrame {
         jTextField_IdVisita.setText("");
         jTextField_FechaVisita.setText("");
         jTextField_Duracion.setText("");
+        
         // ComboBox sin selección
         jComboBox_IdCliente.setSelectedIndex(-1);
         jComboBox_IdVisita.setSelectedIndex(-1);

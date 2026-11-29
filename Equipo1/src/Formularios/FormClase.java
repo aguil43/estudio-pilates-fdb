@@ -17,7 +17,7 @@ public class FormClase extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormClase.class.getName());
 
     /**
-     * Creates new form FormPersona
+     * Creates new form FormClase
      */
     public FormClase() {
         initComponents();
@@ -446,6 +446,7 @@ public class FormClase extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
+        // Se guardan los elementos de la tabla clase
         int id = Integer.parseInt(this.jTextField_Id.getText());
         String nombre = this.jTextField_Nombre.getText();
         String horario = this.jTextField_Horario.getText();
@@ -457,6 +458,7 @@ public class FormClase extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
+        // Se actualizan los elementos de la tabla clase
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String nombre = this.jTextField_Nombre.getText();
         String horario = this.jTextField_Horario.getText();
@@ -468,6 +470,7 @@ public class FormClase extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
+        // Se muestran los elementos de la tabla clase
         String nombre = this.jTextField_Nombre.getText();
         String horario = this.jTextField_Horario.getText();
         int idInstructor = Integer.parseInt(this.jComboBox_IdInstructor.getSelectedItem().toString());
@@ -478,6 +481,7 @@ public class FormClase extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
+        // Se eliminan los elementos de la tabla clase
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String nombre = this.jTextField_Nombre.getText();
         String horario = this.jTextField_Horario.getText();
@@ -512,6 +516,7 @@ public class FormClase extends javax.swing.JFrame {
         jTextField_Id.setText("");
         jTextField_Nombre.setText("");
         jTextField_Horario.setText("");
+        
         // ComboBox sin selección
         jComboBox_Id.setSelectedIndex(-1);
         jComboBox_IdInstructor.setSelectedIndex(-1);

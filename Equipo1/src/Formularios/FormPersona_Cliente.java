@@ -17,7 +17,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormPersona_Cliente.class.getName());
 
     /**
-     * Creates new form FormPersona
+     * Creates new form FormPersona_Cliente
      */
     public FormPersona_Cliente() {
         initComponents();
@@ -57,6 +57,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jComboBox_IdMembresia.setSelectedIndex(-1);
         jComboBox_IdReferente.setSelectedIndex(-1);
         jComboBox_IdClase.setSelectedIndex(-1);
+        
         this.pack();
         this.setLocationRelativeTo(null);
     }
@@ -124,6 +125,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jPanel = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
         jMenuBar = new javax.swing.JMenuBar();
         jMenuInicio = new javax.swing.JMenu();
         jMenuItemRegresar = new javax.swing.JMenuItem();
@@ -446,6 +448,13 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jPanel.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 20, -1, -1));
 
         jPanel1.add(jPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 660, 1410, 40));
+
+        jLabel5.setBackground(new java.awt.Color(233, 191, 220));
+        jLabel5.setFont(new java.awt.Font("Garamond", 1, 16)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(102, 0, 51));
+        jLabel5.setText("                                 Nombre completo del Cliente");
+        jLabel5.setOpaque(true);
+        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 130, 460, 20));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1410, -1));
 
@@ -772,6 +781,8 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
     }
     public static void main(String args[]) {
         FlatLightLaf.setup();
+        
+        //Se eliminó el código generado por netbeans "Nimbus" para realizar diseño más libre en todos los forms
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new FormPersona_Cliente().setVisible(true));
     }
@@ -796,6 +807,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel_ApMat;
     private javax.swing.JLabel jLabel_ApPat;
     private javax.swing.JLabel jLabel_Duracion;

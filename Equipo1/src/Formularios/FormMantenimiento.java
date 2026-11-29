@@ -419,6 +419,7 @@ public class FormMantenimiento extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
+        // Se guardan los elementos del Mantenimiento
         int idMaquina = Integer.parseInt(this.jComboBox_IdMaquina.getSelectedItem().toString());
         int folio = Integer.parseInt(this.jTextField_Folio.getText());
         String fechaMtto = this.jTextField_FechaMtto.getText();
@@ -429,6 +430,7 @@ public class FormMantenimiento extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
+        // Se actualizan los elementos del Mantenimiento
         int idMaquina = Integer.parseInt(this.jComboBox_IdMaquina.getSelectedItem().toString());
         int folio = Integer.parseInt(this.jComboBox_Folio.getSelectedItem().toString());
         String fechaMtto = this.jTextField_FechaMtto.getText();
@@ -439,6 +441,7 @@ public class FormMantenimiento extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
+        // Se muestran los elementos del Mantenimiento
         int idMaquina = Integer.parseInt(this.jComboBox_IdMaquina.getSelectedItem().toString());
         int folio = Integer.parseInt(this.jComboBox_Folio.getSelectedItem().toString());
         String fechaMtto = this.jTextField_FechaMtto.getText();
@@ -449,6 +452,7 @@ public class FormMantenimiento extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
+        // Se elliminan los elementos del Mantenimiento
         int idMaquina = Integer.parseInt(this.jComboBox_IdMaquina.getSelectedItem().toString());
         int folio = Integer.parseInt(this.jComboBox_Folio.getSelectedItem().toString());
         String fechaMtto = this.jTextField_FechaMtto.getText();
@@ -479,6 +483,7 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jTextField_FechaMtto.setText("");
         jTextField_HoraInicio.setText("");
         jTextField_HoraFin.setText("");
+        
         // ComboBox sin selección
         jComboBox_IdMaquina.setSelectedIndex(-1);
         jComboBox_Folio.setSelectedIndex(-1);

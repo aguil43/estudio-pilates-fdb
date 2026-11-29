@@ -17,7 +17,7 @@ public class FormMembresia extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormMembresia.class.getName());
 
     /**
-     * Creates new form FormPersona
+     * Creates new form FormMembresia
      */
     public FormMembresia() {
         initComponents();
@@ -396,6 +396,7 @@ public class FormMembresia extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
+        // Se guardan los elementos de la tabla membresia
         int id = Integer.parseInt(this.jTextField_Id.getText());
         String tipo = this.jComboBox_Tipo.getSelectedItem().toString();
         double costo = Double.parseDouble(this.jTextField_CostoMensual.getText());
@@ -404,6 +405,7 @@ public class FormMembresia extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
+        // Se actualizan los elementos de la tabla membresia
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String tipo = this.jComboBox_Tipo.getSelectedItem().toString();
         double costo = Double.parseDouble(this.jTextField_CostoMensual.getText());
@@ -412,6 +414,7 @@ public class FormMembresia extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
+        // Se muestran los elementos de la tabla membresia
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String tipo = this.jComboBox_Tipo.getSelectedItem().toString();
         double costo = Double.parseDouble(this.jTextField_CostoMensual.getText());
@@ -420,6 +423,7 @@ public class FormMembresia extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
+        // Se eliminan los elementos de la tabla membresia
         int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
         String tipo = this.jComboBox_Tipo.getSelectedItem().toString();
         double costo = Double.parseDouble(this.jTextField_CostoMensual.getText());
@@ -446,6 +450,7 @@ public class FormMembresia extends javax.swing.JFrame {
         // Datos
         jTextField_Id.setText("");
         jTextField_CostoMensual.setText("");
+        
         // ComboBox sin selección
         jComboBox_Id.setSelectedIndex(-1);
         jComboBox_Tipo.setSelectedIndex(-1);
