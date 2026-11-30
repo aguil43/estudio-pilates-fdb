@@ -4,6 +4,7 @@
  */
 package Formularios;
 
+import Clases.DatosAleatorios;
 import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.JOptionPane;
 
@@ -16,6 +17,8 @@ public class FormHistorialMedico extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormHistorialMedico.class.getName());
 
+    private DatosAleatorios datos = new DatosAleatorios();
+    
     /**
      * Creates new form FormHistorialMedico
      */
@@ -125,7 +128,7 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         jLabel_Titulo.setText("Historial Médico");
         jPanel1.add(jLabel_Titulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 30, 740, 100));
 
-        jButtonSiguiente.setBackground(new java.awt.Color(253, 195, 253));
+        jButtonSiguiente.setBackground(new java.awt.Color(210, 197, 222));
         jButtonSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/next.png"))); // NOI18N
         jButtonSiguiente.addActionListener(this::jButtonSiguienteActionPerformed);
         jPanel1.add(jButtonSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(1330, 590, 60, 50));
@@ -508,7 +511,17 @@ public class FormHistorialMedico extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonSiguienteActionPerformed
 
     private void jButton_AleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_AleatoriosActionPerformed
+        limpiarCampos();
         //Aleatorios del Panel de datos
+        jTextField_IdHistorial.setText(""+datos.idHistorial());
+        jTextField_Descripcion.setText(""+datos.descripcion());
+        jTextField_FechaUltAct.setText(""+datos.fechaReciente());
+        jTextField_Nombre1.setText(""+datos.nombresPropios());
+        jTextField_Nombre2.setText(""+datos.nombresPropios());
+        jTextField_ApPat.setText(""+datos.apellidosPatMat());
+        jTextField_ApMat.setText(""+datos.apellidosPatMat());
+        jTextField_Hospital1.setText(""+datos.hospitalM());
+        jTextField_Hospital2.setText(""+datos.hospitalM());
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed

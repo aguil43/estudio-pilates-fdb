@@ -4,6 +4,7 @@
  */
 package Formularios;
 
+import Clases.DatosAleatorios;
 import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.JOptionPane;
 
@@ -16,6 +17,8 @@ public class FormPersona_Recepcionista extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormPersona_Recepcionista.class.getName());
 
+    private DatosAleatorios datos = new DatosAleatorios();
+    
     /**
      * Creates new form FormPersona_Recepcionista
      */
@@ -549,7 +552,14 @@ public class FormPersona_Recepcionista extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonSiguienteActionPerformed
 
     private void jButton_Aleatorios1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_Aleatorios1ActionPerformed
+        limpiarCampos();
         // Aleatorios del Panel de datos personales
+        jTextField_Id.setText(""+datos.idCliente());
+        jTextField_Nombre1.setText(""+datos.nombresPropios());
+        jTextField_Nombre2.setText(""+datos.nombresPropios());
+        jTextField_ApPat.setText(""+datos.apellidosPatMat());
+        jTextField_ApMat.setText(""+datos.apellidosPatMat());
+        jTextField_FechaNac.setText(""+datos.fechaNacimiento());
     }//GEN-LAST:event_jButton_Aleatorios1ActionPerformed
 
     private void jButton_SiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_SiguienteActionPerformed
@@ -560,6 +570,8 @@ public class FormPersona_Recepcionista extends javax.swing.JFrame {
 
     private void jButton_Aleatorios2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_Aleatorios2ActionPerformed
         //Aleatorios del Panel de datos Adicionales
+        jTextField_FechaContrato.setText(""+datos.fechaC_FechaR_FechaA());
+        jTextField_Correo.setText(""+datos.servicioCorreo(jTextField_Nombre1.getText(), jTextField_ApPat.getText()));
     }//GEN-LAST:event_jButton_Aleatorios2ActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed

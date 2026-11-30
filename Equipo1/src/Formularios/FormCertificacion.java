@@ -4,6 +4,7 @@
  */
 package Formularios;
 
+import Clases.DatosAleatorios;
 import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.JOptionPane;
 
@@ -16,6 +17,8 @@ public class FormCertificacion extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormCertificacion.class.getName());
 
+    private DatosAleatorios datos = new DatosAleatorios();
+    
     /**
      * Creates new form FormCertificacion
      */
@@ -455,7 +458,12 @@ public class FormCertificacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonSiguienteActionPerformed
 
     private void jButton_AleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_AleatoriosActionPerformed
+        limpiarCampos();
         //Aleatorios del Panel de datos
+        jTextField_Id.setText(""+datos.idCertificacion());
+        jTextField_Nombre.setText(""+datos.nombreCertificado());
+        jTextField_Validez.setText(""+datos.validez_duracio());
+        jTextField_FechaCertificacion.setText(""+datos.fechaC_FechaR_FechaA());
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed

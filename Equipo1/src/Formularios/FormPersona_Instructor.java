@@ -4,7 +4,9 @@
  */
 package Formularios;
 
+import Clases.DatosAleatorios;
 import com.formdev.flatlaf.FlatLightLaf;
+import java.util.Random;
 import javax.swing.JOptionPane;
 
 /**
@@ -16,6 +18,8 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormPersona_Instructor.class.getName());
 
+    private Random azar = new Random();
+    private DatosAleatorios datos = new DatosAleatorios();
     /**
      * Creates new form FormPersona_Instructor
      */
@@ -586,17 +590,29 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonSiguienteActionPerformed
 
     private void jButton_Aleatorios1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_Aleatorios1ActionPerformed
+        limpiarCampos();
         // Aleatorios del Panel de datos personales
+        jTextField_Id.setText(""+datos.idCliente());
+        jTextField_Nombre1.setText(""+datos.nombresPropios());
+        jTextField_Nombre2.setText(""+datos.nombresPropios());
+        jTextField_ApPat.setText(""+datos.apellidosPatMat());
+        jTextField_ApMat.setText(""+datos.apellidosPatMat());
+        jTextField_FechaNac.setText(""+datos.fechaNacimiento());
     }//GEN-LAST:event_jButton_Aleatorios1ActionPerformed
 
     private void jButton_SiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_SiguienteActionPerformed
-        //Se guardan los datos de la tabla de persona
         jPanelDatosPersonales.setVisible(false);
         jPanelDatosAdicionales.setVisible(true);
     }//GEN-LAST:event_jButton_SiguienteActionPerformed
 
     private void jButton_Aleatorios2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_Aleatorios2ActionPerformed
         //Aleatorios del Panel de datos Adicionales
+        jTextField_FechaContrato.setText(""+datos.fechaC_FechaR_FechaA());
+        jTextField_Telefono.setText(""+datos.telefono());
+        jTextField_Correo.setText(""+datos.servicioCorreo(jTextField_Nombre1.getText(), jTextField_ApPat.getText()));
+        jTextField_Horario.setText(""+ datos.horario());
+        jTextField_Validez.setText(""+datos.validez_duracio());
+        jTextField_FechaCertificacion.setText(""+datos.fechaC_FechaR_FechaA());
     }//GEN-LAST:event_jButton_Aleatorios2ActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed

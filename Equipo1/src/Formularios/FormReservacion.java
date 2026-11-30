@@ -4,6 +4,7 @@
  */
 package Formularios;
 
+import Clases.DatosAleatorios;
 import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.JOptionPane;
 
@@ -16,6 +17,8 @@ public class FormReservacion extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormReservacion.class.getName());
 
+    private DatosAleatorios datos = new DatosAleatorios();
+    
     /**
      * Creates new form FormReservacion
      */
@@ -117,7 +120,7 @@ public class FormReservacion extends javax.swing.JFrame {
         jLabel_Titulo.setText("Reservación");
         jPanel1.add(jLabel_Titulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 30, 530, 100));
 
-        jButtonSiguiente.setBackground(new java.awt.Color(253, 195, 253));
+        jButtonSiguiente.setBackground(new java.awt.Color(210, 197, 222));
         jButtonSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/next.png"))); // NOI18N
         jButtonSiguiente.addActionListener(this::jButtonSiguienteActionPerformed);
         jPanel1.add(jButtonSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(1330, 590, 60, 50));
@@ -467,7 +470,12 @@ public class FormReservacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonSiguienteActionPerformed
 
     private void jButton_AleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_AleatoriosActionPerformed
+        limpiarCampos();
         //Aleatorios del Panel de datos
+        jTextField_IdReserva.setText(""+datos.idReservacion());
+        jTextField_FechaReserva.setText(""+datos.fechaReciente());
+        jTextField_HoraInicio.setText(""+datos.horaInicio());
+        jTextField_HoraFin.setText(""+datos.horaFin());
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed

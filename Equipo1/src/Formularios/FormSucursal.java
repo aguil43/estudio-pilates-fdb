@@ -4,6 +4,7 @@
  */
 package Formularios;
 
+import Clases.DatosAleatorios;
 import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.JOptionPane;
 
@@ -16,6 +17,8 @@ public class FormSucursal extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormSucursal.class.getName());
 
+    private DatosAleatorios datos = new DatosAleatorios();
+    
     /**
      * Creates new form FormSucursal
      */
@@ -442,7 +445,15 @@ public class FormSucursal extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonSiguienteActionPerformed
 
     private void jButton_AleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_AleatoriosActionPerformed
+        limpiarCampos();
         //Aleatorios del Panel de datos Adicionales
+        jTextField_Id.setText(""+datos.idSucursal());
+        jTextField_Nombre.setText(""+datos.nombreSucursal());
+        jTextField_Calle.setText(""+datos.calles());
+        jTextField_Numero.setText(""+datos.numExterior());
+        jTextField_Colonia.setText(""+datos.colonias());
+        jTextField_Cd.setText(""+datos.ciudades());
+        jTextField_Cp.setText(""+datos.codigoPostal());
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
