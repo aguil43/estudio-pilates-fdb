@@ -4,7 +4,9 @@
  */
 package Formularios;
 
+import Clases.DatosAleatorios;
 import com.formdev.flatlaf.FlatLightLaf;
+import java.util.Random;
 import javax.swing.JOptionPane;
 
 /**
@@ -16,6 +18,10 @@ public class FormMembresia extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormMembresia.class.getName());
 
+     
+    private Random azar = new Random();
+    private DatosAleatorios datos = new DatosAleatorios();
+    
     /**
      * Creates new form FormMembresia
      */
@@ -39,7 +45,7 @@ public class FormMembresia extends javax.swing.JFrame {
         this.pack();
         this.setLocationRelativeTo(null);
     }
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -393,6 +399,11 @@ public class FormMembresia extends javax.swing.JFrame {
 
     private void jButton_AleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_AleatoriosActionPerformed
         //Aleatorios del Panel de datos
+        limpiarCampos();
+        // Datos
+        // Datos
+        jTextField_Id.setText(""+datos.idMembresia());
+        jTextField_CostoMensual.setText(""+datos.costoMensual());
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed

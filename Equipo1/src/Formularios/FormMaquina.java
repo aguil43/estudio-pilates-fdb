@@ -4,6 +4,7 @@
  */
 package Formularios;
 
+import Clases.DatosAleatorios;
 import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.JOptionPane;
 
@@ -16,6 +17,8 @@ public class FormMaquina extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormMaquina.class.getName());
 
+    private DatosAleatorios datos = new DatosAleatorios();
+    
     /**
      * Creates new form FormMaquina
      */
@@ -416,7 +419,11 @@ public class FormMaquina extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonSiguienteActionPerformed
 
     private void jButton_AleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_AleatoriosActionPerformed
+        limpiarCampos();
         //Aleatorios del Panel de datos Adicionales
+        jTextField_Id.setText(""+datos.idMaquina());
+        jTextField_Marca.setText(""+datos.marcaMaquina());
+        jTextField_Modelo.setText(""+datos.modeloMaquina());
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed

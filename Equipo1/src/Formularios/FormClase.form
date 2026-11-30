@@ -401,11 +401,7 @@
                     </Property>
                     <Property name="maximumRowCount" type="int" value="3"/>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                      <StringArray count="3">
-                        <StringItem index="0" value="DIAMOND"/>
-                        <StringItem index="1" value="PREMIUM"/>
-                        <StringItem index="2" value="BASIC"/>
-                      </StringArray>
+                      <StringArray count="0"/>
                     </Property>
                     <Property name="selectedIndex" type="int" value="-1"/>
                   </Properties>

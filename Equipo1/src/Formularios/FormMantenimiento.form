@@ -256,7 +256,7 @@
         <Component class="javax.swing.JButton" name="jButtonSiguiente">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="fd" green="c3" red="fd" type="rgb"/>
+              <Color blue="de" green="c5" red="d2" type="rgb"/>
             </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/Formularios/next.png"/>

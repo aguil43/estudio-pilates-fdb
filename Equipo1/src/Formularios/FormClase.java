@@ -4,6 +4,7 @@
  */
 package Formularios;
 
+import Clases.DatosAleatorios;
 import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.JOptionPane;
 
@@ -16,6 +17,8 @@ public class FormClase extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormClase.class.getName());
 
+    private DatosAleatorios datos = new DatosAleatorios();
+    
     /**
      * Creates new form FormClase
      */
@@ -146,7 +149,6 @@ public class FormClase extends javax.swing.JFrame {
         jComboBox_IdInstructor.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
         jComboBox_IdInstructor.setForeground(new java.awt.Color(255, 255, 255));
         jComboBox_IdInstructor.setMaximumRowCount(3);
-        jComboBox_IdInstructor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "DIAMOND", "PREMIUM", "BASIC" }));
         jComboBox_IdInstructor.setSelectedIndex(-1);
         jPanelDatos.add(jComboBox_IdInstructor, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 390, 210, 31));
 
@@ -442,7 +444,11 @@ public class FormClase extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonSiguienteActionPerformed
 
     private void jButton_AleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_AleatoriosActionPerformed
+        limpiarCampos();
         //Aleatorios del Panel de datos
+        jTextField_Id.setText(""+datos.idClase());
+        jTextField_Nombre.setText(""+datos.nombreClase());
+        jTextField_Horario.setText(""+datos.horario());
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
