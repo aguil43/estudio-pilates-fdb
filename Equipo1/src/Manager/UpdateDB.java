@@ -1,0 +1,48 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package Manager;
+
+import java.sql.SQLException;
+import java.sql.PreparedStatement;
+import java.sql.Date;
+import java.time.LocalDate;
+import Utils.SqlTypes;
+
+/**
+ *
+ * @author aguil
+ */
+public class UpdateDB {
+    
+    private Connector con;
+    
+    public UpdateDB(Connector _con){
+        this.con = _con;
+    }
+    
+    public <E extends Enum<E>> void updateTable(Class<E> table, int col, String value, int colCond, int cond){
+        String query = "UPDATE " + table.getSimpleName() + " SET " + table.getEnumConstants()[col] + " =?" + " WHERE " + table.getEnumConstants()[colCond] + " =?";
+        int[] types = SqlTypes.tableTypes(table);
+        
+        try{
+            con.connect();
+            PreparedStatement statement = con.getCon().prepareStatement(query);
+            switch(types[col]){
+                case 4 -> statement.setInt(1, Integer.parseInt(value));
+                case 12 -> statement.setString(1, value);
+                case 91 -> statement.setDate(1, Date.valueOf(LocalDate.parse(value)));
+                case 8 -> statement.setDouble(1, Double.parseDouble(value));
+            }
+            statement.setInt(2, cond);
+            statement.executeUpdate();
+            System.out.println(statement.toString());
+        }catch(SQLException e){
+            System.out.println("Error al actualizar " + e.getMessage());
+        }finally{
+            con.disconnect();
+        }
+    }
+    
+}

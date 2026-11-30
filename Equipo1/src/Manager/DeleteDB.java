@@ -1,0 +1,53 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package Manager;
+
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+/**
+ *
+ * @author aguil
+ */
+public class DeleteDB {
+    
+    private Connector con;
+    
+    public DeleteDB(Connector _con){
+        this.con = _con;
+    }
+    
+    public <E extends Enum<E>> void deleteValue(Class<E> table, int col, int cond){
+        String query = "DELETE FROM " + table.getSimpleName() + " WHERE " + table.getEnumConstants()[col] + "=?;";
+        try{
+            con.connect();
+            PreparedStatement statement = con.getCon().prepareStatement(query);
+            statement.setInt(1, cond);
+            statement.executeUpdate();
+            System.out.println("Registro eliminado de " + table.getSimpleName() + "con " + table.getEnumConstants()[col] + " = " + cond);
+        }catch(SQLException e){
+            System.out.println("Error al eliminar registro: " + e.getMessage());
+        }finally{
+            con.disconnect();
+        }
+    }
+    
+    public <E extends Enum<E>> void deleteValueWithAnd(Class<E> table, int col, int cond, int col2, int cond2){
+        String query = "DELETE FROM " + table.getSimpleName() + " WHERE " + table.getEnumConstants()[col] + "=? AND " + table.getEnumConstants()[col2] + "=?;";
+        try{
+            con.connect();
+            PreparedStatement statement = con.getCon().prepareStatement(query);
+            statement.setInt(1, cond);
+            statement.setInt(2, cond2);
+            statement.executeUpdate();
+            System.out.println("Registro eliminado de " + table.getSimpleName() + "con " + table.getEnumConstants()[col] + " = " + cond + " y " + table.getEnumConstants()[col2] + " = " + cond2);
+        }catch(SQLException e){
+            System.out.println("Error al eliminar registro: " + e.getMessage());
+        }finally{
+            con.disconnect();
+        }
+    }
+    
+}

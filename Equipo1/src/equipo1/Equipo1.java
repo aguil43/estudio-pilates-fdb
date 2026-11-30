@@ -7,6 +7,8 @@ package equipo1;
 import Manager.Connector;
 import Manager.ReadDB;
 import Manager.CreateDB;
+import Manager.DeleteDB;
+import Manager.UpdateDB;
 import Tables.StrongTable;
 
 /**
@@ -23,6 +25,8 @@ public class Equipo1 {
         Connector con = new Connector();
         ReadDB rd = new ReadDB(con);
         CreateDB cr = new CreateDB(con);
+        DeleteDB dl = new DeleteDB(con);
+        UpdateDB up = new UpdateDB(con);
         
         int[] indexes = {0, 2, 3};
         
@@ -38,7 +42,13 @@ public class Equipo1 {
 //        rd.readRowTable(StrongTable.persona.class, 0, "1");
 
         // Create db test
-        Object[] values = {"0", "Yanelli", "", "Avila", "", "2026-10-06"};
-        cr.insertAllValues(StrongTable.persona.class, values);
+//        Object[] values = {"0", "Yanelli", "", "Avila", "", "2026-10-06"};
+//        cr.insertAllValues(StrongTable.persona.class, values);
+
+        // Delete db test
+//        dl.deleteValue(StrongTable.persona.class, 0, 5);
+        
+        // Update db test
+//        up.updateTable(StrongTable.persona.class, 1, "Alejandro", 0, 1);
     }
 }
