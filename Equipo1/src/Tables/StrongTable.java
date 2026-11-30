@@ -15,7 +15,7 @@ public class StrongTable {
         sgNom,
         apPat,
         apMat,
-        fechaNacimiento
+        fechaNac
     }
 
     public enum membresia{
@@ -55,7 +55,7 @@ public class StrongTable {
     }
 
     public enum cliente{
-        idPersona,
+        id,
         fechaRegistro,
         idMembresia,
         duracion,

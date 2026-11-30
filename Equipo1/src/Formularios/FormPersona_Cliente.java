@@ -5,9 +5,20 @@
 package Formularios;
 
 import Clases.DatosAleatorios;
+import Manager.Connector;
+import Manager.CreateDB;
+import Manager.DeleteDB;
+import Manager.ReadDB;
+import Tables.StrongTable;
+import Utils.Opcion;
 import com.formdev.flatlaf.FlatLightLaf;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Random;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import java.util.Date;
+import javax.swing.JComboBox;
 
 /**
  * Herencia de la entidad Persona
@@ -20,6 +31,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 
     private Random azar = new Random();
     private DatosAleatorios datos = new DatosAleatorios();
+    private Connector con = new Connector();
     
     /**
      * Creates new form FormPersona_Cliente
@@ -58,13 +70,13 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         this.jButton_MasTelefonos1.setVisible(false);
         this.jTextField_Telefono3.setVisible(false);
         this.jComboBox_Id.setSelectedIndex(-1);
-        this.jComboBox_IdSesion.setSelectedIndex(-1);
         jComboBox_IdMembresia.setSelectedIndex(-1);
         jComboBox_IdReferente.setSelectedIndex(-1);
-        jComboBox_IdClase.setSelectedIndex(-1);
         
         this.pack();
         this.setLocationRelativeTo(null);
+        
+        
     }
 
     /**
@@ -114,10 +126,6 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jTextField_Telefono1 = new javax.swing.JTextField();
         jTextField_Telefono2 = new javax.swing.JTextField();
         jTextField_Telefono3 = new javax.swing.JTextField();
-        jLabel_IdClase = new javax.swing.JLabel();
-        jComboBox_IdClase = new javax.swing.JComboBox<>();
-        jLabel_IdSesion = new javax.swing.JLabel();
-        jComboBox_IdSesion = new javax.swing.JComboBox<>();
         jButton_MasTelefonos = new javax.swing.JButton();
         jButton_MasTelefonos1 = new javax.swing.JButton();
         jButton_Aleatorios2 = new javax.swing.JButton();
@@ -186,6 +194,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jComboBox_Id.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
         jComboBox_Id.setForeground(new java.awt.Color(255, 255, 255));
         jComboBox_Id.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox_Id.addItemListener(this::jComboBox_IdItemStateChanged);
         jPanelDatosPersonales.add(jComboBox_Id, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 150, 210, -1));
 
         jLabel_Nombre1.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -332,26 +341,6 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jTextField_Telefono3.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatosAdicionales.add(jTextField_Telefono3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 570, 170, -1));
 
-        jLabel_IdClase.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
-        jLabel_IdClase.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel_IdClase.setText("Identificación de la Clase:");
-        jPanelDatosAdicionales.add(jLabel_IdClase, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 360, -1, 30));
-
-        jComboBox_IdClase.setBackground(new java.awt.Color(197, 143, 180));
-        jComboBox_IdClase.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jComboBox_IdClase.setForeground(new java.awt.Color(255, 255, 255));
-        jPanelDatosAdicionales.add(jComboBox_IdClase, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 390, 210, 31));
-
-        jLabel_IdSesion.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
-        jLabel_IdSesion.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel_IdSesion.setText("Identificación de la Sesión:");
-        jPanelDatosAdicionales.add(jLabel_IdSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 420, -1, 30));
-
-        jComboBox_IdSesion.setBackground(new java.awt.Color(197, 143, 180));
-        jComboBox_IdSesion.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
-        jComboBox_IdSesion.setForeground(new java.awt.Color(255, 255, 255));
-        jPanelDatosAdicionales.add(jComboBox_IdSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 450, 210, 31));
-
         jButton_MasTelefonos.setBackground(new java.awt.Color(196, 137, 177));
         jButton_MasTelefonos.setFont(new java.awt.Font("Gill Sans Ultra Bold Condensed", 1, 12)); // NOI18N
         jButton_MasTelefonos.setForeground(new java.awt.Color(153, 0, 102));
@@ -415,11 +404,11 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Identificación", "Primer Nombre", "Segundo Nombre", "Apellido Paterno", "Apellido Materno", "Fecha de Nac", "Fecha de Registro", "Id Membresia", "Duración", "Fecha de Adquisición", "Id Referente", "Telefónos", "Id Clase", "Id Sesión"
+                "Identificación", "Primer Nombre", "Segundo Nombre", "Apellido Paterno", "Apellido Materno", "Fecha de Nac", "Fecha de Registro", "Id Membresia", "Duración", "Fecha de Adquisición", "Id Referente", "Telefónos"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false, false, false, false, false, false, false
+                false, false, false, false, false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -432,8 +421,6 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
             jTable.getColumnModel().getColumn(7).setPreferredWidth(50);
             jTable.getColumnModel().getColumn(8).setPreferredWidth(25);
             jTable.getColumnModel().getColumn(10).setPreferredWidth(30);
-            jTable.getColumnModel().getColumn(12).setPreferredWidth(25);
-            jTable.getColumnModel().getColumn(13).setPreferredWidth(25);
         }
 
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 150, 1390, -1));
@@ -570,6 +557,10 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
         jButton_Eliminar.setVisible(false);
+        
+        ReadDB rd = new ReadDB(con);
+        this.llenarComboBox(jComboBox_IdMembresia, rd.readTable(StrongTable.membresia.class, new int[]{0, 1}));
+        this.llenarComboBox(jComboBox_IdReferente, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
     }//GEN-LAST:event_jMenuItemInsertarActionPerformed
 
     private void jMenuItemModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemModificarActionPerformed
@@ -583,6 +574,10 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(true);
         jButton_Mostrar.setVisible(false);
         jButton_Eliminar.setVisible(false);
+        
+        // TODO: Revisar que lso combo box correspondientes se seleccione la opcion que de verdad le corresponde
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_Id, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
     }//GEN-LAST:event_jMenuItemModificarActionPerformed
 
     private void jMenuItemMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarActionPerformed
@@ -596,6 +591,10 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(true);
         jButton_Eliminar.setVisible(false);
+        
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_Id, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+
     }//GEN-LAST:event_jMenuItemMostrarActionPerformed
 
     private void jMenuItemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemEliminarActionPerformed
@@ -609,13 +608,20 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
         jButton_Eliminar.setVisible(true);
+        
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_Id, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
     }//GEN-LAST:event_jMenuItemEliminarActionPerformed
 
     private void jMenuItemMostrarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarTodoActionPerformed
         limpiarCampos();
+        ((DefaultTableModel) jTable.getModel()).setRowCount(0);
         jPanelDatosPersonales.setVisible(false);
         jPanelDatosAdicionales.setVisible(false);
         //Mostrar todos los registros
+        ReadDB rd = new ReadDB(con);
+        ArrayList<Object[]> info = rd.readTableJoin(StrongTable.persona.class,new int[]{0, 1, 2, 3, 4, 5}, StrongTable.cliente.class, new int[]{1, 2, 3, 4, 5}, new int[]{0,0});
+        this.mostrarTabla(info);
     }//GEN-LAST:event_jMenuItemMostrarTodoActionPerformed
 
     private void jButtonSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSiguienteActionPerformed
@@ -670,15 +676,20 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         String fechaNac = this.jTextField_FechaNac.getText();
         // Se guardan los elementos de la tabla Cliente, el multivaluado telefono y la relacion cliente_sesion
         String fechaReg = this.jTextField_FechaRegistro.getText();
-        int idMembresia = Integer.parseInt(this.jComboBox_IdMembresia.getSelectedItem().toString());
+        int idMembresia = ((Opcion) this.jComboBox_IdMembresia.getSelectedItem()).getValor();
         int duracion = Integer.parseInt(this.jTextField_Duracion.getText());
         String fechaAdq = this.jTextField_FechaAdq.getText();
-        int idReferente = Integer.parseInt(this.jComboBox_IdReferente.getSelectedItem().toString());
+        int idReferente = ((Opcion) this.jComboBox_IdReferente.getSelectedItem()).getValor();
         String telefono1 = this.jTextField_Telefono1.getText();
         String telefono2 = this.jTextField_Telefono2.getText();
         String telefono3 = this.jTextField_Telefono3.getText();
-        int idClase = Integer.parseInt(this.jComboBox_IdClase.getSelectedItem().toString());
-        int idSesion = Integer.parseInt(this.jComboBox_IdSesion.getSelectedItem().toString());
+
+        Object[] persona = {id, primNombre, segNombre, apPat, apMat, fechaNac};
+        Object[] cliente = {id, fechaReg, idMembresia, duracion, fechaAdq, idReferente};
+        
+        CreateDB cr = new CreateDB(con);
+        cr.insertAllValues(StrongTable.persona.class, persona);
+        cr.insertAllValues(StrongTable.cliente.class, cliente);
         
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
@@ -700,8 +711,6 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         String telefono1 = this.jTextField_Telefono1.getText();
         String telefono2 = this.jTextField_Telefono2.getText();
         String telefono3 = this.jTextField_Telefono3.getText();
-        int idClase = Integer.parseInt(this.jComboBox_IdClase.getSelectedItem().toString());
-        int idSesion = Integer.parseInt(this.jComboBox_IdSesion.getSelectedItem().toString());
         
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
@@ -723,45 +732,91 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         String telefono1 = this.jTextField_Telefono1.getText();
         String telefono2 = this.jTextField_Telefono2.getText();
         String telefono3 = this.jTextField_Telefono3.getText();
-        int idClase = Integer.parseInt(this.jComboBox_IdClase.getSelectedItem().toString());
-        int idSesion = Integer.parseInt(this.jComboBox_IdSesion.getSelectedItem().toString());
         
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
         // Se eliminan los elementos de persona
-        int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
-        String primNombre = this.jTextField_Nombre1.getText();
-        String segNombre = this.jTextField_Nombre2.getText();
-        String apPat = this.jTextField_ApPat.getText();
-        String apMat = this.jTextField_ApMat.getText();
-        String fechaNac = this.jTextField_FechaNac.getText();
-        // Se eliminan los elementos de la tabla Cliente, el multivaluado telefono y la relacion cliente_sesion
-        String fechaReg = this.jTextField_FechaRegistro.getText();
-        int idMembresia = Integer.parseInt(this.jComboBox_IdMembresia.getSelectedItem().toString());
-        int duracion = Integer.parseInt(this.jTextField_Duracion.getText());
-        String fechaAdq = this.jTextField_FechaAdq.getText();
-        int idReferente = Integer.parseInt(this.jComboBox_IdReferente.getSelectedItem().toString());
-        String telefono1 = this.jTextField_Telefono1.getText();
-        String telefono2 = this.jTextField_Telefono2.getText();
-        String telefono3 = this.jTextField_Telefono3.getText();
-        int idClase = Integer.parseInt(this.jComboBox_IdClase.getSelectedItem().toString());
-        int idSesion = Integer.parseInt(this.jComboBox_IdSesion.getSelectedItem().toString());
-        
+        int id = ((Opcion) this.jComboBox_Id.getSelectedItem()).getValor();
+//        String primNombre = this.jTextField_Nombre1.getText();
+//        String segNombre = this.jTextField_Nombre2.getText();
+//        String apPat = this.jTextField_ApPat.getText();
+//        String apMat = this.jTextField_ApMat.getText();
+//        String fechaNac = this.jTextField_FechaNac.getText();
+//        // Se eliminan los elementos de la tabla Cliente, el multivaluado telefono y la relacion cliente_sesion
+//        String fechaReg = this.jTextField_FechaRegistro.getText();
+//        //int idMembresia = Integer.parseInt(this.jComboBox_IdMembresia.getSelectedItem().toString());
+//        int duracion = Integer.parseInt(this.jTextField_Duracion.getText());
+//        String fechaAdq = this.jTextField_FechaAdq.getText();
+//        // int idReferente = Integer.parseInt(this.jComboBox_IdReferente.getSelectedItem().toString());
+//        String telefono1 = this.jTextField_Telefono1.getText();
+//        String telefono2 = this.jTextField_Telefono2.getText();
+//        String telefono3 = this.jTextField_Telefono3.getText();
+//        
         int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres eliminar este registro?");
         if (opc == 0) 
         {
             int op = JOptionPane.showConfirmDialog(rootPane, "¿De verdad estás seguro de querer eliminar el registro?");
             if(op == 0)
             {
-                //Eliminar
+                DeleteDB dl = new DeleteDB(con);
+                dl.deleteValue(StrongTable.persona.class, 0, id);
             }
         }
         
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_EliminarActionPerformed
 
+    private void jComboBox_IdItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboBox_IdItemStateChanged
+        // TODO add your handling code here:
+        try{
+            Opcion sel = (Opcion)jComboBox_Id.getSelectedItem();
+            cargarDatos(sel.getValor());
+        }catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jComboBox_IdItemStateChanged
+    
+    private void cargarDatos(int id){
+        // TODO: terminar actualizacion de los datos
+        jComboBox_IdMembresia.removeAllItems();
+        jComboBox_IdReferente.removeAllItems();
+        ReadDB rd = new ReadDB(con);
+        Object[] info = rd.readTableJoin(StrongTable.persona.class,new int[]{0, 1, 2, 3, 4, 5}, StrongTable.cliente.class, new int[]{1, 2, 3, 4, 5}, new int[]{0,0}, id).get(0);
+        
+        this.jTextField_Nombre1.setText(info[1].toString());
+        this.jTextField_Nombre2.setText(info[2].toString());
+        this.jTextField_ApPat.setText(info[3].toString());
+        this.jTextField_ApMat.setText(info[4].toString());
+        this.jTextField_FechaNac.setText(info[5].toString());
+        // Se muestran los elementos de la tabla Cliente, el multivaluado telefono y la relacion cliente_sesion
+        this.jTextField_FechaRegistro.setText(info[6].toString());
+        this.jComboBox_IdMembresia.setSelectedIndex(-1);
+        this.jTextField_Duracion.setText(info[8].toString());
+        this.jTextField_FechaAdq.setText(info[9].toString());
+        this.jComboBox_IdReferente.setSelectedIndex(-1);
+        this.llenarComboBox(jComboBox_IdMembresia, rd.readTable(StrongTable.membresia.class, new int[]{0, 1}));
+        this.llenarComboBox(jComboBox_IdReferente, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+        String telefono1 = this.jTextField_Telefono1.getText();
+        String telefono2 = this.jTextField_Telefono2.getText();
+        String telefono3 = this.jTextField_Telefono3.getText();
+    }
+    
+    private void mostrarTabla(ArrayList<Object[]> info){
+        DefaultTableModel model = (DefaultTableModel) jTable.getModel();
+        for(int i = 0; i < info.size(); i++){
+            model.addRow(info.get(i));
+        }
+        jTable.setModel(model);
+    }
+    
+    private void llenarComboBox(JComboBox combo, ArrayList<Object[]> info){
+        for(int i = 0; i < info.size(); i++){
+            combo.addItem(new Opcion(Integer.parseInt(info.get(i)[0].toString()), info.get(i)[1].toString()));
+        }
+    }
+    
     /**
      * @param args the command line arguments
      */
@@ -785,11 +840,9 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         jTextField_Telefono3.setText("");
 
         // ComboBox sin selección
-        jComboBox_Id.setSelectedIndex(-1);
-        jComboBox_IdMembresia.setSelectedIndex(-1);
-        jComboBox_IdReferente.setSelectedIndex(-1);
-        jComboBox_IdClase.setSelectedIndex(-1);
-        jComboBox_IdSesion.setSelectedIndex(-1);
+        jComboBox_Id.removeAllItems();
+        jComboBox_IdMembresia.removeAllItems();
+        jComboBox_IdReferente.removeAllItems();
 
         // Ocultar de nuevo los teléfonos extra
         jTextField_Telefono2.setVisible(false);
@@ -816,10 +869,8 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
     private javax.swing.JButton jButton_Mostrar;
     private javax.swing.JButton jButton_Siguiente;
     private javax.swing.JComboBox<String> jComboBox_Id;
-    private javax.swing.JComboBox<String> jComboBox_IdClase;
     private javax.swing.JComboBox<String> jComboBox_IdMembresia;
     private javax.swing.JComboBox<String> jComboBox_IdReferente;
-    private javax.swing.JComboBox<String> jComboBox_IdSesion;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -832,9 +883,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel_FechaNac;
     private javax.swing.JLabel jLabel_FechaRegistro;
     private javax.swing.JLabel jLabel_Id;
-    private javax.swing.JLabel jLabel_IdClase;
     private javax.swing.JLabel jLabel_IdReferente;
-    private javax.swing.JLabel jLabel_IdSesion;
     private javax.swing.JLabel jLabel_Logo;
     private javax.swing.JLabel jLabel_Nombre1;
     private javax.swing.JLabel jLabel_Nombre2;

@@ -10,6 +10,7 @@ import Manager.CreateDB;
 import Manager.DeleteDB;
 import Manager.UpdateDB;
 import Tables.StrongTable;
+import java.util.ArrayList;
 
 /**
  *
@@ -40,6 +41,12 @@ public class Equipo1 {
 //        rd.readTable(WeakTable.sesion.class, indexes);
 //        System.out.println("--------------------------");
 //        rd.readRowTable(StrongTable.persona.class, 0, "1");
+//        Object ob;
+//        ob = rd.readTableJoin(StrongTable.persona.class,new int[]{0, 1, 2, 3, 4, 5}, StrongTable.cliente.class, new int[]{1, 2, 3, 4, 5}, new int[]{0,0});
+          ArrayList ob = rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0});
+          for(int i = 0; i < ob.size(); i++){
+              System.out.println(ob.get(i).toString());
+          }
 
         // Create db test
 //        Object[] values = {"0", "Yanelli", "", "Avila", "", "2026-10-06"};
