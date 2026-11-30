@@ -6,6 +6,7 @@ package equipo1;
 
 import Manager.Connector;
 import Manager.ReadDB;
+import Manager.CreateDB;
 import Tables.StrongTable;
 
 /**
@@ -21,17 +22,23 @@ public class Equipo1 {
         // TODO code application logic here
         Connector con = new Connector();
         ReadDB rd = new ReadDB(con);
+        CreateDB cr = new CreateDB(con);
         
         int[] indexes = {0, 2, 3};
         
-        rd.readTable(StrongTable.persona.class, indexes);
-        System.out.println("--------------------------");
-        //rd.readTable(WeakTable.sesion.class);
+        // Read db test
+//        rd.readTable(StrongTable.persona.class);
+//        System.out.println("--------------------------");
+//        rd.readTable(StrongTable.persona.class, indexes);
 //        System.out.println("--------------------------");
 //        rd.readTable(WeakTable.sala.class, indexes);
 //        System.out.println("--------------------------");
 //        rd.readTable(WeakTable.sesion.class, indexes);
 //        System.out.println("--------------------------");
-//        rd.readRowTable(WeakTable.sesion.class, 0, "0");
+//        rd.readRowTable(StrongTable.persona.class, 0, "1");
+
+        // Create db test
+        Object[] values = {"0", "Yanelli", "", "Avila", "", "2026-10-06"};
+        cr.insertAllValues(StrongTable.persona.class, values);
     }
 }

@@ -7,6 +7,7 @@ package Manager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 /**
  *
@@ -26,10 +27,10 @@ public class ReadDB {
     public <E extends Enum<E>> void readTable(Class<E> table){
         String query = "SELECT * FROM " + table.getSimpleName() + ";";
         E[] columns = table.getEnumConstants();
-        System.out.println("Tabla: " + table.getSimpleName());
-        for(E col: columns){
-            System.out.println("Columna: " + col.name() + " | Pos: " + col.ordinal());
-        }
+//        System.out.println("Tabla: " + table.getSimpleName());
+//        for(E col: columns){
+//            System.out.println("Columna: " + col.name() + " | Pos: " + col.ordinal());
+//        }
         System.out.println(query);
         makeQuery(table, query);
     }
@@ -42,7 +43,7 @@ public class ReadDB {
             if(col.ordinal() == cols[i]){
                 if(cols[cols.length - 1] == col.ordinal()){
                     query += col.name() + " ";
-                    i++;
+                    break;
                 }else if(col.ordinal() == cols[i]){
                     query += col.name() + ", ";
                     i++;
@@ -60,37 +61,66 @@ public class ReadDB {
         makeQuery(table, query, cond);
     }
     
-    public <E extends Enum<E>> void makeQuery(Class<E> table, String query){
+    public <E extends Enum<E>> ArrayList makeQuery(Class<E> table, String query){
+        ArrayList<Object[]> result = new ArrayList();
         try{
             con.connect();
             PreparedStatement statement = con.getCon().prepareStatement(query);
             
             ResultSet set = statement.executeQuery();
+            int rowLen = set.getMetaData().getColumnCount();
+            
             while(set.next()){
-                System.out.println(set.getInt(table.getEnumConstants()[0].toString()) + "");
+                Object[] row = new Object[rowLen];
+                for(int i = 0; i < rowLen; i++){
+                    row[i] = set.getObject(i + 1);
+                }
+                result.add(row);
             }
             
             con.disconnect();
                 
+//            E[] columns = table.getEnumConstants();
+//            for(int i = 0; i < result.size(); i++){
+//                for(int j = 0; j < rowLen; j++){
+//                    System.out.println(columns[j].name() + " : " + result.get(i)[j]);
+//                }
+//            }
         }catch(SQLException e){
             System.out.println("Error was occurred at execution time: " + e.getMessage());
         }
+        return result;
     }
     
-    public <E extends Enum<E>> void makeQuery(Class<E> table, String query, String cond){
+    public <E extends Enum<E>> ArrayList makeQuery(Class<E> table, String query, String cond){
+        ArrayList<Object[]> result = new ArrayList();
         try{
             con.connect();
             PreparedStatement statement = con.getCon().prepareStatement(query);
+            statement.setInt(1, Integer.parseInt(cond));
             
             ResultSet set = statement.executeQuery();
+            int rowLen = set.getMetaData().getColumnCount();
+            
             while(set.next()){
-                System.out.println(set.getInt(table.getEnumConstants()[0].toString()) + "");
+                Object[] row = new Object[rowLen];
+                for(int i = 0; i < rowLen; i++){
+                    row[i] = set.getObject(i + 1);
+                }
+                result.add(row);
             }
             
             con.disconnect();
+//            E[] columns = table.getEnumConstants();
+//            for(int i = 0; i < result.size(); i++){
+//                for(int j = 0; j < columns.length; j++){
+//                    System.out.println(columns[j].name() + " : " + result.get(i)[j]);
+//                }
+//            }
                 
         }catch(SQLException e){
-            System.out.println("Error was occurred at execution time: " + e.getMessage());
+            System.out.println("Error was occurred at execution time 2: " + e.getMessage());
         }
+        return result;
     }
 }
