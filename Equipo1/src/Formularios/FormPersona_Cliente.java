@@ -9,6 +9,8 @@ import Manager.Connector;
 import Manager.CreateDB;
 import Manager.DeleteDB;
 import Manager.ReadDB;
+import Manager.UpdateDB;
+import Tables.OtherTable;
 import Tables.StrongTable;
 import Utils.Opcion;
 import com.formdev.flatlaf.FlatLightLaf;
@@ -686,17 +688,23 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 
         Object[] persona = {id, primNombre, segNombre, apPat, apMat, fechaNac};
         Object[] cliente = {id, fechaReg, idMembresia, duracion, fechaAdq, idReferente};
+        Object[] tels = {telefono1, telefono2, telefono3};
         
         CreateDB cr = new CreateDB(con);
         cr.insertAllValues(StrongTable.persona.class, persona);
         cr.insertAllValues(StrongTable.cliente.class, cliente);
+        for (Object tel : tels) {
+            if (tel != "" || tel != null) {
+                cr.insertAllValues(OtherTable.cliente_telefono.class, new Object[]{id, tel});
+            }
+        }
         
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
         // Se actualizan los elementos de persona
-        int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
+        int id = ((Opcion) this.jComboBox_Id.getSelectedItem()).getValor();
         String primNombre = this.jTextField_Nombre1.getText();
         String segNombre = this.jTextField_Nombre2.getText();
         String apPat = this.jTextField_ApPat.getText();
@@ -704,34 +712,59 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         String fechaNac = this.jTextField_FechaNac.getText();
         // Se actualizan los elementos de la tabla Cliente, el multivaluado telefono y la relacion cliente_sesion
         String fechaReg = this.jTextField_FechaRegistro.getText();
-        int idMembresia = Integer.parseInt(this.jComboBox_IdMembresia.getSelectedItem().toString());
+        int idMembresia = ((Opcion) this.jComboBox_IdMembresia.getSelectedItem()).getValor();
         int duracion = Integer.parseInt(this.jTextField_Duracion.getText());
         String fechaAdq = this.jTextField_FechaAdq.getText();
-        int idReferente = Integer.parseInt(this.jComboBox_IdReferente.getSelectedItem().toString());
+        int idReferente = ((Opcion) this.jComboBox_IdReferente.getSelectedItem()).getValor();
         String telefono1 = this.jTextField_Telefono1.getText();
         String telefono2 = this.jTextField_Telefono2.getText();
         String telefono3 = this.jTextField_Telefono3.getText();
+        
+        Object[] persona = {id, primNombre, segNombre, apPat, apMat, fechaNac};
+        Object[] cliente = {id, fechaReg, idMembresia, duracion, fechaAdq, idReferente};
+        Object[] tels = {telefono1, telefono2, telefono3};
+        
+        UpdateDB up = new UpdateDB(con);
+        DeleteDB dl = new DeleteDB(con);
+        CreateDB cr = new CreateDB(con);
+        ReadDB rd = new ReadDB(con);
+        
+        for(int i = 1; i < persona.length; i++){
+            up.updateTable(StrongTable.persona.class, i, persona[i].toString(), 0, id);
+        }
+        
+        for(int i = 1; i < cliente.length; i++){
+            up.updateTable(StrongTable.cliente.class, i, cliente[i].toString(), 0, id);
+        }
+        
+        dl.deleteValue(OtherTable.cliente_telefono.class, 0, id);
+        for (Object tel : tels) {
+            cr.insertAllValues(OtherTable.cliente_telefono.class, new Object[]{id, tel});
+        }
+        
+        ArrayList<Object[]> info = rd.readTableJoin(StrongTable.persona.class,new int[]{0, 1, 2, 3, 4, 5}, StrongTable.cliente.class, new int[]{1, 2, 3, 4, 5}, new int[]{0,0});
+        this.mostrarTabla(info);
         
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
         // Se muestran los elementos de persona
-        int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
-        String primNombre = this.jTextField_Nombre1.getText();
-        String segNombre = this.jTextField_Nombre2.getText();
-        String apPat = this.jTextField_ApPat.getText();
-        String apMat = this.jTextField_ApMat.getText();
-        String fechaNac = this.jTextField_FechaNac.getText();
-        // Se muestran los elementos de la tabla Cliente, el multivaluado telefono y la relacion cliente_sesion
-        String fechaReg = this.jTextField_FechaRegistro.getText();
-        int idMembresia = Integer.parseInt(this.jComboBox_IdMembresia.getSelectedItem().toString());
-        int duracion = Integer.parseInt(this.jTextField_Duracion.getText());
-        String fechaAdq = this.jTextField_FechaAdq.getText();
-        int idReferente = Integer.parseInt(this.jComboBox_IdReferente.getSelectedItem().toString());
-        String telefono1 = this.jTextField_Telefono1.getText();
-        String telefono2 = this.jTextField_Telefono2.getText();
-        String telefono3 = this.jTextField_Telefono3.getText();
+//        int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
+//        String primNombre = this.jTextField_Nombre1.getText();
+//        String segNombre = this.jTextField_Nombre2.getText();
+//        String apPat = this.jTextField_ApPat.getText();
+//        String apMat = this.jTextField_ApMat.getText();
+//        String fechaNac = this.jTextField_FechaNac.getText();
+//        // Se muestran los elementos de la tabla Cliente, el multivaluado telefono y la relacion cliente_sesion
+//        String fechaReg = this.jTextField_FechaRegistro.getText();
+//        int idMembresia = Integer.parseInt(this.jComboBox_IdMembresia.getSelectedItem().toString());
+//        int duracion = Integer.parseInt(this.jTextField_Duracion.getText());
+//        String fechaAdq = this.jTextField_FechaAdq.getText();
+//        int idReferente = Integer.parseInt(this.jComboBox_IdReferente.getSelectedItem().toString());
+//        String telefono1 = this.jTextField_Telefono1.getText();
+//        String telefono2 = this.jTextField_Telefono2.getText();
+//        String telefono3 = this.jTextField_Telefono3.getText();
         
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_MostrarActionPerformed
@@ -753,7 +786,7 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 //        String telefono1 = this.jTextField_Telefono1.getText();
 //        String telefono2 = this.jTextField_Telefono2.getText();
 //        String telefono3 = this.jTextField_Telefono3.getText();
-//        
+        
         int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres eliminar este registro?");
         if (opc == 0) 
         {
@@ -798,15 +831,32 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
         this.jComboBox_IdReferente.setSelectedIndex(-1);
         this.llenarComboBox(jComboBox_IdMembresia, rd.readTable(StrongTable.membresia.class, new int[]{0, 1}));
         this.llenarComboBox(jComboBox_IdReferente, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
-        String telefono1 = this.jTextField_Telefono1.getText();
-        String telefono2 = this.jTextField_Telefono2.getText();
-        String telefono3 = this.jTextField_Telefono3.getText();
+        ArrayList<Object[]> tels = rd.readTable(OtherTable.cliente_telefono.class);
+        if(tels.size() >= 1){
+            this.jTextField_Telefono1.setText(tels.get(0)[1].toString());
+        }
+        if(tels.size() >= 2){
+            this.jTextField_Telefono2.setText(tels.get(1)[1].toString());
+            this.jTextField_Telefono2.setVisible(true);
+            this.jButton_MasTelefonos1.setVisible(true);
+        }
+        if(tels.size() == 3){
+            this.jTextField_Telefono3.setText(tels.get(2)[1].toString());
+            this.jTextField_Telefono3.setVisible(true);
+        }
     }
     
     private void mostrarTabla(ArrayList<Object[]> info){
+        ReadDB rd = new ReadDB(con);
         DefaultTableModel model = (DefaultTableModel) jTable.getModel();
         for(int i = 0; i < info.size(); i++){
             model.addRow(info.get(i));
+            ArrayList<Object[]> phone = rd.readRowTable(OtherTable.cliente_telefono.class, 0, info.get(i)[0].toString());
+            String nums = "";
+            for(int j = 0; j < phone.size(); j++){
+                nums += phone.get(j)[1].toString() + " ";
+            }
+            model.setValueAt(nums, i, 11);
         }
         jTable.setModel(model);
     }

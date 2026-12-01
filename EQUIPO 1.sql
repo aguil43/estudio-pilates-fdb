@@ -65,7 +65,7 @@ CREATE TABLE cliente(
 CREATE TABLE empleado(
 	id				INTEGER NOT NULL PRIMARY KEY UNIQUE,
     fechaContrato	DATE NOT NULL,
-    idSupervisor	INTEGER NOT NULL,
+    idSupervisor	INTEGER NULL,
     CONSTRAINT fk_empleado_persona1 FOREIGN KEY (id) REFERENCES persona(id)  ON DELETE CASCADE,
     CONSTRAINT fk_empleado_empleado1 FOREIGN KEY (idSupervisor) REFERENCES empleado(id) ON DELETE SET NULL
 );
@@ -87,7 +87,7 @@ CREATE TABLE recepcionista(
     correo			VARCHAR(55) NOT NULL,
     idSucursal		INTEGER NOT NULL,
     CONSTRAINT fk_recepcionista_empleado1 FOREIGN KEY (id) REFERENCES empleado(id) ON DELETE CASCADE,
-    CONSTRAINT fk_recepcionista_sucursal1 FOREIGN KEY (idSucursal) REFERENCES sucursal(id) ON DELETE SET NULL,
+    CONSTRAINT fk_recepcionista_sucursal1 FOREIGN KEY (idSucursal) REFERENCES sucursal(id) ON DELETE CASCADE,
     CONSTRAINT chk_recepcionista_turno_1 CHECK(turno in ('M', 'V')),
     CONSTRAINT chk_recepcionista_correo_1 CHECK(correo regexp '^[0-9a-zA-Z._%+-]+@[0-9a-zA-Z.-]+\\.[a-zA-Z]{2,}$')
 );
@@ -132,7 +132,7 @@ CREATE TABLE reservacion(
     horaFin				VARCHAR(5) NOT NULL,
 	idSucursal			INTEGER NOT NULL,
     numSala				INTEGER NOT NULL,
-    idClienteGenerador 	INTEGER NOT NULL,
+    idClienteGenerador 	INTEGER NULL,
     idGenerador			INTEGER NULL,
     CONSTRAINT pk_reservacion1 PRIMARY KEY (idCliente, id),
     CONSTRAINT fk_reservacion_cliente1 FOREIGN KEY (idCliente) REFERENCES cliente(id) ON DELETE CASCADE,

@@ -119,10 +119,10 @@ public class ReadDB {
         return makeQuery(table, query);
     }
     
-    public <E extends Enum<E>> void readRowTable(Class<E> table, int col,String cond){
+    public <E extends Enum<E>> ArrayList<Object[]> readRowTable(Class<E> table, int col,String cond){
         String query = "SELECT * FROM " + table.getSimpleName() + " WHERE " + table.getEnumConstants()[col] + "=?;";
         System.out.println(query);
-        makeQuery(table, query, cond);
+        return makeQuery(table, query, cond);
     }
     
     public <E extends Enum<E>> ArrayList makeQuery(Class<E> table, String query){
