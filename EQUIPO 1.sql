@@ -57,17 +57,17 @@ CREATE TABLE cliente(
     duracion			INTEGER NULL,
     fechaAdquisicion 	DATE NULL,
     idReferente			INTEGER NULL,
-    FOREIGN KEY (id) REFERENCES persona(id),
-    FOREIGN KEY (idMembresia) REFERENCES membresia(id),
-    FOREIGN KEY (idReferente) REFERENCES cliente(id)
+    CONSTRAINT fk_cliente_persona1 FOREIGN KEY (id) REFERENCES persona(id) ON DELETE CASCADE,
+    CONSTRAINT fk_cliente_membresia1 FOREIGN KEY (idMembresia) REFERENCES membresia(id) ON DELETE SET NULL,
+    CONSTRAINT fk_cliente_cliente1 FOREIGN KEY (idReferente) REFERENCES cliente(id) ON DELETE SET NULL
 );
 
 CREATE TABLE empleado(
 	id				INTEGER NOT NULL PRIMARY KEY UNIQUE,
     fechaContrato	DATE NOT NULL,
     idSupervisor	INTEGER NOT NULL,
-    FOREIGN KEY (id) REFERENCES persona(id),
-    FOREIGN KEY (idSupervisor) REFERENCES empleado(id)
+    CONSTRAINT fk_empleado_persona1 FOREIGN KEY (id) REFERENCES persona(id)  ON DELETE CASCADE,
+    CONSTRAINT fk_empleado_empleado1 FOREIGN KEY (idSupervisor) REFERENCES empleado(id) ON DELETE SET NULL
 );
 
 CREATE TABLE instructor(
@@ -75,7 +75,7 @@ CREATE TABLE instructor(
     telefono		VARCHAR(14) NOT NULL UNIQUE,
     correo			VARCHAR(55) NOT NULL UNIQUE,
     horario			VARCHAR(11) NOT NULL,
-    FOREIGN KEY (id) REFERENCES empleado(id),
+    CONSTRAINT fk_instructor_empleado1 FOREIGN KEY (id) REFERENCES empleado(id) ON DELETE CASCADE,
     CONSTRAINT chk_instructor_telefono_1 CHECK(telefono regexp '^\\+[0-9]{13}$'),
     CONSTRAINT chk_instructor_correo_1 CHECK(correo regexp '^[0-9a-zA-Z._%+-]+@[0-9a-zA-Z.-]+\\.[a-zA-Z]{2,}$'),
 	CONSTRAINT chk_instructor_horario_1 CHECK(horario regexp '^([01][0-9]|2[0-3]):[0-5][0-9]-([01][0-9]|2[0-3]):[0-5][0-9]$')
@@ -83,11 +83,11 @@ CREATE TABLE instructor(
 
 CREATE TABLE recepcionista(
 	id 				INTEGER NOT NULL PRIMARY KEY UNIQUE,
-    turno			VARCHAR(1) NOT NULL, -- AGREGAR CHECK M-V MATUTINO VESPERTINO
+    turno			VARCHAR(1) NOT NULL, 
     correo			VARCHAR(55) NOT NULL,
     idSucursal		INTEGER NOT NULL,
-    FOREIGN KEY (id) REFERENCES empleado(id),
-    FOREIGN KEY (idSucursal) REFERENCES sucursal(id),
+    CONSTRAINT fk_recepcionista_empleado1 FOREIGN KEY (id) REFERENCES empleado(id) ON DELETE CASCADE,
+    CONSTRAINT fk_recepcionista_sucursal1 FOREIGN KEY (idSucursal) REFERENCES sucursal(id) ON DELETE SET NULL,
     CONSTRAINT chk_recepcionista_turno_1 CHECK(turno in ('M', 'V')),
     CONSTRAINT chk_recepcionista_correo_1 CHECK(correo regexp '^[0-9a-zA-Z._%+-]+@[0-9a-zA-Z.-]+\\.[a-zA-Z]{2,}$')
 );
@@ -102,8 +102,8 @@ CREATE TABLE historial_medico(
     sgNom			VARCHAR(25) NULL,
     apPat			VARCHAR(30) NOT NULL,
     apMat			VARCHAR(30) NULL,
-    PRIMARY KEY (idCliente, id),
-    FOREIGN KEY (idCliente) REFERENCES cliente(id)
+    CONSTRAINT pk_historialMed1 PRIMARY KEY (idCliente, id),
+    CONSTRAINT fk_hist_med_cliente1 FOREIGN KEY (idCliente) REFERENCES cliente(id) ON DELETE CASCADE
 );
 
 CREATE TABLE visita(
@@ -111,8 +111,8 @@ CREATE TABLE visita(
     id				INTEGER NOT NULL,
     fechaVisita		DATE NOT NULL,
     duracion		DOUBLE NOT NULL,
-    PRIMARY KEY (idCliente, id),
-    FOREIGN KEY (idCliente) REFERENCES cliente(id)
+    CONSTRAINT pk_visita1 PRIMARY KEY (idCliente, id),
+    CONSTRAINT fk_visita_cliente1 FOREIGN KEY (idCliente) REFERENCES cliente(id) ON DELETE CASCADE
 );
 
 CREATE TABLE sala(
@@ -120,8 +120,8 @@ CREATE TABLE sala(
     num				INTEGER NOT NULL,
     estado			VARCHAR(20),
     ultimoUso		DATE NULL,
-    PRIMARY KEY (idSucursal, num),
-    FOREIGN KEY (idSucursal) REFERENCES sucursal(id)
+    CONSTRAINT pk_sala1 PRIMARY KEY (idSucursal, num),
+    CONSTRAINT fk_sala_sucursal1 FOREIGN KEY (idSucursal) REFERENCES sucursal(id) ON DELETE CASCADE
 );
 
 CREATE TABLE reservacion(
@@ -134,10 +134,10 @@ CREATE TABLE reservacion(
     numSala				INTEGER NOT NULL,
     idClienteGenerador 	INTEGER NOT NULL,
     idGenerador			INTEGER NULL,
-    PRIMARY KEY (idCliente, id),
-    FOREIGN KEY (idCliente) REFERENCES cliente(id),
-    FOREIGN KEY (idSucursal, numSala) REFERENCES sala(idSucursal, num),
-    FOREIGN KEY (idClienteGenerador, idGenerador) REFERENCES reservacion(idCliente, id),
+    CONSTRAINT pk_reservacion1 PRIMARY KEY (idCliente, id),
+    CONSTRAINT fk_reservacion_cliente1 FOREIGN KEY (idCliente) REFERENCES cliente(id) ON DELETE CASCADE,
+    CONSTRAINT fk_reservacion_sala1 FOREIGN KEY (idSucursal, numSala) REFERENCES sala(idSucursal, num) ON DELETE CASCADE,
+    CONSTRAINT fk_reservacion_reservacion1 FOREIGN KEY (idClienteGenerador, idGenerador) REFERENCES reservacion(idCliente, id) ON DELETE SET NULL,
     CONSTRAINT chk_rsv_hora_1 CHECK(horaInicio regexp '^([01][0-9]|2[0-3]):[0-5][0-9]$'),
     CONSTRAINT chk_rsv_hora_2 CHECK(horaFin regexp '^([01][0-9]|2[0-3]):[0-5][0-9]$')
 );
@@ -148,8 +148,8 @@ CREATE TABLE mantenimiento(
     fechaMantenimiento	DATE NOT NULL,
     horaInicio			VARCHAR(5) NOT NULL,
 	horaFin				VARCHAR(5) NULL,
-    PRIMARY KEY (idMaquina, folio),
-    FOREIGN KEY (idMaquina) REFERENCES maquina(id),
+    CONSTRAINT pk_mantenimiento PRIMARY KEY (idMaquina, folio),
+    CONSTRAINT fk_mantenimiento_maquina1 FOREIGN KEY (idMaquina) REFERENCES maquina(id) ON DELETE CASCADE,
     CONSTRAINT chk_mtto_hora_1 CHECK(horaInicio regexp '^([01][0-9]|2[0-3]):[0-5][0-9]$'),
     CONSTRAINT chk_mtto_hora_2 CHECK(horaFin regexp '^([01][0-9]|2[0-3]):[0-5][0-9]$')
 );
@@ -160,8 +160,8 @@ CREATE TABLE playlist(
     nombre				VARCHAR(25) NOT NULL,
     cantidadCanciones	INTEGER NOT NULL,
     fechaReproduccion	DATE NOT NULL,
-    PRIMARY KEY (idSucursal, id),
-    FOREIGN KEY (idSucursal) REFERENCES sucursal(id)
+    CONSTRAINT pk_playlist1 PRIMARY KEY (idSucursal, id),
+    CONSTRAINT fk_playlist_sucursal1 FOREIGN KEY (idSucursal) REFERENCES sucursal(id) ON DELETE CASCADE
 );
 
 CREATE TABLE sesion(
@@ -169,8 +169,8 @@ CREATE TABLE sesion(
     id				INTEGER NOT NULL,
     fecha 			DATE NOT NULL,
 	numAsistentes	INTEGER NOT NULL,
-    PRIMARY KEY (idClase, id),
-    FOREIGN KEY (idClase) REFERENCES clase(id),
+    CONSTRAINT pk_sesion1 PRIMARY KEY (idClase, id),
+    CONSTRAINT fk_sesion_clase1 FOREIGN KEY (idClase) REFERENCES clase(id) ON DELETE CASCADE,
     CONSTRAINT chk_sesion_asistentes_1 CHECK(numAsistentes > 0)
 );
 
@@ -178,31 +178,31 @@ CREATE TABLE sesion(
 CREATE TABLE cliente_telefono(
 	idCliente		INTEGER NOT NULL,
     telefono		VARCHAR(14) NOT NULL,
-    PRIMARY KEY (idCliente, telefono),
-    FOREIGN KEY (idCliente) REFERENCES cliente(id),
+    CONSTRAINT pk_cliente_telefono1 PRIMARY KEY (idCliente, telefono),
+    CONSTRAINT fk_telefono_cliente1 FOREIGN KEY (idCliente) REFERENCES cliente(id) ON DELETE CASCADE,
     CONSTRAINT chk_cliente_telefono_1 CHECK(telefono regexp '^\\+[0-9]{13}$')
 );
 
 CREATE TABLE clase_clasificacion(
 	idClase 		INTEGER NOT NULL,
     clasificacion	VARCHAR(20) NOT NULL,
-    PRIMARY KEY (idClase, clasificacion),
-    FOREIGN KEY (idClase) REFERENCES clase(id)
+    CONSTRAINT pk_clase_clasificacion1 PRIMARY KEY (idClase, clasificacion),
+    CONSTRAINT fk_clasificacion_clase1 FOREIGN KEY (idClase) REFERENCES clase(id) ON DELETE CASCADE
 );
 
 CREATE TABLE certificacion_clasificacion(
 	idCertificacion		INTEGER NOT NULL,
 	clasificacion		VARCHAR(20) NOT NULL,
-    PRIMARY KEY (idCertificacion, clasificacion),
-    FOREIGN KEY (idCertificacion) REFERENCES certificacion(id)
+    CONSTRAINT pk_certificacion_clasificacion1 PRIMARY KEY (idCertificacion, clasificacion),
+    CONSTRAINT fk_clasificacion_certificacion1 FOREIGN KEY (idCertificacion) REFERENCES certificacion(id) ON DELETE CASCADE
 );
 
 CREATE TABLE historial_hospital(
 	idCliente		INTEGER NOT NULL,
     idHistorial		INTEGER NOT NULL,
     hospital		VARCHAR(30) NOT NULL,
-    PRIMARY KEY (idCliente, idHistorial, hospital),
-    FOREIGN KEY (idCliente, idHistorial) REFERENCES historial_medico(idCliente, id)
+    CONSTRAINT pk_historial_hospital1 PRIMARY KEY (idCliente, idHistorial, hospital),
+    CONSTRAINT fk_hospital_historial1 FOREIGN KEY (idCliente, idHistorial) REFERENCES historial_medico(idCliente, id) ON DELETE CASCADE
 );
 
 -- TABLAS DE RELACIONES N:M
@@ -210,9 +210,9 @@ CREATE TABLE cliente_sesion(
 	idCliente	INTEGER NOT NULL,
     idClase 	INTEGER NOT NULL,
     idSesion	INTEGER NOT NULL,
-    PRIMARY KEY (idCliente, idClase, idSesion),
-    FOREIGN KEY (idCliente) REFERENCES cliente(id),
-    FOREIGN KEY (idClase, idSesion) REFERENCES sesion(idClase, id)
+    CONSTRAINT pk_cliente_sesion1 PRIMARY KEY (idCliente, idClase, idSesion),
+    CONSTRAINT fk_cs_cliente1 FOREIGN KEY (idCliente) REFERENCES cliente(id) ON DELETE CASCADE,
+    CONSTRAINT fk_cs_sesion1 FOREIGN KEY (idClase, idSesion) REFERENCES sesion(idClase, id) ON DELETE CASCADE
 );
 
 CREATE TABLE INSTRUCTOR_CERTIFICACION(
@@ -220,9 +220,9 @@ CREATE TABLE INSTRUCTOR_CERTIFICACION(
     idCertificacion		INTEGER NOT NULL,
     validez				INTEGER NOT NULL,
     fechaCertificacion	DATE NOT NULL,
-    PRIMARY KEY (idInstructor, idCertificacion),
-    FOREIGN KEY (idInstructor) REFERENCES instructor(id),
-    FOREIGN KEY (idCertificacion) REFERENCES certificacion(id),
+    CONSTRAINT pk_instructor_certificacion1 PRIMARY KEY (idInstructor, idCertificacion),
+    CONSTRAINT fk_ic_instructor1 FOREIGN KEY (idInstructor) REFERENCES instructor(id),
+    CONSTRAINT fk_ic_certificacion1 FOREIGN KEY (idCertificacion) REFERENCES certificacion(id),
     CONSTRAINT chk_ins_cert_validez_1 CHECK(validez > 0)
 );
 
