@@ -5,8 +5,17 @@
 package Formularios;
 
 import Clases.DatosAleatorios;
+import Manager.Connector;
+import Manager.CreateDB;
+import Manager.ReadDB;
+import Tables.StrongTable;
+import Tables.WeakTable;
+import Utils.Opcion;
 import com.formdev.flatlaf.FlatLightLaf;
+import java.util.ArrayList;
+import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  * Entidad Débil
@@ -18,6 +27,7 @@ public class FormSala extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormSala.class.getName());
 
     private DatosAleatorios datos = new DatosAleatorios();
+    private Connector con = new Connector();
     
     /**
      * Creates new form FormSala
@@ -86,9 +96,7 @@ public class FormSala extends javax.swing.JFrame {
         jMenuItemCerrar = new javax.swing.JMenuItem();
         jMenuMetodos = new javax.swing.JMenu();
         jMenuItemInsertar = new javax.swing.JMenuItem();
-        jMenuItemModificar = new javax.swing.JMenuItem();
         jMenuItemMostrar = new javax.swing.JMenuItem();
-        jMenuItemEliminar = new javax.swing.JMenuItem();
         jMenuItemMostrarTodo = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -231,7 +239,7 @@ public class FormSala extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Identificación del Cliente", "Número de la Sala", "Estado", "Fecha último Uso"
+                "Identificación del Sucursal", "Número de la Sala", "Estado", "Fecha último Uso"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -287,15 +295,6 @@ public class FormSala extends javax.swing.JFrame {
         jMenuItemInsertar.addActionListener(this::jMenuItemInsertarActionPerformed);
         jMenuMetodos.add(jMenuItemInsertar);
 
-        jMenuItemModificar.setBackground(new java.awt.Color(210, 193, 227));
-        jMenuItemModificar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
-        jMenuItemModificar.setForeground(new java.awt.Color(255, 255, 255));
-        jMenuItemModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/4.png"))); // NOI18N
-        jMenuItemModificar.setText("Modificar");
-        jMenuItemModificar.setOpaque(true);
-        jMenuItemModificar.addActionListener(this::jMenuItemModificarActionPerformed);
-        jMenuMetodos.add(jMenuItemModificar);
-
         jMenuItemMostrar.setBackground(new java.awt.Color(210, 193, 227));
         jMenuItemMostrar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
         jMenuItemMostrar.setForeground(new java.awt.Color(255, 255, 255));
@@ -304,15 +303,6 @@ public class FormSala extends javax.swing.JFrame {
         jMenuItemMostrar.setOpaque(true);
         jMenuItemMostrar.addActionListener(this::jMenuItemMostrarActionPerformed);
         jMenuMetodos.add(jMenuItemMostrar);
-
-        jMenuItemEliminar.setBackground(new java.awt.Color(210, 193, 227));
-        jMenuItemEliminar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
-        jMenuItemEliminar.setForeground(new java.awt.Color(255, 255, 255));
-        jMenuItemEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/6.png"))); // NOI18N
-        jMenuItemEliminar.setText("Eliminar");
-        jMenuItemEliminar.setOpaque(true);
-        jMenuItemEliminar.addActionListener(this::jMenuItemEliminarActionPerformed);
-        jMenuMetodos.add(jMenuItemEliminar);
 
         jMenuItemMostrarTodo.setBackground(new java.awt.Color(210, 193, 227));
         jMenuItemMostrarTodo.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
@@ -354,19 +344,10 @@ public class FormSala extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
         jButton_Eliminar.setVisible(false);
-    }//GEN-LAST:event_jMenuItemInsertarActionPerformed
-
-    private void jMenuItemModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemModificarActionPerformed
-        limpiarCampos();
         
-        jPanelDatos.setVisible(true);
-        jTextField_NumSala.setVisible(false);
-        jComboBox_NumSala.setVisible(true);
-        jButton_Guardar.setVisible(false);
-        jButton_Actualizar.setVisible(true);
-        jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(false);
-    }//GEN-LAST:event_jMenuItemModificarActionPerformed
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_IdSucursal, rd.readTable(StrongTable.sucursal.class, new int[]{0, 1}));
+    }//GEN-LAST:event_jMenuItemInsertarActionPerformed
 
     private void jMenuItemMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarActionPerformed
         limpiarCampos();
@@ -378,24 +359,20 @@ public class FormSala extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(true);
         jButton_Eliminar.setVisible(false);
-    }//GEN-LAST:event_jMenuItemMostrarActionPerformed
-
-    private void jMenuItemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemEliminarActionPerformed
-        limpiarCampos();
         
-        jPanelDatos.setVisible(true);
-        jTextField_NumSala.setVisible(false);
-        jComboBox_NumSala.setVisible(true);
-        jButton_Guardar.setVisible(false);
-        jButton_Actualizar.setVisible(false);
-        jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(true);
-    }//GEN-LAST:event_jMenuItemEliminarActionPerformed
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_IdSucursal, rd.readTable(StrongTable.sucursal.class, new int[]{0, 1}));
+        llenarComboBox(jComboBox_NumSala, rd.readTable(WeakTable.sala.class, new int[]{0, 1}));
+    }//GEN-LAST:event_jMenuItemMostrarActionPerformed
 
     private void jMenuItemMostrarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarTodoActionPerformed
         limpiarCampos();
         jPanelDatos.setVisible(false);
         //Mostrar todos los registros
+        
+        ReadDB rd = new ReadDB(con);
+        ArrayList<Object[]> info = rd.readTable(WeakTable.sala.class);
+        mostrarTabla(info);
     }//GEN-LAST:event_jMenuItemMostrarTodoActionPerformed
 
     private void jButtonSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSiguienteActionPerformed
@@ -415,11 +392,16 @@ public class FormSala extends javax.swing.JFrame {
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
         // Se guardan los elementos de la Sala
-        int idSucursal = Integer.parseInt(this.jComboBox_IdSucursal.getSelectedItem().toString());
+        
+        int idSucursal = ((Opcion) this.jComboBox_IdSucursal.getSelectedItem()).getValor();
         int numSala = Integer.parseInt(this.jTextField_NumSala.getText());
         String estado = this.jTextField_Estado.getText();
         String fechaUltUso = this.jTextField_FechaUltUso.getText();
         
+        Object[] info = {idSucursal, numSala, estado, fechaUltUso};
+        
+        CreateDB cr = new CreateDB(con);
+        cr.insertAllValues(WeakTable.sala.class, info);
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
@@ -463,10 +445,22 @@ public class FormSala extends javax.swing.JFrame {
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_EliminarActionPerformed
-
-    /**
-     * @param args the command line arguments
-     */
+    
+    public void llenarComboBox(JComboBox combo, ArrayList<Object[]> info){
+        combo.removeAllItems();
+        for(int i = 0; i < info.size(); i++){
+            combo.addItem(new Opcion(Integer.parseInt(info.get(i)[0].toString()), info.get(i)[1].toString()));
+        }
+    }
+    
+    public void mostrarTabla(ArrayList<Object[]> info){
+        DefaultTableModel model = (DefaultTableModel) jTable.getModel();
+        model.setRowCount(0);
+        for(int i = 0; i < info.size(); i++){
+            model.addRow(info.get(i));
+        }
+        jTable.setModel(model);
+    }
     
     private void limpiarCampos() 
     {
@@ -507,9 +501,7 @@ public class FormSala extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar;
     private javax.swing.JMenu jMenuInicio;
     private javax.swing.JMenuItem jMenuItemCerrar;
-    private javax.swing.JMenuItem jMenuItemEliminar;
     private javax.swing.JMenuItem jMenuItemInsertar;
-    private javax.swing.JMenuItem jMenuItemModificar;
     private javax.swing.JMenuItem jMenuItemMostrar;
     private javax.swing.JMenuItem jMenuItemMostrarTodo;
     private javax.swing.JMenuItem jMenuItemRegresar;

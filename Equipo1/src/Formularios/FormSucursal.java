@@ -5,8 +5,18 @@
 package Formularios;
 
 import Clases.DatosAleatorios;
+import Manager.Connector;
+import Manager.CreateDB;
+import Manager.DeleteDB;
+import Manager.ReadDB;
+import Manager.UpdateDB;
+import Tables.StrongTable;
+import Utils.Opcion;
 import com.formdev.flatlaf.FlatLightLaf;
+import java.util.ArrayList;
+import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  * Entidad Fuerte
@@ -18,6 +28,7 @@ public class FormSucursal extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormSucursal.class.getName());
 
     private DatosAleatorios datos = new DatosAleatorios();
+    private Connector con =  new Connector();
     
     /**
      * Creates new form FormSucursal
@@ -143,6 +154,7 @@ public class FormSucursal extends javax.swing.JFrame {
         jComboBox_Id.setBackground(new java.awt.Color(197, 143, 180));
         jComboBox_Id.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
         jComboBox_Id.setForeground(new java.awt.Color(255, 255, 255));
+        jComboBox_Id.addItemListener(this::jComboBox_IdItemStateChanged);
         jPanelDatos.add(jComboBox_Id, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 120, 210, 31));
 
         jLabel_INombre.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -405,6 +417,9 @@ public class FormSucursal extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(true);
         jButton_Mostrar.setVisible(false);
         jButton_Eliminar.setVisible(false);
+        
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_Id, rd.readTable(StrongTable.sucursal.class, new int[]{0, 1}));
     }//GEN-LAST:event_jMenuItemModificarActionPerformed
 
     private void jMenuItemMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarActionPerformed
@@ -417,6 +432,9 @@ public class FormSucursal extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(true);
         jButton_Eliminar.setVisible(false);
+        
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_Id, rd.readTable(StrongTable.sucursal.class, new int[]{0, 1}));
     }//GEN-LAST:event_jMenuItemMostrarActionPerformed
 
     private void jMenuItemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemEliminarActionPerformed
@@ -429,12 +447,18 @@ public class FormSucursal extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
         jButton_Eliminar.setVisible(true);
+        
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_Id, rd.readTable(StrongTable.sucursal.class, new int[]{0, 1}));
     }//GEN-LAST:event_jMenuItemEliminarActionPerformed
 
     private void jMenuItemMostrarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarTodoActionPerformed
         limpiarCampos();
         jPanelDatos.setVisible(false);
         //Mostrar todos los registros
+        ReadDB rd = new ReadDB(con);
+        ArrayList<Object[]> info = rd.readTable(StrongTable.sucursal.class);
+        mostrarTabla(info);
     }//GEN-LAST:event_jMenuItemMostrarTodoActionPerformed
 
     private void jButtonSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSiguienteActionPerformed
@@ -466,44 +490,42 @@ public class FormSucursal extends javax.swing.JFrame {
         String cd = this.jTextField_Cd.getText();
         String cp = this.jTextField_Cp.getText();
         
+        Object[] info = {id, nomb, calle, num, col, cd, cp};
+        CreateDB cr = new CreateDB(con);
+        cr.insertAllValues(StrongTable.sucursal.class, info);
+        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
         // Se actualizan los elementos de sucursal
-        int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
+        int id = ((Opcion) this.jComboBox_Id.getSelectedItem()).getValor();
         String nomb = this.jTextField_Nombre.getText();
         String calle = this.jTextField_Calle.getText();
         String num = this.jTextField_Numero.getText();
         String col = this.jTextField_Colonia.getText();
         String cd = this.jTextField_Cd.getText();
         String cp = this.jTextField_Cp.getText();
+        
+        Object[] info = {id, nomb, calle, num, col, cp, cd};
+        UpdateDB up = new UpdateDB(con);
+        for(int i = 1; i < info.length; i++){
+            up.updateTable(StrongTable.sucursal.class, i, info[i].toString(), 0, id);
+        }
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
         // Se muestran los elementos de sucursal
-        int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
-        String nomb = this.jTextField_Nombre.getText();
-        String calle = this.jTextField_Calle.getText();
-        String num = this.jTextField_Numero.getText();
-        String col = this.jTextField_Colonia.getText();
-        String cd = this.jTextField_Cd.getText();
-        String cp = this.jTextField_Cp.getText();
+        int id = ((Opcion) this.jComboBox_Id.getSelectedItem()).getValor();
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
         // Se eliminan los elementos de sucursal
-        int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
-        String nomb = this.jTextField_Nombre.getText();
-        String calle = this.jTextField_Calle.getText();
-        String num = this.jTextField_Numero.getText();
-        String col = this.jTextField_Colonia.getText();
-        String cd = this.jTextField_Cd.getText();
-        String cp = this.jTextField_Cp.getText();
+        int id = ((Opcion) this.jComboBox_Id.getSelectedItem()).getValor();
         
         int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres eliminar este registro?");
         if (opc == 0) 
@@ -512,15 +534,51 @@ public class FormSucursal extends javax.swing.JFrame {
             if(op == 0)
             {
                 //Eliminar
+                DeleteDB dl = new DeleteDB(con);
+                dl.deleteValue(StrongTable.sucursal.class, 0, id);
             }
         }
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_EliminarActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
+    private void jComboBox_IdItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboBox_IdItemStateChanged
+        // TODO add your handling code here:
+        try{
+            Opcion sel = (Opcion)jComboBox_Id.getSelectedItem();
+            cargarDatos(sel.getValor());
+        }catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jComboBox_IdItemStateChanged
+
+    public void cargarDatos(int id){
+        ReadDB rd = new ReadDB(con);
+        Object[] info = rd.readRowTable(StrongTable.sucursal.class, 0, id+"").get(0);
+        
+        this.jTextField_Nombre.setText(info[1].toString());
+        this.jTextField_Calle.setText(info[2].toString());
+        this.jTextField_Numero.setText(info[3].toString());
+        this.jTextField_Colonia.setText(info[4].toString());
+        this.jTextField_Cd.setText(info[5].toString());
+        this.jTextField_Cp.setText(info[6].toString());
+    }
+    
+    public void mostrarTabla(ArrayList<Object[]> info){
+        DefaultTableModel model = (DefaultTableModel) jTable.getModel();
+        model.setRowCount(0);
+        for(int i = 0; i < info.size(); i++){
+            model.addRow(info.get(i));
+        }
+        jTable.setModel(model);
+    }
+    
+    public void llenarComboBox(JComboBox combo, ArrayList<Object[]> info){
+        combo.removeAllItems();
+        for(int i = 0; i < info.size(); i++){
+            combo.addItem(new Opcion(Integer.parseInt(info.get(i)[0].toString()), info.get(i)[1].toString()));
+        }
+    }
     
     private void limpiarCampos() 
     {

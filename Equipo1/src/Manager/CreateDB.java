@@ -23,8 +23,12 @@ public class CreateDB {
     }
     
     public <E extends Enum<E>> void insertAllValues(Class<E> table, Object[] values){
-        String query = "INSERT INTO " + table.getSimpleName() + " VALUES (?, ?, ?, ?, ?, ?);";
+        String query = "INSERT INTO " + table.getSimpleName() + " VALUES ( ?";
         E[] names = table.getEnumConstants();
+        for(int i = 0; i < names.length - 1; i++){
+            query += ", ?";
+        }
+        query += ");";
         int[] types = SqlTypes.tableTypes(table);
         try{
             con.connect();
