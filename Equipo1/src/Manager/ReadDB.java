@@ -99,7 +99,7 @@ public class ReadDB {
         return makeQuery(table1, query);
     }
     
-    public <E extends Enum<E>> ArrayList readTable(Class<E> table, int[] cols){
+    public <E extends Enum<E>> ArrayList<Object[]> readTable(Class<E> table, int[] cols){
         String query = "SELECT ";
         E[] columns = table.getEnumConstants();
         int i = 0;
@@ -119,7 +119,7 @@ public class ReadDB {
         return makeQuery(table, query);
     }
     
-    public <E extends Enum<E>> ArrayList readTable(Class<E> table, int[] cols, int colCond, String cond){
+    public <E extends Enum<E>> ArrayList<Object[]> readTable(Class<E> table, int[] cols, int colCond, String cond){
         String query = "SELECT ";
         E[] columns = table.getEnumConstants();
         int i = 0;

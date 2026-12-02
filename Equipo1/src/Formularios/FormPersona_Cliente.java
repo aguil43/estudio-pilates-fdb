@@ -750,42 +750,12 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
         // Se muestran los elementos de persona
-//        int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
-//        String primNombre = this.jTextField_Nombre1.getText();
-//        String segNombre = this.jTextField_Nombre2.getText();
-//        String apPat = this.jTextField_ApPat.getText();
-//        String apMat = this.jTextField_ApMat.getText();
-//        String fechaNac = this.jTextField_FechaNac.getText();
-//        // Se muestran los elementos de la tabla Cliente, el multivaluado telefono y la relacion cliente_sesion
-//        String fechaReg = this.jTextField_FechaRegistro.getText();
-//        int idMembresia = Integer.parseInt(this.jComboBox_IdMembresia.getSelectedItem().toString());
-//        int duracion = Integer.parseInt(this.jTextField_Duracion.getText());
-//        String fechaAdq = this.jTextField_FechaAdq.getText();
-//        int idReferente = Integer.parseInt(this.jComboBox_IdReferente.getSelectedItem().toString());
-//        String telefono1 = this.jTextField_Telefono1.getText();
-//        String telefono2 = this.jTextField_Telefono2.getText();
-//        String telefono3 = this.jTextField_Telefono3.getText();
-        
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
         // Se eliminan los elementos de persona
         int id = ((Opcion) this.jComboBox_Id.getSelectedItem()).getValor();
-//        String primNombre = this.jTextField_Nombre1.getText();
-//        String segNombre = this.jTextField_Nombre2.getText();
-//        String apPat = this.jTextField_ApPat.getText();
-//        String apMat = this.jTextField_ApMat.getText();
-//        String fechaNac = this.jTextField_FechaNac.getText();
-//        // Se eliminan los elementos de la tabla Cliente, el multivaluado telefono y la relacion cliente_sesion
-//        String fechaReg = this.jTextField_FechaRegistro.getText();
-//        //int idMembresia = Integer.parseInt(this.jComboBox_IdMembresia.getSelectedItem().toString());
-//        int duracion = Integer.parseInt(this.jTextField_Duracion.getText());
-//        String fechaAdq = this.jTextField_FechaAdq.getText();
-//        // int idReferente = Integer.parseInt(this.jComboBox_IdReferente.getSelectedItem().toString());
-//        String telefono1 = this.jTextField_Telefono1.getText();
-//        String telefono2 = this.jTextField_Telefono2.getText();
-//        String telefono3 = this.jTextField_Telefono3.getText();
         
         int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres eliminar este registro?");
         if (opc == 0) 

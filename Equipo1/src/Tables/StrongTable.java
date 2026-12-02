@@ -36,8 +36,8 @@ public class StrongTable {
 
     public enum maquina{
         id,
-        modelo,
         marca,
+        modelo,
         idSucursal,
         numSala
     }
