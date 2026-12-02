@@ -28,6 +28,7 @@ public class FormSala extends javax.swing.JFrame {
 
     private DatosAleatorios datos = new DatosAleatorios();
     private Connector con = new Connector();
+    private boolean esMostrar = false, cargado = false;
     
     /**
      * Creates new form FormSala
@@ -137,6 +138,7 @@ public class FormSala extends javax.swing.JFrame {
         jComboBox_IdSucursal.setBackground(new java.awt.Color(174, 150, 198));
         jComboBox_IdSucursal.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
         jComboBox_IdSucursal.setForeground(new java.awt.Color(255, 255, 255));
+        jComboBox_IdSucursal.addItemListener(this::jComboBox_IdSucursalItemStateChanged);
         jPanelDatos.add(jComboBox_IdSucursal, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 150, 210, 31));
 
         jLabel_NumSala.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -152,6 +154,7 @@ public class FormSala extends javax.swing.JFrame {
         jComboBox_NumSala.setBackground(new java.awt.Color(174, 150, 198));
         jComboBox_NumSala.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
         jComboBox_NumSala.setForeground(new java.awt.Color(255, 255, 255));
+        jComboBox_NumSala.addItemListener(this::jComboBox_NumSalaItemStateChanged);
         jPanelDatos.add(jComboBox_NumSala, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 230, 210, 31));
 
         jLabel_Estado.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -345,6 +348,8 @@ public class FormSala extends javax.swing.JFrame {
         jButton_Mostrar.setVisible(false);
         jButton_Eliminar.setVisible(false);
         
+        esMostrar = false;
+        
         ReadDB rd = new ReadDB(con);
         llenarComboBox(jComboBox_IdSucursal, rd.readTable(StrongTable.sucursal.class, new int[]{0, 1}));
     }//GEN-LAST:event_jMenuItemInsertarActionPerformed
@@ -360,9 +365,10 @@ public class FormSala extends javax.swing.JFrame {
         jButton_Mostrar.setVisible(true);
         jButton_Eliminar.setVisible(false);
         
+        esMostrar = true;
+        
         ReadDB rd = new ReadDB(con);
         llenarComboBox(jComboBox_IdSucursal, rd.readTable(StrongTable.sucursal.class, new int[]{0, 1}));
-        llenarComboBox(jComboBox_NumSala, rd.readTable(WeakTable.sala.class, new int[]{0, 1}));
     }//GEN-LAST:event_jMenuItemMostrarActionPerformed
 
     private void jMenuItemMostrarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarTodoActionPerformed
@@ -418,12 +424,6 @@ public class FormSala extends javax.swing.JFrame {
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
         // Se muestran los elementos de la Sala
-        int idSucursal = Integer.parseInt(this.jComboBox_IdSucursal.getSelectedItem().toString());
-        int numSala = Integer.parseInt(this.jComboBox_NumSala.getSelectedItem().toString());
-        String estado = this.jTextField_Estado.getText();
-        String fechaUltUso = this.jTextField_FechaUltUso.getText();
-        
-        this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
@@ -445,10 +445,45 @@ public class FormSala extends javax.swing.JFrame {
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_EliminarActionPerformed
+
+    private void jComboBox_NumSalaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboBox_NumSalaItemStateChanged
+        // TODO add your handling code here:
+        try{
+            if(esMostrar){
+                Opcion selF = (Opcion)jComboBox_IdSucursal.getSelectedItem();
+                Opcion selD = (Opcion)jComboBox_NumSala.getSelectedItem();
+                cargarDatos(selF.getValor(), selD.getValor());
+            }
+        }catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jComboBox_NumSalaItemStateChanged
+
+    private void jComboBox_IdSucursalItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboBox_IdSucursalItemStateChanged
+        // TODO add your handling code here:
+        ReadDB rd = new ReadDB(con);
+        try{
+            Opcion sel = (Opcion)jComboBox_IdSucursal.getSelectedItem();
+            llenarComboBox(jComboBox_NumSala, rd.readTable(WeakTable.sala.class, new int[]{1, 2}, 0, sel.getValor()+""));
+        }catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jComboBox_IdSucursalItemStateChanged
+    
+    public void cargarDatos(int idF, int idD){
+        ReadDB rd = new ReadDB(con);
+        Object[] info = rd.readRowTable(WeakTable.sala.class, 0, idF+"", 1, idD+"").get(0);
+        
+        this.jTextField_Estado.setText(info[2].toString());
+        this.jTextField_FechaUltUso.setText(info[3].toString());
+        
+        System.out.println("idF: " + idF + " - idD: " + idD);
+    }
     
     public void llenarComboBox(JComboBox combo, ArrayList<Object[]> info){
         combo.removeAllItems();
         for(int i = 0; i < info.size(); i++){
+            System.out.println("LLC " + i + ": " + info.get(i)[0].toString());
             combo.addItem(new Opcion(Integer.parseInt(info.get(i)[0].toString()), info.get(i)[1].toString()));
         }
     }

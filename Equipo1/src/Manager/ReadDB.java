@@ -119,10 +119,36 @@ public class ReadDB {
         return makeQuery(table, query);
     }
     
+    public <E extends Enum<E>> ArrayList readTable(Class<E> table, int[] cols, int colCond, String cond){
+        String query = "SELECT ";
+        E[] columns = table.getEnumConstants();
+        int i = 0;
+        for(E col: columns){
+            if(col.ordinal() == cols[i]){
+                if(cols[cols.length - 1] == col.ordinal()){
+                    query += col.name() + " ";
+                    break;
+                }else if(col.ordinal() == cols[i]){
+                    query += col.name() + ", ";
+                    i++;
+                }
+            }
+        }
+        query += "FROM " + table.getSimpleName() + " WHERE " + columns[colCond] + "=?;";
+        System.out.println(query);
+        return makeQuery(table, query, cond);
+    }
+    
     public <E extends Enum<E>> ArrayList<Object[]> readRowTable(Class<E> table, int col,String cond){
         String query = "SELECT * FROM " + table.getSimpleName() + " WHERE " + table.getEnumConstants()[col] + "=?;";
         System.out.println(query);
         return makeQuery(table, query, cond);
+    }
+    
+    public <E extends Enum<E>> ArrayList<Object[]> readRowTable(Class<E> table, int col, String cond, int col2, String cond2){
+        String query = "SELECT * FROM " + table.getSimpleName() + " WHERE " + table.getEnumConstants()[col] + "=? AND " + table.getEnumConstants()[col2] + "=?;";
+        System.out.println(query);
+        return makeQuery(table, query, cond, cond2);
     }
     
     public <E extends Enum<E>> ArrayList makeQuery(Class<E> table, String query){
@@ -162,6 +188,39 @@ public class ReadDB {
             con.connect();
             PreparedStatement statement = con.getCon().prepareStatement(query);
             statement.setInt(1, Integer.parseInt(cond));
+            
+            ResultSet set = statement.executeQuery();
+            int rowLen = set.getMetaData().getColumnCount();
+            
+            while(set.next()){
+                Object[] row = new Object[rowLen];
+                for(int i = 0; i < rowLen; i++){
+                    row[i] = set.getObject(i + 1);
+                }
+                result.add(row);
+            }
+            
+            con.disconnect();
+//            E[] columns = table.getEnumConstants();
+//            for(int i = 0; i < result.size(); i++){
+//                for(int j = 0; j < columns.length; j++){
+//                    System.out.println(columns[j].name() + " : " + result.get(i)[j]);
+//                }
+//            }
+                
+        }catch(SQLException e){
+            System.out.println("Error was occurred at execution time 2: " + e.getMessage());
+        }
+        return result;
+    }
+    
+     public <E extends Enum<E>> ArrayList makeQuery(Class<E> table, String query, String cond, String cond2){
+        ArrayList<Object[]> result = new ArrayList();
+        try{
+            con.connect();
+            PreparedStatement statement = con.getCon().prepareStatement(query);
+            statement.setInt(1, Integer.parseInt(cond));
+            statement.setInt(2, Integer.parseInt(cond2));
             
             ResultSet set = statement.executeQuery();
             int rowLen = set.getMetaData().getColumnCount();
