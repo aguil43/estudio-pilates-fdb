@@ -5,8 +5,17 @@
 package Formularios;
 
 import Clases.DatosAleatorios;
+import Manager.Connector;
+import Manager.CreateDB;
+import Manager.ReadDB;
+import Tables.StrongTable;
+import Tables.WeakTable;
+import Utils.Opcion;
 import com.formdev.flatlaf.FlatLightLaf;
+import java.util.ArrayList;
+import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  * Entidad Débil
@@ -18,6 +27,8 @@ public class FormMantenimiento extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormMantenimiento.class.getName());
 
     private DatosAleatorios datos = new DatosAleatorios();
+    private Connector con = new Connector();
+    private boolean esMostrar = false;
     
     /**
      * Creates new form FormMantenimiento
@@ -88,9 +99,7 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jMenuItemCerrar = new javax.swing.JMenuItem();
         jMenuMetodos = new javax.swing.JMenu();
         jMenuItemInsertar = new javax.swing.JMenuItem();
-        jMenuItemModificar = new javax.swing.JMenuItem();
         jMenuItemMostrar = new javax.swing.JMenuItem();
-        jMenuItemEliminar = new javax.swing.JMenuItem();
         jMenuItemMostrarTodo = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -131,6 +140,7 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jComboBox_IdMaquina.setBackground(new java.awt.Color(174, 150, 198));
         jComboBox_IdMaquina.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
         jComboBox_IdMaquina.setForeground(new java.awt.Color(255, 255, 255));
+        jComboBox_IdMaquina.addItemListener(this::jComboBox_IdMaquinaItemStateChanged);
         jPanelDatos.add(jComboBox_IdMaquina, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 150, 210, 31));
 
         jLabel_Folio.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -146,6 +156,7 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jComboBox_Folio.setBackground(new java.awt.Color(174, 150, 198));
         jComboBox_Folio.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
         jComboBox_Folio.setForeground(new java.awt.Color(255, 255, 255));
+        jComboBox_Folio.addItemListener(this::jComboBox_FolioItemStateChanged);
         jPanelDatos.add(jComboBox_Folio, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 230, 210, 31));
 
         jLabel_FechaMtto.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -299,15 +310,6 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jMenuItemInsertar.addActionListener(this::jMenuItemInsertarActionPerformed);
         jMenuMetodos.add(jMenuItemInsertar);
 
-        jMenuItemModificar.setBackground(new java.awt.Color(210, 193, 227));
-        jMenuItemModificar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
-        jMenuItemModificar.setForeground(new java.awt.Color(255, 255, 255));
-        jMenuItemModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/4.png"))); // NOI18N
-        jMenuItemModificar.setText("Modificar");
-        jMenuItemModificar.setOpaque(true);
-        jMenuItemModificar.addActionListener(this::jMenuItemModificarActionPerformed);
-        jMenuMetodos.add(jMenuItemModificar);
-
         jMenuItemMostrar.setBackground(new java.awt.Color(210, 193, 227));
         jMenuItemMostrar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
         jMenuItemMostrar.setForeground(new java.awt.Color(255, 255, 255));
@@ -316,15 +318,6 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jMenuItemMostrar.setOpaque(true);
         jMenuItemMostrar.addActionListener(this::jMenuItemMostrarActionPerformed);
         jMenuMetodos.add(jMenuItemMostrar);
-
-        jMenuItemEliminar.setBackground(new java.awt.Color(210, 193, 227));
-        jMenuItemEliminar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
-        jMenuItemEliminar.setForeground(new java.awt.Color(255, 255, 255));
-        jMenuItemEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/6.png"))); // NOI18N
-        jMenuItemEliminar.setText("Eliminar");
-        jMenuItemEliminar.setOpaque(true);
-        jMenuItemEliminar.addActionListener(this::jMenuItemEliminarActionPerformed);
-        jMenuMetodos.add(jMenuItemEliminar);
 
         jMenuItemMostrarTodo.setBackground(new java.awt.Color(210, 193, 227));
         jMenuItemMostrarTodo.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
@@ -366,19 +359,12 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
         jButton_Eliminar.setVisible(false);
-    }//GEN-LAST:event_jMenuItemInsertarActionPerformed
-
-    private void jMenuItemModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemModificarActionPerformed
-        limpiarCampos();
         
-        jPanelDatos.setVisible(true);
-        jTextField_Folio.setVisible(false);
-        jComboBox_Folio.setVisible(true);
-        jButton_Guardar.setVisible(false);
-        jButton_Actualizar.setVisible(true);
-        jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(false);
-    }//GEN-LAST:event_jMenuItemModificarActionPerformed
+        esMostrar = false;
+        ReadDB rd = new ReadDB(con);
+        
+        llenarComboBox(jComboBox_IdMaquina ,rd.readTable(StrongTable.maquina.class, new int[]{0,1}));
+    }//GEN-LAST:event_jMenuItemInsertarActionPerformed
 
     private void jMenuItemMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarActionPerformed
         limpiarCampos();
@@ -390,24 +376,21 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(true);
         jButton_Eliminar.setVisible(false);
-    }//GEN-LAST:event_jMenuItemMostrarActionPerformed
-
-    private void jMenuItemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemEliminarActionPerformed
-        limpiarCampos();
         
-        jPanelDatos.setVisible(true);
-        jTextField_Folio.setVisible(false);
-        jComboBox_Folio.setVisible(true);
-        jButton_Guardar.setVisible(false);
-        jButton_Actualizar.setVisible(false);
-        jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(true);
-    }//GEN-LAST:event_jMenuItemEliminarActionPerformed
+        esMostrar = true;
+        ReadDB rd = new ReadDB(con);
+        
+        llenarComboBox(jComboBox_IdMaquina ,rd.readTable(StrongTable.maquina.class, new int[]{0,1}));
+    }//GEN-LAST:event_jMenuItemMostrarActionPerformed
 
     private void jMenuItemMostrarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarTodoActionPerformed
         limpiarCampos();
         jPanelDatos.setVisible(false);
         //Mostrar todos los registros
+        
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(WeakTable.mantenimiento.class));
+        
     }//GEN-LAST:event_jMenuItemMostrarTodoActionPerformed
 
     private void jButtonSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSiguienteActionPerformed
@@ -428,61 +411,83 @@ public class FormMantenimiento extends javax.swing.JFrame {
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
         // Se guardan los elementos del Mantenimiento
-        int idMaquina = Integer.parseInt(this.jComboBox_IdMaquina.getSelectedItem().toString());
+        int idMaquina = ((Opcion) this.jComboBox_IdMaquina.getSelectedItem()).getValor();
         int folio = Integer.parseInt(this.jTextField_Folio.getText());
         String fechaMtto = this.jTextField_FechaMtto.getText();
         String horaInicio = this.jTextField_HoraInicio.getText();
         String horaFin = this.jTextField_HoraFin.getText();
         
+        Object[] info = {idMaquina, folio, fechaMtto, horaInicio, horaFin};
+        
+        CreateDB cr = new CreateDB(con);
+        cr.insertAllValues(WeakTable.mantenimiento.class, info);
+        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
-        // Se actualizan los elementos del Mantenimiento
-        int idMaquina = Integer.parseInt(this.jComboBox_IdMaquina.getSelectedItem().toString());
-        int folio = Integer.parseInt(this.jComboBox_Folio.getSelectedItem().toString());
-        String fechaMtto = this.jTextField_FechaMtto.getText();
-        String horaInicio = this.jTextField_HoraInicio.getText();
-        String horaFin = this.jTextField_HoraFin.getText();
-        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
-        // Se muestran los elementos del Mantenimiento
-        int idMaquina = Integer.parseInt(this.jComboBox_IdMaquina.getSelectedItem().toString());
-        int folio = Integer.parseInt(this.jComboBox_Folio.getSelectedItem().toString());
-        String fechaMtto = this.jTextField_FechaMtto.getText();
-        String horaInicio = this.jTextField_HoraInicio.getText();
-        String horaFin = this.jTextField_HoraFin.getText();
-        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
         // Se elliminan los elementos del Mantenimiento
-        int idMaquina = Integer.parseInt(this.jComboBox_IdMaquina.getSelectedItem().toString());
-        int folio = Integer.parseInt(this.jComboBox_Folio.getSelectedItem().toString());
-        String fechaMtto = this.jTextField_FechaMtto.getText();
-        String horaInicio = this.jTextField_HoraInicio.getText();
-        String horaFin = this.jTextField_HoraFin.getText();
-        
-        int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres eliminar este registro?");
-        if (opc == 0) 
-        {
-            int op = JOptionPane.showConfirmDialog(rootPane, "¿De verdad estás seguro de querer eliminar el registro?");
-            if(op == 0)
-            {
-                //Eliminar
-            }
-        }
-        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_EliminarActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
+    private void jComboBox_IdMaquinaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboBox_IdMaquinaItemStateChanged
+        // TODO add your handling code here:
+        try{
+            ReadDB rd = new ReadDB(con);
+            if(esMostrar){
+                int idSuc = ((Opcion) this.jComboBox_IdMaquina.getSelectedItem()).getValor();
+                llenarComboBox(jComboBox_Folio, rd.readTable(WeakTable.mantenimiento.class, new int[]{1, 2}, 0, idSuc+""));
+            }
+        }catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jComboBox_IdMaquinaItemStateChanged
+
+    private void jComboBox_FolioItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboBox_FolioItemStateChanged
+        // TODO add your handling code here:
+        try{
+            if(esMostrar){
+                int idMaq = ((Opcion) this.jComboBox_IdMaquina.getSelectedItem()).getValor();
+                int folio = ((Opcion) this.jComboBox_Folio.getSelectedItem()).getValor();
+                cargarDatos(idMaq, folio);
+            }
+        }catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jComboBox_FolioItemStateChanged
+
+    public void cargarDatos(int idF, int idD){
+        ReadDB rd = new ReadDB(con);
+        Object[] info = rd.readRowTable(WeakTable.mantenimiento.class, 0, idF+"", 1, idD+"").get(0);
+        
+        this.jTextField_FechaMtto.setText(info[2].toString());
+        this.jTextField_HoraInicio.setText(info[3].toString());
+        this.jTextField_HoraFin.setText(info[4].toString());
+    }
+    
+    public void llenarComboBox(JComboBox combo, ArrayList<Object[]> info){
+        combo.removeAllItems();
+        for(int i = 0; i < info.size(); i++){
+            combo.addItem(new Opcion(Integer.parseInt(info.get(i)[0].toString()), info.get(i)[1].toString()));
+        }
+    }
+    
+    public void mostrarTabla(ArrayList<Object[]> info){
+        DefaultTableModel model = (DefaultTableModel) jTable.getModel();
+        model.setRowCount(0);
+        for(int i = 0; i < info.size(); i++){
+            model.addRow(info.get(i));
+        }
+        jTable.setModel(model);
+    }
     
     private void limpiarCampos() 
     {
@@ -525,9 +530,7 @@ public class FormMantenimiento extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar;
     private javax.swing.JMenu jMenuInicio;
     private javax.swing.JMenuItem jMenuItemCerrar;
-    private javax.swing.JMenuItem jMenuItemEliminar;
     private javax.swing.JMenuItem jMenuItemInsertar;
-    private javax.swing.JMenuItem jMenuItemModificar;
     private javax.swing.JMenuItem jMenuItemMostrar;
     private javax.swing.JMenuItem jMenuItemMostrarTodo;
     private javax.swing.JMenuItem jMenuItemRegresar;
