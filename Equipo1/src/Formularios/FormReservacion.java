@@ -5,8 +5,17 @@
 package Formularios;
 
 import Clases.DatosAleatorios;
+import Manager.Connector;
+import Manager.CreateDB;
+import Manager.ReadDB;
+import Tables.StrongTable;
+import Tables.WeakTable;
+import Utils.Opcion;
 import com.formdev.flatlaf.FlatLightLaf;
+import java.util.ArrayList;
+import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  * Entidad Débil
@@ -18,6 +27,8 @@ public class FormReservacion extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormReservacion.class.getName());
 
     private DatosAleatorios datos = new DatosAleatorios();
+    private Connector con = new Connector();
+    private boolean esMostrar = false;
     
     /**
      * Creates new form FormReservacion
@@ -100,9 +111,7 @@ public class FormReservacion extends javax.swing.JFrame {
         jMenuItemCerrar = new javax.swing.JMenuItem();
         jMenuMetodos = new javax.swing.JMenu();
         jMenuItemInsertar = new javax.swing.JMenuItem();
-        jMenuItemModificar = new javax.swing.JMenuItem();
         jMenuItemMostrar = new javax.swing.JMenuItem();
-        jMenuItemEliminar = new javax.swing.JMenuItem();
         jMenuItemMostrarTodo = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -143,6 +152,7 @@ public class FormReservacion extends javax.swing.JFrame {
         jComboBox_IdCliente.setBackground(new java.awt.Color(174, 150, 198));
         jComboBox_IdCliente.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
         jComboBox_IdCliente.setForeground(new java.awt.Color(255, 255, 255));
+        jComboBox_IdCliente.addItemListener(this::jComboBox_IdClienteItemStateChanged);
         jPanelDatos.add(jComboBox_IdCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 90, 210, 31));
 
         jLabel_IdReserva.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -158,6 +168,7 @@ public class FormReservacion extends javax.swing.JFrame {
         jComboBox_IdReserva.setBackground(new java.awt.Color(174, 150, 198));
         jComboBox_IdReserva.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
         jComboBox_IdReserva.setForeground(new java.awt.Color(255, 255, 255));
+        jComboBox_IdReserva.addItemListener(this::jComboBox_IdReservaItemStateChanged);
         jPanelDatos.add(jComboBox_IdReserva, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 150, 210, 31));
 
         jLabel_FechaReserva.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -198,6 +209,7 @@ public class FormReservacion extends javax.swing.JFrame {
         jComboBox_IdSucursal.setBackground(new java.awt.Color(174, 150, 198));
         jComboBox_IdSucursal.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
         jComboBox_IdSucursal.setForeground(new java.awt.Color(255, 255, 255));
+        jComboBox_IdSucursal.addItemListener(this::jComboBox_IdSucursalItemStateChanged);
         jPanelDatos.add(jComboBox_IdSucursal, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 390, 210, 31));
 
         jLabel_NumSala.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -218,6 +230,7 @@ public class FormReservacion extends javax.swing.JFrame {
         jComboBox_IdClienteGen.setBackground(new java.awt.Color(174, 150, 198));
         jComboBox_IdClienteGen.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
         jComboBox_IdClienteGen.setForeground(new java.awt.Color(255, 255, 255));
+        jComboBox_IdClienteGen.addItemListener(this::jComboBox_IdClienteGenItemStateChanged);
         jPanelDatos.add(jComboBox_IdClienteGen, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 510, 210, 31));
 
         jLabel_IdGenerador.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
@@ -351,15 +364,6 @@ public class FormReservacion extends javax.swing.JFrame {
         jMenuItemInsertar.addActionListener(this::jMenuItemInsertarActionPerformed);
         jMenuMetodos.add(jMenuItemInsertar);
 
-        jMenuItemModificar.setBackground(new java.awt.Color(210, 193, 227));
-        jMenuItemModificar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
-        jMenuItemModificar.setForeground(new java.awt.Color(255, 255, 255));
-        jMenuItemModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/4.png"))); // NOI18N
-        jMenuItemModificar.setText("Modificar");
-        jMenuItemModificar.setOpaque(true);
-        jMenuItemModificar.addActionListener(this::jMenuItemModificarActionPerformed);
-        jMenuMetodos.add(jMenuItemModificar);
-
         jMenuItemMostrar.setBackground(new java.awt.Color(210, 193, 227));
         jMenuItemMostrar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
         jMenuItemMostrar.setForeground(new java.awt.Color(255, 255, 255));
@@ -368,15 +372,6 @@ public class FormReservacion extends javax.swing.JFrame {
         jMenuItemMostrar.setOpaque(true);
         jMenuItemMostrar.addActionListener(this::jMenuItemMostrarActionPerformed);
         jMenuMetodos.add(jMenuItemMostrar);
-
-        jMenuItemEliminar.setBackground(new java.awt.Color(210, 193, 227));
-        jMenuItemEliminar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
-        jMenuItemEliminar.setForeground(new java.awt.Color(255, 255, 255));
-        jMenuItemEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/6.png"))); // NOI18N
-        jMenuItemEliminar.setText("Eliminar");
-        jMenuItemEliminar.setOpaque(true);
-        jMenuItemEliminar.addActionListener(this::jMenuItemEliminarActionPerformed);
-        jMenuMetodos.add(jMenuItemEliminar);
 
         jMenuItemMostrarTodo.setBackground(new java.awt.Color(210, 193, 227));
         jMenuItemMostrarTodo.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
@@ -418,19 +413,16 @@ public class FormReservacion extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
         jButton_Eliminar.setVisible(false);
-    }//GEN-LAST:event_jMenuItemInsertarActionPerformed
-
-    private void jMenuItemModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemModificarActionPerformed
-        limpiarCampos();
         
-        jPanelDatos.setVisible(true);
-        jTextField_IdReserva.setVisible(false);
-        jComboBox_IdReserva.setVisible(true);
-        jButton_Guardar.setVisible(false);
-        jButton_Actualizar.setVisible(true);
-        jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(false);
-    }//GEN-LAST:event_jMenuItemModificarActionPerformed
+        ReadDB rd = new ReadDB(con);
+        
+        llenarComboBox(jComboBox_IdCliente, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+        llenarComboBox(jComboBox_IdSucursal, rd.readTable(StrongTable.sucursal.class, new int[]{0,1}));
+        llenarComboBox(jComboBox_IdClienteGen, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+        ((JComboBox) jComboBox_IdClienteGen).addItem(new Opcion(null, "null"));
+        
+        esMostrar = false;
+    }//GEN-LAST:event_jMenuItemInsertarActionPerformed
 
     private void jMenuItemMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarActionPerformed
         limpiarCampos();
@@ -442,24 +434,21 @@ public class FormReservacion extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(true);
         jButton_Eliminar.setVisible(false);
-    }//GEN-LAST:event_jMenuItemMostrarActionPerformed
-
-    private void jMenuItemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemEliminarActionPerformed
-        limpiarCampos();
         
-        jPanelDatos.setVisible(true);
-        jTextField_IdReserva.setVisible(false);
-        jComboBox_IdReserva.setVisible(true);
-        jButton_Guardar.setVisible(false);
-        jButton_Actualizar.setVisible(false);
-        jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(true);
-    }//GEN-LAST:event_jMenuItemEliminarActionPerformed
+        ReadDB rd = new ReadDB(con);
+        
+        llenarComboBox(jComboBox_IdCliente, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+        esMostrar = true;
+    }//GEN-LAST:event_jMenuItemMostrarActionPerformed
 
     private void jMenuItemMostrarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarTodoActionPerformed
         limpiarCampos();
         jPanelDatos.setVisible(false);
         //Mostrar todos los registros
+        
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(WeakTable.reservacion.class));
+        
     }//GEN-LAST:event_jMenuItemMostrarTodoActionPerformed
 
     private void jButtonSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSiguienteActionPerformed
@@ -480,77 +469,126 @@ public class FormReservacion extends javax.swing.JFrame {
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
         // Se guardan los elementos de la Reservación
-        int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
+        int idCliente = ((Opcion)this.jComboBox_IdCliente.getSelectedItem()).getValor();
         int idReserva = Integer.parseInt(this.jTextField_IdReserva.getText());
         String fechaReserva = this.jTextField_FechaReserva.getText();
         String horaInicio = this.jTextField_HoraInicio.getText();
         String horaFin = this.jTextField_HoraFin.getText();
-        int idSucursal = Integer.parseInt(this.jComboBox_IdSucursal.getSelectedItem().toString());
-        int numSala = Integer.parseInt(this.jComboBox_NumSala.getSelectedItem().toString());
-        int idCliGen = Integer.parseInt(this.jComboBox_IdClienteGen.getSelectedItem().toString());
-        int idGenerador = Integer.parseInt(this.jComboBox_IdGenerador.getSelectedItem().toString());
+        int idSucursal = ((Opcion)this.jComboBox_IdSucursal.getSelectedItem()).getValor();
+        int numSala = ((Opcion)this.jComboBox_NumSala.getSelectedItem()).getValor();
+        Integer idCliGen = ((Opcion) this.jComboBox_IdClienteGen.getSelectedItem()).getValor();
+        Integer idGenerador = ((Opcion) this.jComboBox_IdGenerador.getSelectedItem()).getValor();
+        
+        Object[] info = {idCliente, idReserva, fechaReserva, horaInicio, horaFin, idSucursal, numSala, idCliGen, idGenerador};
+        CreateDB cr = new CreateDB(con);
+        cr.insertAllValues(WeakTable.reservacion.class, info);
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
-        // Se actualizan los elementos de la Reservación
-        int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
-        int idReserva = Integer.parseInt(this.jComboBox_IdReserva.getSelectedItem().toString());
-        String fechaReserva = this.jTextField_FechaReserva.getText();
-        String horaInicio = this.jTextField_HoraInicio.getText();
-        String horaFin = this.jTextField_HoraFin.getText();
-        int idSucursal = Integer.parseInt(this.jComboBox_IdSucursal.getSelectedItem().toString());
-        int numSala = Integer.parseInt(this.jComboBox_NumSala.getSelectedItem().toString());
-        int idCliGen = Integer.parseInt(this.jComboBox_IdClienteGen.getSelectedItem().toString());
-        int idGenerador = Integer.parseInt(this.jComboBox_IdGenerador.getSelectedItem().toString());
-        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
-        // Se muestran los elementos de la Reservación
-        int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
-        int idReserva = Integer.parseInt(this.jComboBox_IdReserva.getSelectedItem().toString());
-        String fechaReserva = this.jTextField_FechaReserva.getText();
-        String horaInicio = this.jTextField_HoraInicio.getText();
-        String horaFin = this.jTextField_HoraFin.getText();
-        int idSucursal = Integer.parseInt(this.jComboBox_IdSucursal.getSelectedItem().toString());
-        int numSala = Integer.parseInt(this.jComboBox_NumSala.getSelectedItem().toString());
-        int idCliGen = Integer.parseInt(this.jComboBox_IdClienteGen.getSelectedItem().toString());
-        int idGenerador = Integer.parseInt(this.jComboBox_IdGenerador.getSelectedItem().toString());
-        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
-        // Se eliminan los elementos de la Reservación
-        int idCliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
-        int idReserva = Integer.parseInt(this.jComboBox_IdReserva.getSelectedItem().toString());
-        String fechaReserva = this.jTextField_FechaReserva.getText();
-        String horaInicio = this.jTextField_HoraInicio.getText();
-        String horaFin = this.jTextField_HoraFin.getText();
-        int idSucursal = Integer.parseInt(this.jComboBox_IdSucursal.getSelectedItem().toString());
-        int numSala = Integer.parseInt(this.jComboBox_NumSala.getSelectedItem().toString());
-        int idCliGen = Integer.parseInt(this.jComboBox_IdClienteGen.getSelectedItem().toString());
-        int idGenerador = Integer.parseInt(this.jComboBox_IdGenerador.getSelectedItem().toString());
-        
-        int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres eliminar este registro?");
-        if (opc == 0) 
-        {
-            int op = JOptionPane.showConfirmDialog(rootPane, "¿De verdad estás seguro de querer eliminar el registro?");
-            if(op == 0)
-            {
-                //Eliminar
-            }
-        }
-        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_EliminarActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
+    private void jComboBox_IdSucursalItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboBox_IdSucursalItemStateChanged
+        // TODO add your handling code here:
+        ReadDB rd = new ReadDB(con);
+        try{
+            if(!esMostrar){
+                Opcion sel = (Opcion)jComboBox_IdSucursal.getSelectedItem();
+                llenarComboBox(jComboBox_NumSala, rd.readTable(WeakTable.sala.class, new int[]{1, 2}, 0, sel.getValor()+""));
+            }
+        }catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jComboBox_IdSucursalItemStateChanged
+
+    private void jComboBox_IdClienteGenItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboBox_IdClienteGenItemStateChanged
+        // TODO add your handling code here:
+        ReadDB rd = new ReadDB(con);
+        try{
+            if(!esMostrar){
+                Opcion sel = (Opcion)jComboBox_IdClienteGen.getSelectedItem();
+                llenarComboBox(jComboBox_IdGenerador, rd.readTable(WeakTable.reservacion.class, new int[]{1, 2}, 0, sel.getValor()+""));
+                ((JComboBox) jComboBox_IdGenerador).addItem(new Opcion(null, "null"));
+            }
+        }catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jComboBox_IdClienteGenItemStateChanged
+
+    private void jComboBox_IdReservaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboBox_IdReservaItemStateChanged
+        // TODO add your handling code here:
+        try{
+            if(esMostrar){
+                Opcion selF = (Opcion)jComboBox_IdCliente.getSelectedItem();
+                Opcion selD = (Opcion)jComboBox_IdReserva.getSelectedItem();
+                cargarDatos(selF.getValor(), selD.getValor());
+            }
+        }catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jComboBox_IdReservaItemStateChanged
+
+    private void jComboBox_IdClienteItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboBox_IdClienteItemStateChanged
+        // TODO add your handling code here:
+        ReadDB rd = new ReadDB(con);
+        limpiarDatos();
+        try{
+            Opcion sel = (Opcion)jComboBox_IdCliente.getSelectedItem();
+            llenarComboBox(jComboBox_IdReserva, rd.readTable(WeakTable.reservacion.class, new int[]{1, 2}, 0, sel.getValor()+""));
+        }catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jComboBox_IdClienteItemStateChanged
+
+    public void cargarDatos(int idF, int idD){
+        ReadDB rd = new ReadDB(con);
+        Object[] info = rd.readRowTable(WeakTable.reservacion.class, 0, idF+"", 1, idD+"").get(0);
+        
+        this.jComboBox_IdSucursal.removeAllItems();
+        this.jComboBox_NumSala.removeAllItems();
+        this.jComboBox_IdClienteGen.removeAllItems();
+        this.jComboBox_IdGenerador.removeAllItems();
+        
+        this.jTextField_FechaReserva.setText(info[2].toString());
+        this.jTextField_HoraInicio.setText(info[3].toString());
+        this.jTextField_HoraFin.setText(info[4].toString());
+        ((JComboBox)this.jComboBox_IdSucursal).addItem(new Opcion(Integer.parseInt(info[5].toString()), info[5].toString()));
+        ((JComboBox)this.jComboBox_NumSala).addItem(new Opcion(Integer.parseInt(info[6].toString()), info[6].toString()));
+        
+        this.jComboBox_IdSucursal.setSelectedIndex(jComboBox_IdSucursal.getItemCount() - 1);
+        this.jComboBox_NumSala.setSelectedIndex(jComboBox_NumSala.getItemCount() - 1);
+        
+        String null1 = info[7] != null ? info[7].toString() : "null";
+        ((JComboBox)this.jComboBox_IdClienteGen).addItem(new Opcion(Integer.valueOf(null1), null1));
+        null1 = info[8] != null ? info[8].toString() : "null";
+        ((JComboBox)this.jComboBox_IdGenerador).addItem(new Opcion(Integer.valueOf(null1), null1));
+    }
+    
+    public void llenarComboBox(JComboBox combo, ArrayList<Object[]> info){
+        combo.removeAllItems();
+        for(int i = 0; i < info.size(); i++){
+            combo.addItem(new Opcion(Integer.parseInt(info.get(i)[0].toString()), info.get(i)[1].toString()));
+        }
+    }
+    
+    public void mostrarTabla(ArrayList<Object[]> info){
+        DefaultTableModel model = (DefaultTableModel) jTable.getModel();
+        model.setRowCount(0);
+        for(int i = 0; i < info.size(); i++){
+            model.addRow(info.get(i));
+        }
+        jTable.setModel(model);
+    }
     
     private void limpiarCampos() 
     {
@@ -568,6 +606,16 @@ public class FormReservacion extends javax.swing.JFrame {
         jComboBox_IdClienteGen.setSelectedIndex(-1);
         jComboBox_IdGenerador.setSelectedIndex(-1);
     }
+    
+    private void limpiarDatos() 
+    {
+        // Datos
+        jTextField_IdReserva.setText("");
+        jTextField_FechaReserva.setText("");
+        jTextField_HoraInicio.setText("");
+        jTextField_HoraFin.setText("");
+    }
+     
     public static void main(String args[]) {
         FlatLightLaf.setup();
         /* Create and display the form */
@@ -605,9 +653,7 @@ public class FormReservacion extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar;
     private javax.swing.JMenu jMenuInicio;
     private javax.swing.JMenuItem jMenuItemCerrar;
-    private javax.swing.JMenuItem jMenuItemEliminar;
     private javax.swing.JMenuItem jMenuItemInsertar;
-    private javax.swing.JMenuItem jMenuItemModificar;
     private javax.swing.JMenuItem jMenuItemMostrar;
     private javax.swing.JMenuItem jMenuItemMostrarTodo;
     private javax.swing.JMenuItem jMenuItemRegresar;

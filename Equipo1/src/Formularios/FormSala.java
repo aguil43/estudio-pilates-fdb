@@ -413,12 +413,6 @@ public class FormSala extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
-        // Se atualizan los elementos de la Sala
-        int idSucursal = Integer.parseInt(this.jComboBox_IdSucursal.getSelectedItem().toString());
-        int numSala = Integer.parseInt(this.jComboBox_NumSala.getSelectedItem().toString());
-        String estado = this.jTextField_Estado.getText();
-        String fechaUltUso = this.jTextField_FechaUltUso.getText();
-        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
@@ -427,22 +421,6 @@ public class FormSala extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
-        // Se eliminan los elementos de la Sala
-        int idSucursal = Integer.parseInt(this.jComboBox_IdSucursal.getSelectedItem().toString());
-        int numSala = Integer.parseInt(this.jComboBox_NumSala.getSelectedItem().toString());
-        String estado = this.jTextField_Estado.getText();
-        String fechaUltUso = this.jTextField_FechaUltUso.getText();
-        
-        int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres eliminar este registro?");
-        if (opc == 0) 
-        {
-            int op = JOptionPane.showConfirmDialog(rootPane, "¿De verdad estás seguro de querer eliminar el registro?");
-            if(op == 0)
-            {
-                //Eliminar
-            }
-        }
-        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_EliminarActionPerformed
 
@@ -476,8 +454,6 @@ public class FormSala extends javax.swing.JFrame {
         
         this.jTextField_Estado.setText(info[2].toString());
         this.jTextField_FechaUltUso.setText(info[3].toString());
-        
-        System.out.println("idF: " + idF + " - idD: " + idD);
     }
     
     public void llenarComboBox(JComboBox combo, ArrayList<Object[]> info){

@@ -35,7 +35,11 @@ public class CreateDB {
             PreparedStatement statement = con.getCon().prepareStatement(query);
             for(int i = 0; i < types.length; i++){
                 System.out.println("Column name: " +  names[i].name() + " | Type: " + types[i]);
-                if(values[i].equals("") || values[i] == null){
+                if(values[i] == null){
+                    statement.setNull(i + 1, types[i]);
+                    continue;
+                }
+                if(values[i].equals("")){
                     statement.setNull(i + 1, types[i]);
                     continue;
                 }

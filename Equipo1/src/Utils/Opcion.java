@@ -9,15 +9,15 @@ package Utils;
  * @author aguil
  */
 public class Opcion {
-    private final int valor;
+    private final Integer valor;
     private final String texto;
 
-    public Opcion(int valor, String texto) {
+    public Opcion(Integer valor, String texto) {
         this.valor = valor;
         this.texto = texto;
     }
-
-    public int getValor() { 
+    
+    public Integer getValor() { 
         return valor; 
     }
 
