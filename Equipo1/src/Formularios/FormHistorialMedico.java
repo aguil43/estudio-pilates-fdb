@@ -111,7 +111,6 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         jButton_Guardar = new javax.swing.JButton();
         jButton_Actualizar = new javax.swing.JButton();
         jButton_Mostrar = new javax.swing.JButton();
-        jButton_Eliminar = new javax.swing.JButton();
         jPanel = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -307,14 +306,6 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         jButton_Mostrar.addActionListener(this::jButton_MostrarActionPerformed);
         jPanelDatos.add(jButton_Mostrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 640, 150, -1));
 
-        jButton_Eliminar.setBackground(new java.awt.Color(172, 155, 188));
-        jButton_Eliminar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
-        jButton_Eliminar.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Eliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/6.png"))); // NOI18N
-        jButton_Eliminar.setText("Eliminar");
-        jButton_Eliminar.addActionListener(this::jButton_EliminarActionPerformed);
-        jPanelDatos.add(jButton_Eliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 640, 150, -1));
-
         jLayeredPaneDatos.add(jPanelDatos, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 260, 700));
 
         jPanel1.add(jLayeredPaneDatos, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 700));
@@ -471,7 +462,6 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         jButton_Guardar.setVisible(true);
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(false);
         
         esMostrar = false;
         ReadDB rd = new ReadDB(con);
@@ -489,7 +479,6 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         jButton_Guardar.setVisible(false);
         jButton_Actualizar.setVisible(true);
         jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(false);
         
         esMostrar = true;
         ReadDB rd = new ReadDB(con);
@@ -507,7 +496,6 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         jButton_Guardar.setVisible(false);
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(true);
-        jButton_Eliminar.setVisible(false);
         
         esMostrar = true;
         ReadDB rd = new ReadDB(con);
@@ -525,7 +513,6 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         jButton_Guardar.setVisible(false);
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(true);
         
         esMostrar = true;
         ReadDB rd = new ReadDB(con);
@@ -588,6 +575,16 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
+    private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
+        // Se muestran los elementos de Historial Medico y el multivaluado de hospital
+        this.jPanelDatos.setVisible(false);
+    }//GEN-LAST:event_jButton_MostrarActionPerformed
+
+    private void jButtonOtroHospitalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonOtroHospitalActionPerformed
+        // Se muestra un segundo textfield para ingresar un hospital mas
+        this.jTextField_Hospital2.setVisible(true);
+    }//GEN-LAST:event_jButtonOtroHospitalActionPerformed
+
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
         // Se actualizan los elementos de Historial Medico y el multivaluado de hospital
         int idCliente = ((Opcion) this.jComboBox_IdCliente.getSelectedItem()).getValor();
@@ -600,16 +597,16 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         String apMat = this.jTextField_ApMat.getText();
         String hospital1 = this.jTextField_Hospital1.getText();
         String hospital2 = this.jTextField_Hospital2.isVisible() ? this.jTextField_Hospital2.getText() : "";
-        
+
         Object[] info = {idCliente, idHistorial, desc, fechaUltAct, primNombre, segNombre, apPat, apMat};
         UpdateDB up = new UpdateDB(con);
         DeleteDB dl = new DeleteDB(con);
         CreateDB cr = new CreateDB(con);
-        
+
         for(int i = 2; i < info.length; i++){
             up.updateTableWithAnd(WeakTable.historial_medico.class, i, info[i] != null ? info[i].toString() : null, 0, idCliente, 1, idHistorial);
         }
-        
+
         dl.deleteValueWithAnd(OtherTable.historial_hospital.class, 0, idCliente, 1, idHistorial);
         if(hospital1 != null && !hospital1.equals("")){
             cr.insertAllValues(OtherTable.historial_hospital.class, new Object[]{idCliente, idHistorial, hospital1});
@@ -617,38 +614,9 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         if(hospital2 != null && !hospital2.equals("") && !hospital2.equals(hospital1)){
             cr.insertAllValues(OtherTable.historial_hospital.class, new Object[]{idCliente, idHistorial, hospital2});
         }
-        
+
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
-
-    private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
-        // Se muestran los elementos de Historial Medico y el multivaluado de hospital
-        this.jPanelDatos.setVisible(false);
-    }//GEN-LAST:event_jButton_MostrarActionPerformed
-
-    private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
-        // Se eliminan los elementos de Historial Medico y el multivaluado de hospital
-        int idCliente = ((Opcion) this.jComboBox_IdCliente.getSelectedItem()).getValor();
-        int idHistorial = ((Opcion) this.jComboBox_IdHistorial.getSelectedItem()).getValor();
-        
-        int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres eliminar este registro?");
-        if (opc == 0) 
-        {
-            int op = JOptionPane.showConfirmDialog(rootPane, "¿De verdad estás seguro de querer eliminar el registro?");
-            if(op == 0)
-            {
-                DeleteDB dl = new DeleteDB(con);
-                dl.deleteValueWithAnd(WeakTable.historial_medico.class, 0, idCliente, 1, idHistorial);
-            }
-        }
-        
-        this.jPanelDatos.setVisible(false);
-    }//GEN-LAST:event_jButton_EliminarActionPerformed
-
-    private void jButtonOtroHospitalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonOtroHospitalActionPerformed
-        // Se muestra un segundo textfield para ingresar un hospital mas
-        this.jTextField_Hospital2.setVisible(true);
-    }//GEN-LAST:event_jButtonOtroHospitalActionPerformed
 
     private void jComboBox_IdClienteItemStateChanged(java.awt.event.ItemEvent evt) {
         ReadDB rd = new ReadDB(con);
@@ -762,7 +730,6 @@ public class FormHistorialMedico extends javax.swing.JFrame {
     private javax.swing.JButton jButtonSiguiente;
     private javax.swing.JButton jButton_Actualizar;
     private javax.swing.JButton jButton_Aleatorios;
-    private javax.swing.JButton jButton_Eliminar;
     private javax.swing.JButton jButton_Guardar;
     private javax.swing.JButton jButton_Mostrar;
     private javax.swing.JComboBox<String> jComboBox_IdCliente;

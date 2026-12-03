@@ -112,9 +112,7 @@ public class FormSesion extends javax.swing.JFrame {
         jComboBox_IdCliente = new javax.swing.JComboBox<>();
         jButton_Aleatorios = new javax.swing.JButton();
         jButton_Guardar = new javax.swing.JButton();
-        jButton_Actualizar = new javax.swing.JButton();
         jButton_Mostrar = new javax.swing.JButton();
-        jButton_Eliminar = new javax.swing.JButton();
         jPanel = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -231,14 +229,6 @@ public class FormSesion extends javax.swing.JFrame {
         jButton_Guardar.addActionListener(this::jButton_GuardarActionPerformed);
         jPanelDatos.add(jButton_Guardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 540, 150, -1));
 
-        jButton_Actualizar.setBackground(new java.awt.Color(172, 155, 188));
-        jButton_Actualizar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
-        jButton_Actualizar.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Actualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/4.png"))); // NOI18N
-        jButton_Actualizar.setText("Actualizar");
-        jButton_Actualizar.addActionListener(this::jButton_ActualizarActionPerformed);
-        jPanelDatos.add(jButton_Actualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 540, 150, -1));
-
         jButton_Mostrar.setBackground(new java.awt.Color(172, 155, 188));
         jButton_Mostrar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
         jButton_Mostrar.setForeground(new java.awt.Color(255, 255, 255));
@@ -246,14 +236,6 @@ public class FormSesion extends javax.swing.JFrame {
         jButton_Mostrar.setText("Mostrar");
         jButton_Mostrar.addActionListener(this::jButton_MostrarActionPerformed);
         jPanelDatos.add(jButton_Mostrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 540, 150, -1));
-
-        jButton_Eliminar.setBackground(new java.awt.Color(172, 155, 188));
-        jButton_Eliminar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
-        jButton_Eliminar.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Eliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/6.png"))); // NOI18N
-        jButton_Eliminar.setText("Eliminar");
-        jButton_Eliminar.addActionListener(this::jButton_EliminarActionPerformed);
-        jPanelDatos.add(jButton_Eliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 540, 150, -1));
 
         jLayeredPaneDatos.add(jPanelDatos, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 260, 700));
 
@@ -402,10 +384,7 @@ public class FormSesion extends javax.swing.JFrame {
         jTextField_IdSesion.setVisible(true);
         jComboBox_IdSesion.setVisible(false);
         jButton_Guardar.setVisible(true);
-        jButton_Actualizar.setVisible(false);
-        jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(false);
-        
+        jButton_Mostrar.setVisible(false);        
         esMostrar = false;
         ReadDB rd = new ReadDB(con);
         llenarComboBox(jComboBox_IdClase, rd.readTable(StrongTable.clase.class, new int[]{0, 1}));
@@ -423,9 +402,7 @@ public class FormSesion extends javax.swing.JFrame {
         jTextField_IdSesion.setVisible(false);
         jComboBox_IdSesion.setVisible(true);
         jButton_Guardar.setVisible(false);
-        jButton_Actualizar.setVisible(true);
         jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(false);
         
         esMostrar = true;
         ReadDB rd = new ReadDB(con);
@@ -443,9 +420,7 @@ public class FormSesion extends javax.swing.JFrame {
         jTextField_IdSesion.setVisible(false);
         jComboBox_IdSesion.setVisible(true);
         jButton_Guardar.setVisible(false);
-        jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(true);
-        jButton_Eliminar.setVisible(false);
         
         esMostrar = true;
         ReadDB rd = new ReadDB(con);
@@ -463,9 +438,7 @@ public class FormSesion extends javax.swing.JFrame {
         jTextField_IdSesion.setVisible(false);
         jComboBox_IdSesion.setVisible(true);
         jButton_Guardar.setVisible(false);
-        jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(true);
         
         esMostrar = true;
         ReadDB rd = new ReadDB(con);
@@ -483,9 +456,7 @@ public class FormSesion extends javax.swing.JFrame {
         jTextField_IdSesion.setVisible(false);
         jComboBox_IdSesion.setVisible(true);
         jButton_Guardar.setVisible(true);
-        jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(false);
         
         esMostrar = true;
         ReadDB rd = new ReadDB(con);
@@ -503,9 +474,7 @@ public class FormSesion extends javax.swing.JFrame {
         jTextField_IdSesion.setVisible(false);
         jComboBox_IdSesion.setVisible(true);
         jButton_Guardar.setVisible(false);
-        jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(true);
         
         esMostrar = true;
         ReadDB rd = new ReadDB(con);
@@ -560,57 +529,10 @@ public class FormSesion extends javax.swing.JFrame {
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
-    private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
-        // Se actualizan los elementos de la sesion (sin sobrescribir los clientes M:N)
-        int idClase = ((Opcion) this.jComboBox_IdClase.getSelectedItem()).getValor();
-        int idSesion = ((Opcion) this.jComboBox_IdSesion.getSelectedItem()).getValor();
-        String fecha = this.jTextField_Fecha.getText();
-        int numAsis = Integer.parseInt(this.jTextField_NumAsis.getText());
-        
-        Object[] info = {idClase, idSesion, fecha, numAsis};
-        UpdateDB up = new UpdateDB(con);
-        
-        for(int i = 2; i < info.length; i++){
-            up.updateTableWithAnd(WeakTable.sesion.class, i, info[i].toString(), 0, idClase, 1, idSesion);
-        }
-        
-        this.jPanelDatos.setVisible(false);
-    }//GEN-LAST:event_jButton_ActualizarActionPerformed
-
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
         // Se muestran los elementos de la sesion y la relacion cliente_sesion
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_MostrarActionPerformed
-
-    private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
-        int idClase = ((Opcion) this.jComboBox_IdClase.getSelectedItem()).getValor();
-        int idSesion = ((Opcion) this.jComboBox_IdSesion.getSelectedItem()).getValor();
-        
-        if (modoRel == 2) {
-            int idCliente = ((Opcion) this.jComboBox_IdCliente.getSelectedItem()).getValor();
-            int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres quitar este cliente de la sesión?");
-            if (opc == 0) {
-                DeleteDB dl = new DeleteDB(con);
-                dl.deleteValueWithAnd(OtherTable.cliente_sesion.class, 0, idCliente, 1, idClase, 2, idSesion);
-            }
-            this.jPanelDatos.setVisible(false);
-            return;
-        }
-        
-        // Se eliminan los elementos de la sesion y la relacion cliente_sesion
-        int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres eliminar este registro?");
-        if (opc == 0) 
-        {
-            int op = JOptionPane.showConfirmDialog(rootPane, "¿De verdad estás seguro de querer eliminar el registro?");
-            if(op == 0)
-            {
-                DeleteDB dl = new DeleteDB(con);
-                dl.deleteValueWithAnd(WeakTable.sesion.class, 0, idClase, 1, idSesion);
-            }
-        }
-        
-        this.jPanelDatos.setVisible(false);
-    }//GEN-LAST:event_jButton_EliminarActionPerformed
 
     private void jComboBox_IdClaseItemStateChanged(java.awt.event.ItemEvent evt) {
         ReadDB rd = new ReadDB(con);
@@ -722,9 +644,7 @@ public class FormSesion extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonSiguiente;
-    private javax.swing.JButton jButton_Actualizar;
     private javax.swing.JButton jButton_Aleatorios;
-    private javax.swing.JButton jButton_Eliminar;
     private javax.swing.JButton jButton_Guardar;
     private javax.swing.JButton jButton_Mostrar;
     private javax.swing.JComboBox<String> jComboBox_IdClase;

@@ -83,9 +83,7 @@ public class FormSala extends javax.swing.JFrame {
         jTextField_FechaUltUso = new javax.swing.JTextField();
         jButton_Aleatorios = new javax.swing.JButton();
         jButton_Guardar = new javax.swing.JButton();
-        jButton_Actualizar = new javax.swing.JButton();
         jButton_Mostrar = new javax.swing.JButton();
-        jButton_Eliminar = new javax.swing.JButton();
         jPanel = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -192,14 +190,6 @@ public class FormSala extends javax.swing.JFrame {
         jButton_Guardar.addActionListener(this::jButton_GuardarActionPerformed);
         jPanelDatos.add(jButton_Guardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, 150, -1));
 
-        jButton_Actualizar.setBackground(new java.awt.Color(172, 155, 188));
-        jButton_Actualizar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
-        jButton_Actualizar.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Actualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/4.png"))); // NOI18N
-        jButton_Actualizar.setText("Actualizar");
-        jButton_Actualizar.addActionListener(this::jButton_ActualizarActionPerformed);
-        jPanelDatos.add(jButton_Actualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, 150, -1));
-
         jButton_Mostrar.setBackground(new java.awt.Color(172, 155, 188));
         jButton_Mostrar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
         jButton_Mostrar.setForeground(new java.awt.Color(255, 255, 255));
@@ -207,14 +197,6 @@ public class FormSala extends javax.swing.JFrame {
         jButton_Mostrar.setText("Mostrar");
         jButton_Mostrar.addActionListener(this::jButton_MostrarActionPerformed);
         jPanelDatos.add(jButton_Mostrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, 150, -1));
-
-        jButton_Eliminar.setBackground(new java.awt.Color(172, 155, 188));
-        jButton_Eliminar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
-        jButton_Eliminar.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Eliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/6.png"))); // NOI18N
-        jButton_Eliminar.setText("Eliminar");
-        jButton_Eliminar.addActionListener(this::jButton_EliminarActionPerformed);
-        jPanelDatos.add(jButton_Eliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, 150, -1));
 
         jLayeredPaneDatos.add(jPanelDatos, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 260, 700));
 
@@ -344,9 +326,7 @@ public class FormSala extends javax.swing.JFrame {
         jTextField_NumSala.setVisible(true);
         jComboBox_NumSala.setVisible(false);
         jButton_Guardar.setVisible(true);
-        jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(false);
         
         esMostrar = false;
         
@@ -361,9 +341,7 @@ public class FormSala extends javax.swing.JFrame {
         jTextField_NumSala.setVisible(false);
         jComboBox_NumSala.setVisible(true);
         jButton_Guardar.setVisible(false);
-        jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(true);
-        jButton_Eliminar.setVisible(false);
         
         esMostrar = true;
         
@@ -412,17 +390,9 @@ public class FormSala extends javax.swing.JFrame {
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
-    private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
-        this.jPanelDatos.setVisible(false);
-    }//GEN-LAST:event_jButton_ActualizarActionPerformed
-
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
         // Se muestran los elementos de la Sala
     }//GEN-LAST:event_jButton_MostrarActionPerformed
-
-    private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
-        this.jPanelDatos.setVisible(false);
-    }//GEN-LAST:event_jButton_EliminarActionPerformed
 
     private void jComboBox_NumSalaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboBox_NumSalaItemStateChanged
         // TODO add your handling code here:
@@ -492,9 +462,7 @@ public class FormSala extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonSiguiente;
-    private javax.swing.JButton jButton_Actualizar;
     private javax.swing.JButton jButton_Aleatorios;
-    private javax.swing.JButton jButton_Eliminar;
     private javax.swing.JButton jButton_Guardar;
     private javax.swing.JButton jButton_Mostrar;
     private javax.swing.JComboBox<String> jComboBox_IdSucursal;

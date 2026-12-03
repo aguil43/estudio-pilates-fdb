@@ -79,15 +79,13 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jComboBox_Folio = new javax.swing.JComboBox<>();
         jLabel_FechaMtto = new javax.swing.JLabel();
         jTextField_FechaMtto = new javax.swing.JTextField();
-        jButton_Aleatorios = new javax.swing.JButton();
-        jButton_Guardar = new javax.swing.JButton();
-        jButton_Actualizar = new javax.swing.JButton();
-        jButton_Mostrar = new javax.swing.JButton();
-        jButton_Eliminar = new javax.swing.JButton();
         jLabel_HoraInicio = new javax.swing.JLabel();
         jTextField_HoraInicio = new javax.swing.JTextField();
         jLabel_HoraFin = new javax.swing.JLabel();
         jTextField_HoraFin = new javax.swing.JTextField();
+        jButton_Aleatorios = new javax.swing.JButton();
+        jButton_Guardar = new javax.swing.JButton();
+        jButton_Mostrar = new javax.swing.JButton();
         jPanel = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -169,45 +167,6 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jTextField_FechaMtto.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatos.add(jTextField_FechaMtto, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 310, 210, -1));
 
-        jButton_Aleatorios.setBackground(new java.awt.Color(172, 155, 188));
-        jButton_Aleatorios.setForeground(new java.awt.Color(212, 167, 212));
-        jButton_Aleatorios.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/BotonAleatorio.png"))); // NOI18N
-        jButton_Aleatorios.setOpaque(true);
-        jButton_Aleatorios.addActionListener(this::jButton_AleatoriosActionPerformed);
-        jPanelDatos.add(jButton_Aleatorios, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 510, 50, 50));
-
-        jButton_Guardar.setBackground(new java.awt.Color(172, 155, 188));
-        jButton_Guardar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
-        jButton_Guardar.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Guardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/3.png"))); // NOI18N
-        jButton_Guardar.setText("Guardar");
-        jButton_Guardar.addActionListener(this::jButton_GuardarActionPerformed);
-        jPanelDatos.add(jButton_Guardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, 150, -1));
-
-        jButton_Actualizar.setBackground(new java.awt.Color(172, 155, 188));
-        jButton_Actualizar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
-        jButton_Actualizar.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Actualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/4.png"))); // NOI18N
-        jButton_Actualizar.setText("Actualizar");
-        jButton_Actualizar.addActionListener(this::jButton_ActualizarActionPerformed);
-        jPanelDatos.add(jButton_Actualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, 150, -1));
-
-        jButton_Mostrar.setBackground(new java.awt.Color(172, 155, 188));
-        jButton_Mostrar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
-        jButton_Mostrar.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Mostrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/5.png"))); // NOI18N
-        jButton_Mostrar.setText("Mostrar");
-        jButton_Mostrar.addActionListener(this::jButton_MostrarActionPerformed);
-        jPanelDatos.add(jButton_Mostrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, 150, -1));
-
-        jButton_Eliminar.setBackground(new java.awt.Color(172, 155, 188));
-        jButton_Eliminar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
-        jButton_Eliminar.setForeground(new java.awt.Color(255, 255, 255));
-        jButton_Eliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/6.png"))); // NOI18N
-        jButton_Eliminar.setText("Eliminar");
-        jButton_Eliminar.addActionListener(this::jButton_EliminarActionPerformed);
-        jPanelDatos.add(jButton_Eliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, 150, -1));
-
         jLabel_HoraInicio.setFont(new java.awt.Font("Rockwell", 2, 16)); // NOI18N
         jLabel_HoraInicio.setForeground(new java.awt.Color(0, 0, 0));
         jLabel_HoraInicio.setText("Hora de Inicio:");
@@ -227,6 +186,29 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jTextField_HoraFin.setFont(new java.awt.Font("Gadugi", 1, 14)); // NOI18N
         jTextField_HoraFin.setForeground(new java.awt.Color(255, 255, 255));
         jPanelDatos.add(jTextField_HoraFin, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 450, 210, -1));
+
+        jButton_Aleatorios.setBackground(new java.awt.Color(172, 155, 188));
+        jButton_Aleatorios.setForeground(new java.awt.Color(212, 167, 212));
+        jButton_Aleatorios.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/BotonAleatorio.png"))); // NOI18N
+        jButton_Aleatorios.setOpaque(true);
+        jButton_Aleatorios.addActionListener(this::jButton_AleatoriosActionPerformed);
+        jPanelDatos.add(jButton_Aleatorios, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 510, 50, 50));
+
+        jButton_Guardar.setBackground(new java.awt.Color(172, 155, 188));
+        jButton_Guardar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
+        jButton_Guardar.setForeground(new java.awt.Color(255, 255, 255));
+        jButton_Guardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/3.png"))); // NOI18N
+        jButton_Guardar.setText("Guardar");
+        jButton_Guardar.addActionListener(this::jButton_GuardarActionPerformed);
+        jPanelDatos.add(jButton_Guardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, 150, -1));
+
+        jButton_Mostrar.setBackground(new java.awt.Color(172, 155, 188));
+        jButton_Mostrar.setFont(new java.awt.Font("Leelawadee UI", 1, 14)); // NOI18N
+        jButton_Mostrar.setForeground(new java.awt.Color(255, 255, 255));
+        jButton_Mostrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/5.png"))); // NOI18N
+        jButton_Mostrar.setText("Mostrar");
+        jButton_Mostrar.addActionListener(this::jButton_MostrarActionPerformed);
+        jPanelDatos.add(jButton_Mostrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, 150, -1));
 
         jLayeredPaneDatos.add(jPanelDatos, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 260, 700));
 
@@ -356,9 +338,7 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jTextField_Folio.setVisible(true);
         jComboBox_Folio.setVisible(false);
         jButton_Guardar.setVisible(true);
-        jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
-        jButton_Eliminar.setVisible(false);
         
         esMostrar = false;
         ReadDB rd = new ReadDB(con);
@@ -373,9 +353,7 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jTextField_Folio.setVisible(false);
         jComboBox_Folio.setVisible(true);
         jButton_Guardar.setVisible(false);
-        jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(true);
-        jButton_Eliminar.setVisible(false);
         
         esMostrar = true;
         ReadDB rd = new ReadDB(con);
@@ -425,18 +403,9 @@ public class FormMantenimiento extends javax.swing.JFrame {
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
-    private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
-        this.jPanelDatos.setVisible(false);
-    }//GEN-LAST:event_jButton_ActualizarActionPerformed
-
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_MostrarActionPerformed
-
-    private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
-        // Se elliminan los elementos del Mantenimiento
-        this.jPanelDatos.setVisible(false);
-    }//GEN-LAST:event_jButton_EliminarActionPerformed
 
     private void jComboBox_IdMaquinaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboBox_IdMaquinaItemStateChanged
         // TODO add your handling code here:
@@ -510,9 +479,7 @@ public class FormMantenimiento extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonSiguiente;
-    private javax.swing.JButton jButton_Actualizar;
     private javax.swing.JButton jButton_Aleatorios;
-    private javax.swing.JButton jButton_Eliminar;
     private javax.swing.JButton jButton_Guardar;
     private javax.swing.JButton jButton_Mostrar;
     private javax.swing.JComboBox<String> jComboBox_Folio;
