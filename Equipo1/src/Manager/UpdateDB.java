@@ -29,13 +29,45 @@ public class UpdateDB {
         try{
             con.connect();
             PreparedStatement statement = con.getCon().prepareStatement(query);
-            switch(types[col]){
-                case 4 -> statement.setInt(1, Integer.parseInt(value));
-                case 12 -> statement.setString(1, value);
-                case 91 -> statement.setDate(1, Date.valueOf(LocalDate.parse(value)));
-                case 8 -> statement.setDouble(1, Double.parseDouble(value));
+            if(value == null || value.equals("")){
+                statement.setNull(1, types[col]);
+            }else{
+                switch(types[col]){
+                    case 4 -> statement.setInt(1, Integer.parseInt(value));
+                    case 12 -> statement.setString(1, value);
+                    case 91 -> statement.setDate(1, Date.valueOf(LocalDate.parse(value)));
+                    case 8 -> statement.setDouble(1, Double.parseDouble(value));
+                }
             }
             statement.setInt(2, cond);
+            statement.executeUpdate();
+            System.out.println(statement.toString());
+        }catch(SQLException e){
+            System.out.println("Error al actualizar " + e.getMessage());
+        }finally{
+            con.disconnect();
+        }
+    }
+    
+    public <E extends Enum<E>> void updateTableWithAnd(Class<E> table, int col, String value, int colCond, int cond, int colCond2, int cond2){
+        String query = "UPDATE " + table.getSimpleName() + " SET " + table.getEnumConstants()[col] + " =?" + " WHERE " + table.getEnumConstants()[colCond] + " =? AND " + table.getEnumConstants()[colCond2] + " =?";
+        int[] types = SqlTypes.tableTypes(table);
+        
+        try{
+            con.connect();
+            PreparedStatement statement = con.getCon().prepareStatement(query);
+            if(value == null || value.equals("")){
+                statement.setNull(1, types[col]);
+            }else{
+                switch(types[col]){
+                    case 4 -> statement.setInt(1, Integer.parseInt(value));
+                    case 12 -> statement.setString(1, value);
+                    case 91 -> statement.setDate(1, Date.valueOf(LocalDate.parse(value)));
+                    case 8 -> statement.setDouble(1, Double.parseDouble(value));
+                }
+            }
+            statement.setInt(2, cond);
+            statement.setInt(3, cond2);
             statement.executeUpdate();
             System.out.println(statement.toString());
         }catch(SQLException e){

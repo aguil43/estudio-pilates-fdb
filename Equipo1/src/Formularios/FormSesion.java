@@ -5,8 +5,20 @@
 package Formularios;
 
 import Clases.DatosAleatorios;
+import Manager.Connector;
+import Manager.CreateDB;
+import Manager.DeleteDB;
+import Manager.ReadDB;
+import Manager.UpdateDB;
+import Tables.OtherTable;
+import Tables.StrongTable;
+import Tables.WeakTable;
+import Utils.Opcion;
 import com.formdev.flatlaf.FlatLightLaf;
+import java.util.ArrayList;
+import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  * Entidad Débil
@@ -18,12 +30,16 @@ public class FormSesion extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormSesion.class.getName());
 
     private DatosAleatorios datos = new DatosAleatorios();
+    private Connector con = new Connector();
+    private boolean esMostrar = false;
     
     /**
      * Creates new form FormSesion
      */
     public FormSesion() {
         initComponents();
+        this.jComboBox_IdClase.addItemListener(this::jComboBox_IdClaseItemStateChanged);
+        this.jComboBox_IdSesion.addItemListener(this::jComboBox_IdSesionItemStateChanged);
 
         //DATOS
         this.jTextField_IdSesion.putClientProperty("JTextField.placeholderText", "Ej:  ####");
@@ -367,6 +383,14 @@ public class FormSesion extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
         jButton_Eliminar.setVisible(false);
+        
+        esMostrar = false;
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_IdClase, rd.readTable(StrongTable.clase.class, new int[]{0, 1}));
+        jComboBox_IdClase.setSelectedIndex(-1);
+        llenarComboBox(jComboBox_IdCliente, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+        ((JComboBox) jComboBox_IdCliente).addItem(new Opcion(null, "null"));
+        jComboBox_IdCliente.setSelectedIndex(-1);
     }//GEN-LAST:event_jMenuItemInsertarActionPerformed
 
     private void jMenuItemModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemModificarActionPerformed
@@ -379,6 +403,13 @@ public class FormSesion extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(true);
         jButton_Mostrar.setVisible(false);
         jButton_Eliminar.setVisible(false);
+        
+        esMostrar = true;
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_IdCliente, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+        ((JComboBox) jComboBox_IdCliente).addItem(new Opcion(null, "null"));
+        llenarComboBox(jComboBox_IdClase, rd.readTable(StrongTable.clase.class, new int[]{0, 1}));
+        jComboBox_IdClase.setSelectedIndex(-1);
     }//GEN-LAST:event_jMenuItemModificarActionPerformed
 
     private void jMenuItemMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarActionPerformed
@@ -391,6 +422,13 @@ public class FormSesion extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(true);
         jButton_Eliminar.setVisible(false);
+        
+        esMostrar = true;
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_IdCliente, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+        ((JComboBox) jComboBox_IdCliente).addItem(new Opcion(null, "null"));
+        llenarComboBox(jComboBox_IdClase, rd.readTable(StrongTable.clase.class, new int[]{0, 1}));
+        jComboBox_IdClase.setSelectedIndex(-1);
     }//GEN-LAST:event_jMenuItemMostrarActionPerformed
 
     private void jMenuItemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemEliminarActionPerformed
@@ -403,12 +441,21 @@ public class FormSesion extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
         jButton_Eliminar.setVisible(true);
+        
+        esMostrar = true;
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_IdCliente, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+        ((JComboBox) jComboBox_IdCliente).addItem(new Opcion(null, "null"));
+        llenarComboBox(jComboBox_IdClase, rd.readTable(StrongTable.clase.class, new int[]{0, 1}));
+        jComboBox_IdClase.setSelectedIndex(-1);
     }//GEN-LAST:event_jMenuItemEliminarActionPerformed
 
     private void jMenuItemMostrarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarTodoActionPerformed
         limpiarCampos();
         jPanelDatos.setVisible(false);
         //Mostrar todos los registros
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(WeakTable.sesion.class));
     }//GEN-LAST:event_jMenuItemMostrarTodoActionPerformed
 
     private void jButtonSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSiguienteActionPerformed
@@ -425,45 +472,56 @@ public class FormSesion extends javax.swing.JFrame {
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
         // Se guardan los elementos de la sesion y la relacion cliente_sesion
-        int idClase = Integer.parseInt(this.jComboBox_IdClase.getSelectedItem().toString());
+        int idClase = ((Opcion) this.jComboBox_IdClase.getSelectedItem()).getValor();
         int idSesion = Integer.parseInt(this.jTextField_IdSesion.getText());
         String fecha = this.jTextField_Fecha.getText();
-        int numAis = Integer.parseInt(this.jTextField_NumAsis.getText());
-        int idliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
+        int numAsis = Integer.parseInt(this.jTextField_NumAsis.getText());
+        Integer idCliente = this.jComboBox_IdCliente.getSelectedItem() != null ? ((Opcion) this.jComboBox_IdCliente.getSelectedItem()).getValor() : null;
         
+        CreateDB cr = new CreateDB(con);
+        cr.insertAllValues(WeakTable.sesion.class, new Object[]{idClase, idSesion, fecha, numAsis});
+        
+        if(idCliente != null){
+            cr.insertAllValues(OtherTable.cliente_sesion.class, new Object[]{idCliente, idClase, idSesion});
+        }
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
         // Se actualizan los elementos de la sesion y la relacion cliente_sesion
-        int idClase = Integer.parseInt(this.jComboBox_IdClase.getSelectedItem().toString());
-        int idSesion = Integer.parseInt(this.jComboBox_IdSesion.getSelectedItem().toString());
+        int idClase = ((Opcion) this.jComboBox_IdClase.getSelectedItem()).getValor();
+        int idSesion = ((Opcion) this.jComboBox_IdSesion.getSelectedItem()).getValor();
         String fecha = this.jTextField_Fecha.getText();
-        int numAis = Integer.parseInt(this.jTextField_NumAsis.getText());
-        int idliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
+        int numAsis = Integer.parseInt(this.jTextField_NumAsis.getText());
+        Integer idCliente = this.jComboBox_IdCliente.getSelectedItem() != null ? ((Opcion) this.jComboBox_IdCliente.getSelectedItem()).getValor() : null;
+        
+        Object[] info = {idClase, idSesion, fecha, numAsis};
+        UpdateDB up = new UpdateDB(con);
+        DeleteDB dl = new DeleteDB(con);
+        CreateDB cr = new CreateDB(con);
+        
+        for(int i = 2; i < info.length; i++){
+            up.updateTableWithAnd(WeakTable.sesion.class, i, info[i].toString(), 0, idClase, 1, idSesion);
+        }
+        
+        dl.deleteValueWithAnd(OtherTable.cliente_sesion.class, 1, idClase, 2, idSesion);
+        if(idCliente != null){
+            cr.insertAllValues(OtherTable.cliente_sesion.class, new Object[]{idCliente, idClase, idSesion});
+        }
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
     private void jButton_MostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_MostrarActionPerformed
         // Se muestran los elementos de la sesion y la relacion cliente_sesion
-        int idClase = Integer.parseInt(this.jComboBox_IdClase.getSelectedItem().toString());
-        int idSesion = Integer.parseInt(this.jComboBox_IdSesion.getSelectedItem().toString());
-        String fecha = this.jTextField_Fecha.getText();
-        int numAis = Integer.parseInt(this.jTextField_NumAsis.getText());
-        int idliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
-        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
         // Se eliminan los elementos de la sesion y la relacion cliente_sesion
-        int idClase = Integer.parseInt(this.jComboBox_IdClase.getSelectedItem().toString());
-        int idSesion = Integer.parseInt(this.jComboBox_IdSesion.getSelectedItem().toString());
-        String fecha = this.jTextField_Fecha.getText();
-        int numAis = Integer.parseInt(this.jTextField_NumAsis.getText());
-        int idliente = Integer.parseInt(this.jComboBox_IdCliente.getSelectedItem().toString());
+        int idClase = ((Opcion) this.jComboBox_IdClase.getSelectedItem()).getValor();
+        int idSesion = ((Opcion) this.jComboBox_IdSesion.getSelectedItem()).getValor();
         
         int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres eliminar este registro?");
         if (opc == 0) 
@@ -471,12 +529,84 @@ public class FormSesion extends javax.swing.JFrame {
             int op = JOptionPane.showConfirmDialog(rootPane, "¿De verdad estás seguro de querer eliminar el registro?");
             if(op == 0)
             {
-                //Eliminar
+                DeleteDB dl = new DeleteDB(con);
+                dl.deleteValueWithAnd(WeakTable.sesion.class, 0, idClase, 1, idSesion);
             }
         }
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_EliminarActionPerformed
+
+    private void jComboBox_IdClaseItemStateChanged(java.awt.event.ItemEvent evt) {
+        ReadDB rd = new ReadDB(con);
+        try{
+            if(esMostrar){
+                Opcion sel = (Opcion) jComboBox_IdClase.getSelectedItem();
+                if(sel != null){
+                    llenarComboBox(jComboBox_IdSesion, rd.readTable(WeakTable.sesion.class, new int[]{1, 2}, 0, sel.getValor()+""));
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+    
+    private void jComboBox_IdSesionItemStateChanged(java.awt.event.ItemEvent evt) {
+        try{
+            if(esMostrar){
+                Opcion selF = (Opcion) jComboBox_IdClase.getSelectedItem();
+                Opcion selD = (Opcion) jComboBox_IdSesion.getSelectedItem();
+                if(selF != null && selD != null){
+                    cargarDatos(selF.getValor(), selD.getValor());
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+    
+    public void cargarDatos(int idF, int idD){
+        ReadDB rd = new ReadDB(con);
+        ArrayList<Object[]> rows = rd.readRowTable(WeakTable.sesion.class, 0, idF+"", 1, idD+"");
+        if(rows.isEmpty()) return;
+        Object[] info = rows.get(0);
+        
+        this.jTextField_Fecha.setText(info[2] != null ? info[2].toString() : "");
+        this.jTextField_NumAsis.setText(info[3] != null ? info[3].toString() : "");
+        
+        ArrayList<Object[]> cs = rd.readRowTable(OtherTable.cliente_sesion.class, 1, idF+"", 2, idD+"");
+        if(!cs.isEmpty()){
+            this.jComboBox_IdCliente.setSelectedItem(new Opcion(Integer.valueOf(cs.get(0)[0].toString()), null));
+        }else{
+            this.jComboBox_IdCliente.setSelectedItem(new Opcion(null, "null"));
+        }
+    }
+    
+    public void llenarComboBox(JComboBox combo, ArrayList<Object[]> info){
+        combo.removeAllItems();
+        for(int i = 0; i < info.size(); i++){
+            String texto = info.get(i)[1] != null ? info.get(i)[1].toString() : "";
+            combo.addItem(new Opcion(Integer.parseInt(info.get(i)[0].toString()), texto));
+        }
+    }
+    
+    public void mostrarTabla(ArrayList<Object[]> info){
+        ReadDB rd = new ReadDB(con);
+        DefaultTableModel model = (DefaultTableModel) jTable.getModel();
+        model.setRowCount(0);
+        for(int i = 0; i < info.size(); i++){
+            String idClase = info.get(i)[0].toString();
+            String idSesion = info.get(i)[1].toString();
+            ArrayList<Object[]> cs = rd.readRowTable(OtherTable.cliente_sesion.class, 1, idClase, 2, idSesion);
+            String cliStr = "";
+            for(int j = 0; j < cs.size(); j++){
+                cliStr += cs.get(j)[0].toString() + " ";
+            }
+            Object[] row = {info.get(i)[0], info.get(i)[1], info.get(i)[2], info.get(i)[3], cliStr.trim()};
+            model.addRow(row);
+        }
+        jTable.setModel(model);
+    }
 
     /**
      * @param args the command line arguments

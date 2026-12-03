@@ -404,8 +404,8 @@ public class FormClase extends javax.swing.JFrame {
         jButton_Eliminar.setVisible(false);
         
         ReadDB rd = new ReadDB(con);
-        
         llenarComboBox(jComboBox_IdInstructor, rd.readTableJoin(StrongTable.instructor.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+        jComboBox_IdInstructor.setSelectedIndex(-1);
     }//GEN-LAST:event_jMenuItemInsertarActionPerformed
 
     private void jMenuItemModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemModificarActionPerformed
@@ -419,6 +419,10 @@ public class FormClase extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(true);
         jButton_Mostrar.setVisible(false);
         jButton_Eliminar.setVisible(false);
+        
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_IdInstructor, rd.readTableJoin(StrongTable.instructor.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+        llenarComboBox(jComboBox_Id, rd.readTable(StrongTable.clase.class, new int[]{0, 1}));
     }//GEN-LAST:event_jMenuItemModificarActionPerformed
 
     private void jMenuItemMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarActionPerformed
@@ -432,6 +436,10 @@ public class FormClase extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(true);
         jButton_Eliminar.setVisible(false);
+        
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_IdInstructor, rd.readTableJoin(StrongTable.instructor.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+        llenarComboBox(jComboBox_Id, rd.readTable(StrongTable.clase.class, new int[]{0, 1}));
     }//GEN-LAST:event_jMenuItemMostrarActionPerformed
 
     private void jMenuItemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemEliminarActionPerformed
@@ -445,13 +453,17 @@ public class FormClase extends javax.swing.JFrame {
         jButton_Actualizar.setVisible(false);
         jButton_Mostrar.setVisible(false);
         jButton_Eliminar.setVisible(true);
+        
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_IdInstructor, rd.readTableJoin(StrongTable.instructor.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+        llenarComboBox(jComboBox_Id, rd.readTable(StrongTable.clase.class, new int[]{0, 1}));
     }//GEN-LAST:event_jMenuItemEliminarActionPerformed
 
     private void jMenuItemMostrarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarTodoActionPerformed
         limpiarCampos();
         jPanelDatos.setVisible(false);
         //Mostrar todos los registros
-        ReadDB rd = new ReadDB();
+        ReadDB rd = new ReadDB(con);
         mostrarTabla(rd.readTable(StrongTable.clase.class));
     }//GEN-LAST:event_jMenuItemMostrarTodoActionPerformed
 
@@ -476,20 +488,19 @@ public class FormClase extends javax.swing.JFrame {
         String nombre = this.jTextField_Nombre.getText();
         String horario = this.jTextField_Horario.getText();
         int idInstructor = ((Opcion) this.jComboBox_IdInstructor.getSelectedItem()).getValor();
-        String clasificacion1 = this.jComboBox_Clasificacion1.getSelectedItem().toString();
-        String clasificacion2 = this.jComboBox_Clasificacion2.getSelectedItem().toString();
+        String clasificacion1 = this.jComboBox_Clasificacion1.getSelectedItem() != null ? this.jComboBox_Clasificacion1.getSelectedItem().toString() : null;
+        String clasificacion2 = (this.jComboBox_Clasificacion2.isVisible() && this.jComboBox_Clasificacion2.getSelectedItem() != null) ? this.jComboBox_Clasificacion2.getSelectedItem().toString() : null;
         
         CreateDB cr = new CreateDB(con);
         
-        Object[] info = {id, nombre, horario, idInstructor, clasificacion1, clasificacion2};
-        Object[] clasificaciones = {clasificacion1, clasificacion2};
-        
+        Object[] info = {id, nombre, horario, idInstructor};
         cr.insertAllValues(StrongTable.clase.class, info);
         
-        for (Object clas : clasificaciones) {
-            if (clas != "" || clas != null) {
-                cr.insertAllValues(OtherTable.clase_clasificacion.class, new Object[]{id, clas});
-            }
+        if (clasificacion1 != null && !clasificacion1.equals("")) {
+            cr.insertAllValues(OtherTable.clase_clasificacion.class, new Object[]{id, clasificacion1});
+        }
+        if (clasificacion2 != null && !clasificacion2.equals("") && !clasificacion2.equals(clasificacion1)) {
+            cr.insertAllValues(OtherTable.clase_clasificacion.class, new Object[]{id, clasificacion2});
         }
         
         this.jPanelDatos.setVisible(false);
@@ -501,23 +512,25 @@ public class FormClase extends javax.swing.JFrame {
         String nombre = this.jTextField_Nombre.getText();
         String horario = this.jTextField_Horario.getText();
         int idInstructor = ((Opcion) this.jComboBox_IdInstructor.getSelectedItem()).getValor();
-        String clasificacion1 = this.jComboBox_Clasificacion1.getSelectedItem().toString();
-        String clasificacion2 = this.jComboBox_Clasificacion2.getSelectedItem().toString();
+        String clasificacion1 = this.jComboBox_Clasificacion1.getSelectedItem() != null ? this.jComboBox_Clasificacion1.getSelectedItem().toString() : null;
+        String clasificacion2 = (this.jComboBox_Clasificacion2.isVisible() && this.jComboBox_Clasificacion2.getSelectedItem() != null) ? this.jComboBox_Clasificacion2.getSelectedItem().toString() : null;
         
         Object[] info = {id, nombre, horario, idInstructor};
-        Object[] clasificacion = {clasificacion1, clasificacion2};
         
         CreateDB cr = new CreateDB(con);
         DeleteDB dl = new DeleteDB(con);
         UpdateDB up = new UpdateDB(con);
         
         for(int i = 1; i < info.length; i++){
-            up.updateTable(StrongTable.persona.class, i, info[i].toString(), 0, id);
+            up.updateTable(StrongTable.clase.class, i, info[i].toString(), 0, id);
         }
         
         dl.deleteValue(OtherTable.clase_clasificacion.class, 0, id);
-        for (Object clas : clasificacion) {
-            cr.insertAllValues(OtherTable.clase_clasificacion.class, new Object[]{id, clas});
+        if (clasificacion1 != null && !clasificacion1.equals("")) {
+            cr.insertAllValues(OtherTable.clase_clasificacion.class, new Object[]{id, clasificacion1});
+        }
+        if (clasificacion2 != null && !clasificacion2.equals("") && !clasificacion2.equals(clasificacion1)) {
+            cr.insertAllValues(OtherTable.clase_clasificacion.class, new Object[]{id, clasificacion2});
         }
         
         this.jPanelDatos.setVisible(false);
@@ -530,7 +543,7 @@ public class FormClase extends javax.swing.JFrame {
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
         // Se eliminan los elementos de la tabla clase
-        int id = Integer.parseInt(this.jComboBox_Id.getSelectedItem().toString());
+        int id = ((Opcion) this.jComboBox_Id.getSelectedItem()).getValor();
         
         int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres eliminar este registro?");
         if (opc == 0) 
@@ -552,22 +565,35 @@ public class FormClase extends javax.swing.JFrame {
 
     private void jComboBox_IdItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboBox_IdItemStateChanged
         // TODO add your handling code here:
-        int id = ((Opcion)this.jComboBox_Id.getSelectedItem()).getValor();
-        cargarDatos(id);
+        try{
+            Opcion sel = (Opcion)this.jComboBox_Id.getSelectedItem();
+            if(sel != null){
+                cargarDatos(sel.getValor());
+            }
+        }catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+        }
     }//GEN-LAST:event_jComboBox_IdItemStateChanged
 
     public void cargarDatos(int id){
         ReadDB rd = new ReadDB(con);
-        Object[] info = rd.readRowTable(StrongTable.clase.class, 0, id+"").get(0);
+        ArrayList<Object[]> rows = rd.readRowTable(StrongTable.clase.class, 0, id+"");
+        if(rows.isEmpty()) return;
+        Object[] info = rows.get(0);
         
         this.jTextField_Nombre.setText(info[1].toString());
         this.jTextField_Horario.setText(info[2].toString());
         this.jComboBox_IdInstructor.setSelectedItem(new Opcion(Integer.valueOf(info[3].toString()), null));
         
         ArrayList<Object[]> clas = rd.readRowTable(OtherTable.clase_clasificacion.class, 0, id+"");
+        this.jComboBox_Clasificacion1.setSelectedIndex(-1);
+        this.jComboBox_Clasificacion2.setSelectedIndex(-1);
+        this.jComboBox_Clasificacion2.setVisible(false);
         
-        this.jComboBox_Clasificacion1.setSelectedItem(clas.get(0)[1].toString());
-        if(clas.get(1) != null){
+        if(clas.size() >= 1){
+            this.jComboBox_Clasificacion1.setSelectedItem(clas.get(0)[1].toString());
+        }
+        if(clas.size() >= 2){
             this.jComboBox_Clasificacion2.setSelectedItem(clas.get(1)[1].toString());
             this.jComboBox_Clasificacion2.setVisible(true);
         }
@@ -581,10 +607,17 @@ public class FormClase extends javax.swing.JFrame {
     }
     
     public void mostrarTabla(ArrayList<Object[]> info){
+        ReadDB rd = new ReadDB(con);
         DefaultTableModel model = (DefaultTableModel) jTable.getModel();
         model.setRowCount(0);
         for(int i = 0; i < info.size(); i++){
-            model.addRow(info.get(i));
+            ArrayList<Object[]> clas = rd.readRowTable(OtherTable.clase_clasificacion.class, 0, info.get(i)[0].toString());
+            String clasStr = "";
+            for(int j = 0; j < clas.size(); j++){
+                clasStr += clas.get(j)[1].toString() + " ";
+            }
+            Object[] row = {info.get(i)[0], info.get(i)[1], info.get(i)[2], info.get(i)[3], clasStr.trim()};
+            model.addRow(row);
         }
         jTable.setModel(model);
     }

@@ -44,7 +44,7 @@ public class StrongTable {
 
     public enum clase{
         id,
-        nombre,
+        nombreClase,
         horario,
         idInstructor
     }
@@ -64,20 +64,20 @@ public class StrongTable {
     }
 
     public enum empleado{
-        idPersona,
+        id,
         fechaContrato,
         idSupervisor
     }
 
     public enum instructor{
-        idPersona,
+        id,
         telefono,
         correo,
         horario
     }
 
     public enum recepcionista{
-        idPersona,
+        id,
         turno,
         correo,
         idSucursal
