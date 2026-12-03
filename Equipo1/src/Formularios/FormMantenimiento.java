@@ -501,6 +501,7 @@ public class FormMantenimiento extends javax.swing.JFrame {
         jComboBox_IdMaquina.setSelectedIndex(-1);
         jComboBox_Folio.setSelectedIndex(-1);
     }
+    
     public static void main(String args[]) {
         FlatLightLaf.setup();
         /* Create and display the form */
