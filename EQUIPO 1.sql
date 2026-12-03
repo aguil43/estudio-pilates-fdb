@@ -46,7 +46,7 @@ CREATE TABLE clase(
 
 CREATE TABLE certificacion(
 	id		INTEGER PRIMARY KEY NOT NULL UNIQUE,
-    nombre	VARCHAR(30) NOT NULL
+    nombre	VARCHAR(40) NOT NULL
 );
 
 -- TABLAS ENTIDADES HERENCIAS
@@ -185,14 +185,14 @@ CREATE TABLE cliente_telefono(
 
 CREATE TABLE clase_clasificacion(
 	idClase 		INTEGER NOT NULL,
-    clasificacion	VARCHAR(20) NOT NULL,
+    clasificacion	VARCHAR(50) NOT NULL,
     CONSTRAINT pk_clase_clasificacion1 PRIMARY KEY (idClase, clasificacion),
     CONSTRAINT fk_clasificacion_clase1 FOREIGN KEY (idClase) REFERENCES clase(id) ON DELETE CASCADE
 );
 
 CREATE TABLE certificacion_clasificacion(
 	idCertificacion		INTEGER NOT NULL,
-	clasificacion		VARCHAR(20) NOT NULL,
+	clasificacion		VARCHAR(50) NOT NULL,
     CONSTRAINT pk_certificacion_clasificacion1 PRIMARY KEY (idCertificacion, clasificacion),
     CONSTRAINT fk_clasificacion_certificacion1 FOREIGN KEY (idCertificacion) REFERENCES certificacion(id) ON DELETE CASCADE
 );
@@ -215,7 +215,7 @@ CREATE TABLE cliente_sesion(
     CONSTRAINT fk_cs_sesion1 FOREIGN KEY (idClase, idSesion) REFERENCES sesion(idClase, id) ON DELETE CASCADE
 );
 
-CREATE TABLE INSTRUCTOR_CERTIFICACION(
+CREATE TABLE instructor_certificacion(
 	idInstructor		INTEGER NOT NULL,
     idCertificacion		INTEGER NOT NULL,
     validez				INTEGER NOT NULL,

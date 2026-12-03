@@ -43,7 +43,9 @@ public class UpdateDB {
             statement.executeUpdate();
             System.out.println(statement.toString());
         }catch(SQLException e){
-            System.out.println("Error al actualizar " + e.getMessage());
+            System.out.println("Error al actualizar: " + e.getMessage());
+        }catch(Exception e){
+            System.out.println("Error en los datos: " + e.getMessage());
         }finally{
             con.disconnect();
         }
@@ -72,6 +74,8 @@ public class UpdateDB {
             System.out.println(statement.toString());
         }catch(SQLException e){
             System.out.println("Error al actualizar " + e.getMessage());
+        }catch(Exception e){
+            System.out.println("Error en los datos: " + e.getMessage());
         }finally{
             con.disconnect();
         }

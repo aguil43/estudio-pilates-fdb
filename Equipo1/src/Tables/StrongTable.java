@@ -30,8 +30,8 @@ public class StrongTable {
         calle,
         num,
         col,
-        cp,
-        cd
+        cd,
+        cp
     }
 
     public enum maquina{

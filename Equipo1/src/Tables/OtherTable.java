@@ -11,7 +11,7 @@ package Tables;
 public class OtherTable {
     public enum cliente_telefono{
         idCliente,
-        idTelefono
+        telefono
     }
     
     public enum clase_clasificacion{

@@ -178,6 +178,8 @@ public class ReadDB {
 //            }
         }catch(SQLException e){
             System.out.println("Error was occurred at execution time: " + e.getMessage());
+        }catch(Exception e){
+            System.out.println("Error en los datos: " + e.getMessage());
         }
         return result;
     }
@@ -210,6 +212,8 @@ public class ReadDB {
                 
         }catch(SQLException e){
             System.out.println("Error was occurred at execution time 2: " + e.getMessage());
+        }catch(Exception e){
+            System.out.println("Error en los datos: " + e.getMessage());
         }
         return result;
     }
@@ -243,6 +247,8 @@ public class ReadDB {
                 
         }catch(SQLException e){
             System.out.println("Error was occurred at execution time 2: " + e.getMessage());
+        }catch(Exception e){
+            System.out.println("Error en los datos: " + e.getMessage());
         }
         return result;
     }

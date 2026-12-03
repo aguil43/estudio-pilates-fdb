@@ -33,17 +33,17 @@ public class WeakTable {
         fechaReserva,
         horaInicio,
         horaFin,
-        idClienteGenerador,
-        idGeneradora,
         idSucursal,
-        num
+        numSala,
+        idClienteGenerador,
+        idGenerador
     }
 
     public enum sala{
         idSucursal,
         num,
         estado,
-        fechaUltimoUso
+        ultimoUso
     }
 
     public enum mantenimiento{
