@@ -32,12 +32,33 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
     private Random azar = new Random();
     private DatosAleatorios datos = new DatosAleatorios();
     private Connector con = new Connector();
+    private int modoCert = 0; // 0 = CRUD normal, 1 = Asignar certificacion, 2 = Quitar certificacion
     /**
      * Creates new form FormPersona_Instructor
      */
     public FormPersona_Instructor() {
         initComponents();
         this.jComboBox_Id.addItemListener(this::jComboBox_IdItemStateChanged);
+        
+        javax.swing.JMenuItem jMenuItemAsignarCert = new javax.swing.JMenuItem();
+        jMenuItemAsignarCert.setBackground(new java.awt.Color(204, 163, 191));
+        jMenuItemAsignarCert.setFont(new java.awt.Font("Pristina", 1, 18));
+        jMenuItemAsignarCert.setForeground(new java.awt.Color(255, 255, 255));
+        jMenuItemAsignarCert.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/3.png")));
+        jMenuItemAsignarCert.setText("Asignar certificación");
+        jMenuItemAsignarCert.setOpaque(true);
+        jMenuItemAsignarCert.addActionListener(this::jMenuItemAsignarCertActionPerformed);
+        jMenuMetodos.add(jMenuItemAsignarCert);
+        
+        javax.swing.JMenuItem jMenuItemQuitarCert = new javax.swing.JMenuItem();
+        jMenuItemQuitarCert.setBackground(new java.awt.Color(204, 163, 191));
+        jMenuItemQuitarCert.setFont(new java.awt.Font("Pristina", 1, 18));
+        jMenuItemQuitarCert.setForeground(new java.awt.Color(255, 255, 255));
+        jMenuItemQuitarCert.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/6.png")));
+        jMenuItemQuitarCert.setText("Quitar certificación");
+        jMenuItemQuitarCert.setOpaque(true);
+        jMenuItemQuitarCert.addActionListener(this::jMenuItemQuitarCertActionPerformed);
+        jMenuMetodos.add(jMenuItemQuitarCert);
 
         //DATOS PERSONALES
         this.jTextField_Id.putClientProperty("JTextField.placeholderText", "Ej:   #####");
@@ -538,6 +559,7 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
 
     private void jMenuItemInsertarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemInsertarActionPerformed
         limpiarCampos();
+        modoCert = 0;
         
         jPanelDatosPersonales.setVisible(true);
         jPanelDatosAdicionales.setVisible(false);
@@ -559,6 +581,7 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
 
     private void jMenuItemModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemModificarActionPerformed
         limpiarCampos();
+        modoCert = 0;
         
         jPanelDatosPersonales.setVisible(true);
         jPanelDatosAdicionales.setVisible(false);
@@ -579,6 +602,7 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
 
     private void jMenuItemMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarActionPerformed
         limpiarCampos();
+        modoCert = 0;
         
         jPanelDatosPersonales.setVisible(true);
         jPanelDatosAdicionales.setVisible(false);
@@ -599,6 +623,7 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
 
     private void jMenuItemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemEliminarActionPerformed
         limpiarCampos();
+        modoCert = 0;
         
         jPanelDatosPersonales.setVisible(true);
         jPanelDatosAdicionales.setVisible(false);
@@ -616,6 +641,45 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
         ((JComboBox) jComboBox_IdCertificado).addItem(new Opcion(null, "null"));
         llenarComboBox(jComboBox_Id, rd.readTableJoin(StrongTable.instructor.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
     }//GEN-LAST:event_jMenuItemEliminarActionPerformed
+
+    private void jMenuItemAsignarCertActionPerformed(java.awt.event.ActionEvent evt) {
+        limpiarCampos();
+        modoCert = 1;
+        
+        jPanelDatosPersonales.setVisible(true);
+        jPanelDatosAdicionales.setVisible(false);
+        jTextField_Id.setVisible(false);
+        jComboBox_Id.setVisible(true);
+        jButton_Guardar.setVisible(true);
+        jButton_Actualizar.setVisible(false);
+        jButton_Mostrar.setVisible(false);
+        jButton_Eliminar.setVisible(false);
+        
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_IdSpervisor, rd.readTableJoin(StrongTable.empleado.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+        ((JComboBox) jComboBox_IdSpervisor).addItem(new Opcion(null, "null"));
+        llenarComboBox(jComboBox_IdCertificado, rd.readTable(StrongTable.certificacion.class, new int[]{0, 1}));
+        llenarComboBox(jComboBox_Id, rd.readTableJoin(StrongTable.instructor.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+    }
+
+    private void jMenuItemQuitarCertActionPerformed(java.awt.event.ActionEvent evt) {
+        limpiarCampos();
+        modoCert = 2;
+        
+        jPanelDatosPersonales.setVisible(true);
+        jPanelDatosAdicionales.setVisible(false);
+        jTextField_Id.setVisible(false);
+        jComboBox_Id.setVisible(true);
+        jButton_Guardar.setVisible(false);
+        jButton_Actualizar.setVisible(false);
+        jButton_Mostrar.setVisible(false);
+        jButton_Eliminar.setVisible(true);
+        
+        ReadDB rd = new ReadDB(con);
+        llenarComboBox(jComboBox_IdSpervisor, rd.readTableJoin(StrongTable.empleado.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+        ((JComboBox) jComboBox_IdSpervisor).addItem(new Opcion(null, "null"));
+        llenarComboBox(jComboBox_Id, rd.readTableJoin(StrongTable.instructor.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
+    }
 
     private void jMenuItemMostrarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarTodoActionPerformed
         limpiarCampos();
@@ -661,6 +725,16 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_Aleatorios2ActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
+        CreateDB cr = new CreateDB(con);
+        if (modoCert == 1) {
+            int id = ((Opcion) this.jComboBox_Id.getSelectedItem()).getValor();
+            int idCertificacion = ((Opcion) this.jComboBox_IdCertificado.getSelectedItem()).getValor();
+            int validez = Integer.parseInt(this.jTextField_Validez.getText());
+            String fechaCertificacion = this.jTextField_FechaCertificacion.getText();
+            cr.insertAllValues(OtherTable.instructor_certificacion.class, new Object[]{id, idCertificacion, validez, fechaCertificacion});
+            this.jPanelDatosAdicionales.setVisible(false);
+            return;
+        }
         // Se guardan los datos de persona
         int id = Integer.parseInt(this.jTextField_Id.getText());
         String primNombre = this.jTextField_Nombre1.getText();
@@ -676,7 +750,6 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
         String horario = this.jTextField_Horario.getText();
         Integer idCertificacion = this.jComboBox_IdCertificado.getSelectedItem() != null ? ((Opcion) this.jComboBox_IdCertificado.getSelectedItem()).getValor() : null;
         
-        CreateDB cr = new CreateDB(con);
         cr.insertAllValues(StrongTable.persona.class, new Object[]{id, primNombre, segNombre, apPat, apMat, fechaNac});
         cr.insertAllValues(StrongTable.empleado.class, new Object[]{id, fechaCont, idSupervisor});
         cr.insertAllValues(StrongTable.instructor.class, new Object[]{id, telefono, correo, horario});
@@ -691,28 +764,24 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
-        // Se actualizan los elementos de persona
+        // Se actualizan los elementos de persona, empleado e instructor (sin sobrescribir las certificaciones M:N)
         int id = ((Opcion) this.jComboBox_Id.getSelectedItem()).getValor();
         String primNombre = this.jTextField_Nombre1.getText();
         String segNombre = this.jTextField_Nombre2.getText();
         String apPat = this.jTextField_ApPat.getText();
         String apMat = this.jTextField_ApMat.getText();
         String fechaNac = this.jTextField_FechaNac.getText();
-        // Se actualizan los elementos de la tabla empleado, la herencia empleado, la herencia instructor y la relacion instructor_certificacion
         String fechaCont = this.jTextField_FechaContrato.getText();
         Integer idSupervisor = this.jComboBox_IdSpervisor.getSelectedItem() != null ? ((Opcion) this.jComboBox_IdSpervisor.getSelectedItem()).getValor() : null;
         String telefono = this.jTextField_Telefono.getText();
         String correo = this.jTextField_Correo.getText();
         String horario = this.jTextField_Horario.getText();
-        Integer idCertificacion = this.jComboBox_IdCertificado.getSelectedItem() != null ? ((Opcion) this.jComboBox_IdCertificado.getSelectedItem()).getValor() : null;
         
         Object[] persona = {id, primNombre, segNombre, apPat, apMat, fechaNac};
         Object[] empleado = {id, fechaCont, idSupervisor};
         Object[] instructor = {id, telefono, correo, horario};
         
         UpdateDB up = new UpdateDB(con);
-        DeleteDB dl = new DeleteDB(con);
-        CreateDB cr = new CreateDB(con);
         
         for(int i = 1; i < persona.length; i++){
             up.updateTable(StrongTable.persona.class, i, persona[i] != null ? persona[i].toString() : null, 0, id);
@@ -724,13 +793,6 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
             up.updateTable(StrongTable.instructor.class, i, instructor[i] != null ? instructor[i].toString() : null, 0, id);
         }
         
-        dl.deleteValue(OtherTable.instructor_certificacion.class, 0, id);
-        if (idCertificacion != null) {
-            int validez = Integer.parseInt(this.jTextField_Validez.getText());
-            String fechaCertificacion = this.jTextField_FechaCertificacion.getText();
-            cr.insertAllValues(OtherTable.instructor_certificacion.class, new Object[]{id, idCertificacion, validez, fechaCertificacion});
-        }
-        
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
@@ -740,9 +802,20 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_MostrarActionPerformed
 
     private void jButton_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EliminarActionPerformed
-        // Se eliminan los elementos de persona
         int id = ((Opcion) this.jComboBox_Id.getSelectedItem()).getValor();
         
+        if (modoCert == 2) {
+            int idCertificacion = ((Opcion) this.jComboBox_IdCertificado.getSelectedItem()).getValor();
+            int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres quitar esta certificación del instructor?");
+            if (opc == 0) {
+                DeleteDB dl = new DeleteDB(con);
+                dl.deleteValueWithAnd(OtherTable.instructor_certificacion.class, 0, id, 1, idCertificacion);
+            }
+            this.jPanelDatosAdicionales.setVisible(false);
+            return;
+        }
+        
+        // Se eliminan los elementos de persona
         int opc = JOptionPane.showConfirmDialog(rootPane, "¿Estás seguro que quieres eliminar este registro?");
         if (opc == 0) 
         {
@@ -797,7 +870,32 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
         this.jTextField_Correo.setText(ins[2] != null ? ins[2].toString() : "");
         this.jTextField_Horario.setText(ins[3] != null ? ins[3].toString() : "");
         
+        if(modoCert == 1){
+            this.jComboBox_IdCertificado.setSelectedIndex(-1);
+            this.jTextField_Validez.setText("");
+            this.jTextField_FechaCertificacion.setText("");
+            return;
+        }
+        
         ArrayList<Object[]> ic = rd.readRowTable(OtherTable.instructor_certificacion.class, 0, id+"");
+        if(modoCert == 2){
+            this.jComboBox_IdCertificado.removeAllItems();
+            for(int k = 0; k < ic.size(); k++){
+                String idCert = ic.get(k)[1].toString();
+                ArrayList<Object[]> cRows = rd.readRowTable(StrongTable.certificacion.class, 0, idCert);
+                String nomCert = !cRows.isEmpty() ? cRows.get(0)[1].toString() : idCert;
+                ((JComboBox) this.jComboBox_IdCertificado).addItem(new Opcion(Integer.valueOf(idCert), nomCert));
+            }
+            if(!ic.isEmpty()){
+                this.jTextField_Validez.setText(ic.get(0)[2].toString());
+                this.jTextField_FechaCertificacion.setText(ic.get(0)[3].toString());
+            }else{
+                this.jTextField_Validez.setText("");
+                this.jTextField_FechaCertificacion.setText("");
+            }
+            return;
+        }
+        
         if(!ic.isEmpty()){
             this.jComboBox_IdCertificado.setSelectedItem(new Opcion(Integer.valueOf(ic.get(0)[1].toString()), null));
             this.jTextField_Validez.setText(ic.get(0)[2].toString());

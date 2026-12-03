@@ -502,12 +502,12 @@ public class FormCertificacion extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_AleatoriosActionPerformed
 
     private void jButton_GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GuardarActionPerformed
-        // Se guardan los elementos de la certificacion, el multivaluado de clasificacion y la relacion instructor_certificacion
+        // Se guardan los elementos de la certificacion y el multivaluado de clasificacion
+        // (La relacion M:N instructor_certificacion se gestiona desde FormPersona_Instructor)
         int id = Integer.parseInt(this.jTextField_Id.getText());
         String nombre = this.jTextField_Nombre.getText();
         String clasificacion1 = this.jComboBox_Clasificacion1.getSelectedItem() != null ? this.jComboBox_Clasificacion1.getSelectedItem().toString() : null;
         String clasificacion2 = (this.jComboBox_Clasificacion2.isVisible() && this.jComboBox_Clasificacion2.getSelectedItem() != null) ? this.jComboBox_Clasificacion2.getSelectedItem().toString() : null;
-        Integer idInstructor = this.jComboBox_IdInstructor.getSelectedItem() != null ? ((Opcion) this.jComboBox_IdInstructor.getSelectedItem()).getValor() : null;
         
         CreateDB cr = new CreateDB(con);
         cr.insertAllValues(StrongTable.certificacion.class, new Object[]{id, nombre});
@@ -518,22 +518,17 @@ public class FormCertificacion extends javax.swing.JFrame {
         if (clasificacion2 != null && !clasificacion2.equals("") && !clasificacion2.equals(clasificacion1)) {
             cr.insertAllValues(OtherTable.certificacion_clasificacion.class, new Object[]{id, clasificacion2});
         }
-        if (idInstructor != null) {
-            int validez = Integer.parseInt(this.jTextField_Validez.getText());
-            String fechaCertificacion = this.jTextField_FechaCertificacion.getText();
-            cr.insertAllValues(OtherTable.instructor_certificacion.class, new Object[]{idInstructor, id, validez, fechaCertificacion});
-        }
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
     private void jButton_ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_ActualizarActionPerformed
-        // Se actualizan los elementos de la certificacion, el multivaluado de clasificacion y la relacion instructor_certificacion
+        // Se actualizan los elementos de la certificacion y el multivaluado de clasificacion
+        // (sin sobrescribir la relacion M:N instructor_certificacion)
         int id = ((Opcion) this.jComboBox_Id.getSelectedItem()).getValor();
         String nombre = this.jTextField_Nombre.getText();
         String clasificacion1 = this.jComboBox_Clasificacion1.getSelectedItem() != null ? this.jComboBox_Clasificacion1.getSelectedItem().toString() : null;
         String clasificacion2 = (this.jComboBox_Clasificacion2.isVisible() && this.jComboBox_Clasificacion2.getSelectedItem() != null) ? this.jComboBox_Clasificacion2.getSelectedItem().toString() : null;
-        Integer idInstructor = this.jComboBox_IdInstructor.getSelectedItem() != null ? ((Opcion) this.jComboBox_IdInstructor.getSelectedItem()).getValor() : null;
         
         UpdateDB up = new UpdateDB(con);
         DeleteDB dl = new DeleteDB(con);
@@ -547,13 +542,6 @@ public class FormCertificacion extends javax.swing.JFrame {
         }
         if (clasificacion2 != null && !clasificacion2.equals("") && !clasificacion2.equals(clasificacion1)) {
             cr.insertAllValues(OtherTable.certificacion_clasificacion.class, new Object[]{id, clasificacion2});
-        }
-        
-        dl.deleteValue(OtherTable.instructor_certificacion.class, 1, id);
-        if (idInstructor != null) {
-            int validez = Integer.parseInt(this.jTextField_Validez.getText());
-            String fechaCertificacion = this.jTextField_FechaCertificacion.getText();
-            cr.insertAllValues(OtherTable.instructor_certificacion.class, new Object[]{idInstructor, id, validez, fechaCertificacion});
         }
         
         this.jPanelDatos.setVisible(false);
