@@ -6,6 +6,7 @@ package Manager;
 
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -27,8 +28,12 @@ public class DeleteDB {
             statement.setInt(1, cond);
             statement.executeUpdate();
             System.out.println("Registro eliminado de " + table.getSimpleName() + "con " + table.getEnumConstants()[col] + " = " + cond);
+            JOptionPane.showMessageDialog(null, "Registro eliminado de " + table.getSimpleName() + "con " + table.getEnumConstants()[col] + " = " + cond);
         }catch(SQLException e){
             System.out.println("Error al eliminar registro: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Error al eliminar registro: " + e.getMessage());
+        }catch(Exception e){
+            System.out.println("Error en los datos: " + e.getMessage());
         }finally{
             con.disconnect();
         }
@@ -43,8 +48,12 @@ public class DeleteDB {
             statement.setInt(2, cond2);
             statement.executeUpdate();
             System.out.println("Registro eliminado de " + table.getSimpleName() + "con " + table.getEnumConstants()[col] + " = " + cond + " y " + table.getEnumConstants()[col2] + " = " + cond2);
+            JOptionPane.showMessageDialog(null, "Registro eliminado de " + table.getSimpleName() + "con " + table.getEnumConstants()[col] + " = " + cond + " y " + table.getEnumConstants()[col2] + " = " + cond2);
         }catch(SQLException e){
             System.out.println("Error al eliminar registro: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Error al eliminar registro: " + e.getMessage());
+        }catch(Exception e){
+            System.out.println("Error en los datos: " + e.getMessage());
         }finally{
             con.disconnect();
         }
@@ -59,9 +68,13 @@ public class DeleteDB {
             statement.setInt(2, cond2);
             statement.setInt(3, cond3);
             statement.executeUpdate();
-            System.out.println("Registro eliminado de " + table.getSimpleName() + " con 3 condiciones");
+            System.out.println("Registro eliminado de " + table.getSimpleName());
+            JOptionPane.showMessageDialog(null, "Registro eliminado de " + table.getSimpleName());
         }catch(SQLException e){
             System.out.println("Error al eliminar registro: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Error al eliminar registro: " + e.getMessage());
+        }catch(Exception e){
+            System.out.println("Error en los datos: " + e.getMessage());
         }finally{
             con.disconnect();
         }

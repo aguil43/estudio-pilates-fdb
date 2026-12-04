@@ -123,9 +123,7 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         jMenuItemCerrar = new javax.swing.JMenuItem();
         jMenuMetodos = new javax.swing.JMenu();
         jMenuItemInsertar = new javax.swing.JMenuItem();
-        jMenuItemModificar = new javax.swing.JMenuItem();
         jMenuItemMostrar = new javax.swing.JMenuItem();
-        jMenuItemEliminar = new javax.swing.JMenuItem();
         jMenuItemMostrarTodo = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -395,15 +393,6 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         jMenuItemInsertar.addActionListener(this::jMenuItemInsertarActionPerformed);
         jMenuMetodos.add(jMenuItemInsertar);
 
-        jMenuItemModificar.setBackground(new java.awt.Color(210, 193, 227));
-        jMenuItemModificar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
-        jMenuItemModificar.setForeground(new java.awt.Color(255, 255, 255));
-        jMenuItemModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/4.png"))); // NOI18N
-        jMenuItemModificar.setText("Modificar");
-        jMenuItemModificar.setOpaque(true);
-        jMenuItemModificar.addActionListener(this::jMenuItemModificarActionPerformed);
-        jMenuMetodos.add(jMenuItemModificar);
-
         jMenuItemMostrar.setBackground(new java.awt.Color(210, 193, 227));
         jMenuItemMostrar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
         jMenuItemMostrar.setForeground(new java.awt.Color(255, 255, 255));
@@ -412,15 +401,6 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         jMenuItemMostrar.setOpaque(true);
         jMenuItemMostrar.addActionListener(this::jMenuItemMostrarActionPerformed);
         jMenuMetodos.add(jMenuItemMostrar);
-
-        jMenuItemEliminar.setBackground(new java.awt.Color(210, 193, 227));
-        jMenuItemEliminar.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
-        jMenuItemEliminar.setForeground(new java.awt.Color(255, 255, 255));
-        jMenuItemEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Formularios/6.png"))); // NOI18N
-        jMenuItemEliminar.setText("Eliminar");
-        jMenuItemEliminar.setOpaque(true);
-        jMenuItemEliminar.addActionListener(this::jMenuItemEliminarActionPerformed);
-        jMenuMetodos.add(jMenuItemEliminar);
 
         jMenuItemMostrarTodo.setBackground(new java.awt.Color(210, 193, 227));
         jMenuItemMostrarTodo.setFont(new java.awt.Font("Pristina", 1, 18)); // NOI18N
@@ -469,23 +449,6 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         jComboBox_IdCliente.setSelectedIndex(-1);
     }//GEN-LAST:event_jMenuItemInsertarActionPerformed
 
-    private void jMenuItemModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemModificarActionPerformed
-        limpiarCampos();
-        
-        jPanelDatos.setVisible(true);
-        jTextField_IdHistorial.setVisible(false);
-        jComboBox_IdHistorial.setVisible(true);
-        jTextField_Hospital2.setVisible(false);
-        jButton_Guardar.setVisible(false);
-        jButton_Actualizar.setVisible(true);
-        jButton_Mostrar.setVisible(false);
-        
-        esMostrar = true;
-        ReadDB rd = new ReadDB(con);
-        llenarComboBox(jComboBox_IdCliente, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
-        jComboBox_IdCliente.setSelectedIndex(-1);
-    }//GEN-LAST:event_jMenuItemModificarActionPerformed
-
     private void jMenuItemMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarActionPerformed
         limpiarCampos();
         
@@ -502,23 +465,6 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         llenarComboBox(jComboBox_IdCliente, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
         jComboBox_IdCliente.setSelectedIndex(-1);
     }//GEN-LAST:event_jMenuItemMostrarActionPerformed
-
-    private void jMenuItemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemEliminarActionPerformed
-        limpiarCampos();
-        
-        jPanelDatos.setVisible(true);
-        jTextField_IdHistorial.setVisible(false);
-        jComboBox_IdHistorial.setVisible(true);
-        jTextField_Hospital2.setVisible(false);
-        jButton_Guardar.setVisible(false);
-        jButton_Actualizar.setVisible(false);
-        jButton_Mostrar.setVisible(false);
-        
-        esMostrar = true;
-        ReadDB rd = new ReadDB(con);
-        llenarComboBox(jComboBox_IdCliente, rd.readTableJoin(StrongTable.cliente.class, new int[]{0}, StrongTable.persona.class, new int[]{1}, new int[]{0, 0}));
-        jComboBox_IdCliente.setSelectedIndex(-1);
-    }//GEN-LAST:event_jMenuItemEliminarActionPerformed
 
     private void jMenuItemMostrarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemMostrarTodoActionPerformed
         limpiarCampos();
@@ -754,9 +700,7 @@ public class FormHistorialMedico extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar;
     private javax.swing.JMenu jMenuInicio;
     private javax.swing.JMenuItem jMenuItemCerrar;
-    private javax.swing.JMenuItem jMenuItemEliminar;
     private javax.swing.JMenuItem jMenuItemInsertar;
-    private javax.swing.JMenuItem jMenuItemModificar;
     private javax.swing.JMenuItem jMenuItemMostrar;
     private javax.swing.JMenuItem jMenuItemMostrarTodo;
     private javax.swing.JMenuItem jMenuItemRegresar;

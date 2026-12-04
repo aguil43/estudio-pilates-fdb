@@ -9,6 +9,7 @@ CREATE TABLE persona(
     apPat 		VARCHAR(25) NOT NULL,
     apMat 		VARCHAR(25),
     fechaNac 	DATE NOT NULL
+    CONSTRAINT chk_persona_fechaNac CHECK(YEAR(fechaNac) BETWEEN 1920 AND 2100)
 );
 
 CREATE TABLE membresia(
@@ -103,7 +104,8 @@ CREATE TABLE historial_medico(
     apPat			VARCHAR(30) NOT NULL,
     apMat			VARCHAR(30) NULL,
     CONSTRAINT pk_historialMed1 PRIMARY KEY (idCliente, id),
-    CONSTRAINT fk_hist_med_cliente1 FOREIGN KEY (idCliente) REFERENCES cliente(id) ON DELETE CASCADE
+    CONSTRAINT fk_hist_med_cliente1 FOREIGN KEY (idCliente) REFERENCES cliente(id) ON DELETE CASCADE,
+    CONSTRAINT chk_historial_fechaAct CHECK(YEAR(fechaUltimaAct) BETWEEN 1920 AND 2100)
 );
 
 CREATE TABLE visita(
@@ -112,7 +114,8 @@ CREATE TABLE visita(
     fechaVisita		DATE NOT NULL,
     duracion		DOUBLE NOT NULL,
     CONSTRAINT pk_visita1 PRIMARY KEY (idCliente, id),
-    CONSTRAINT fk_visita_cliente1 FOREIGN KEY (idCliente) REFERENCES cliente(id) ON DELETE CASCADE
+    CONSTRAINT fk_visita_cliente1 FOREIGN KEY (idCliente) REFERENCES cliente(id) ON DELETE CASCADE,
+    CONSTRAINT chk_visita_fechaVisita CHECK(YEAR(fechaVisita) BETWEEN 2020 AND 2100)
 );
 
 CREATE TABLE sala(
@@ -121,7 +124,8 @@ CREATE TABLE sala(
     estado			VARCHAR(20),
     ultimoUso		DATE NULL,
     CONSTRAINT pk_sala1 PRIMARY KEY (idSucursal, num),
-    CONSTRAINT fk_sala_sucursal1 FOREIGN KEY (idSucursal) REFERENCES sucursal(id) ON DELETE CASCADE
+    CONSTRAINT fk_sala_sucursal1 FOREIGN KEY (idSucursal) REFERENCES sucursal(id) ON DELETE CASCADE,
+    CONSTRAINT chk_sala_ultimoUso CHECK(YEAR(ultimoUso) BETWEEN 2020 AND 2100)
 );
 
 CREATE TABLE reservacion(
@@ -139,7 +143,9 @@ CREATE TABLE reservacion(
     CONSTRAINT fk_reservacion_sala1 FOREIGN KEY (idSucursal, numSala) REFERENCES sala(idSucursal, num) ON DELETE CASCADE,
     CONSTRAINT fk_reservacion_reservacion1 FOREIGN KEY (idClienteGenerador, idGenerador) REFERENCES reservacion(idCliente, id) ON DELETE SET NULL,
     CONSTRAINT chk_rsv_hora_1 CHECK(horaInicio regexp '^([01][0-9]|2[0-3]):[0-5][0-9]$'),
-    CONSTRAINT chk_rsv_hora_2 CHECK(horaFin regexp '^([01][0-9]|2[0-3]):[0-5][0-9]$')
+    CONSTRAINT chk_rsv_hora_2 CHECK(horaFin regexp '^([01][0-9]|2[0-3]):[0-5][0-9]$'),
+    CONSTRAINT chk_reservacion_fechaRes CHECK(YEAR(fechaReserva) BETWEEN 5020 AND 2100),
+    CONSTRAINT chk_reservacion_horas CHECK(horaFin > horaFin)
 );
 
 CREATE TABLE mantenimiento(
@@ -151,7 +157,9 @@ CREATE TABLE mantenimiento(
     CONSTRAINT pk_mantenimiento PRIMARY KEY (idMaquina, folio),
     CONSTRAINT fk_mantenimiento_maquina1 FOREIGN KEY (idMaquina) REFERENCES maquina(id) ON DELETE CASCADE,
     CONSTRAINT chk_mtto_hora_1 CHECK(horaInicio regexp '^([01][0-9]|2[0-3]):[0-5][0-9]$'),
-    CONSTRAINT chk_mtto_hora_2 CHECK(horaFin regexp '^([01][0-9]|2[0-3]):[0-5][0-9]$')
+    CONSTRAINT chk_mtto_hora_2 CHECK(horaFin regexp '^([01][0-9]|2[0-3]):[0-5][0-9]$'),
+	CONSTRAINT chk_mtto_fechaMtto CHECK(YEAR(fechaMantenimiento) BETWEEN 2020 AND 2100),
+    CONSTRAINT chk_mtto_horas CHECK(horaFin > horaFin)
 );
 
 CREATE TABLE playlist(
@@ -161,7 +169,8 @@ CREATE TABLE playlist(
     cantidadCanciones	INTEGER NOT NULL,
     fechaReproduccion	DATE NOT NULL,
     CONSTRAINT pk_playlist1 PRIMARY KEY (idSucursal, id),
-    CONSTRAINT fk_playlist_sucursal1 FOREIGN KEY (idSucursal) REFERENCES sucursal(id) ON DELETE CASCADE
+    CONSTRAINT fk_playlist_sucursal1 FOREIGN KEY (idSucursal) REFERENCES sucursal(id) ON DELETE CASCADE,
+	CONSTRAINT chk_playlist_fecha CHECK(YEAR(fechaReproduccion) BETWEEN 2020 AND 2100)
 );
 
 CREATE TABLE sesion(
@@ -171,7 +180,8 @@ CREATE TABLE sesion(
 	numAsistentes	INTEGER NOT NULL,
     CONSTRAINT pk_sesion1 PRIMARY KEY (idClase, id),
     CONSTRAINT fk_sesion_clase1 FOREIGN KEY (idClase) REFERENCES clase(id) ON DELETE CASCADE,
-    CONSTRAINT chk_sesion_asistentes_1 CHECK(numAsistentes > 0)
+    CONSTRAINT chk_sesion_asistentes_1 CHECK(numAsistentes > 0),
+	CONSTRAINT chk_sesion_fecha CHECK(YEAR(fecha) BETWEEN 2020 AND 2100)
 );
 
 -- TABLAS ATRIBUTOS MULTIVALUADOS
@@ -223,7 +233,8 @@ CREATE TABLE instructor_certificacion(
     CONSTRAINT pk_instructor_certificacion1 PRIMARY KEY (idInstructor, idCertificacion),
     CONSTRAINT fk_ic_instructor1 FOREIGN KEY (idInstructor) REFERENCES instructor(id),
     CONSTRAINT fk_ic_certificacion1 FOREIGN KEY (idCertificacion) REFERENCES certificacion(id),
-    CONSTRAINT chk_ins_cert_validez_1 CHECK(validez > 0)
+    CONSTRAINT chk_ins_cert_validez_1 CHECK(validez > 0),
+	CONSTRAINT chk_cert_fechaCertificacion CHECK(YEAR(fechaCertificacion) BETWEEN 2020 AND 2100)
 );
 
 ALTER TABLE maquina

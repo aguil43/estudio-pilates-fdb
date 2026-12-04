@@ -27,10 +27,6 @@ public class ReadDB {
     public <E extends Enum<E>> ArrayList<Object[]> readTable(Class<E> table){
         String query = "SELECT * FROM " + table.getSimpleName() + ";";
         E[] columns = table.getEnumConstants();
-//        System.out.println("Tabla: " + table.getSimpleName());
-//        for(E col: columns){
-//            System.out.println("Columna: " + col.name() + " | Pos: " + col.ordinal());
-//        }
         System.out.println(query);
         return makeQuery(table, query);
     }
@@ -167,19 +163,12 @@ public class ReadDB {
                 }
                 result.add(row);
             }
-            
-            con.disconnect();
-                
-//            E[] columns = table.getEnumConstants();
-//            for(int i = 0; i < result.size(); i++){
-//                for(int j = 0; j < rowLen; j++){
-//                    System.out.println(columns[j].name() + " : " + result.get(i)[j]);
-//                }
-//            }
         }catch(SQLException e){
             System.out.println("Error was occurred at execution time: " + e.getMessage());
         }catch(Exception e){
             System.out.println("Error en los datos: " + e.getMessage());
+        }finally{
+            con.disconnect();
         }
         return result;
     }
@@ -200,20 +189,13 @@ public class ReadDB {
                     row[i] = set.getObject(i + 1);
                 }
                 result.add(row);
-            }
-            
-            con.disconnect();
-//            E[] columns = table.getEnumConstants();
-//            for(int i = 0; i < result.size(); i++){
-//                for(int j = 0; j < columns.length; j++){
-//                    System.out.println(columns[j].name() + " : " + result.get(i)[j]);
-//                }
-//            }
-                
+            }   
         }catch(SQLException e){
             System.out.println("Error was occurred at execution time 2: " + e.getMessage());
         }catch(Exception e){
             System.out.println("Error en los datos: " + e.getMessage());
+        }finally{
+            con.disconnect();
         }
         return result;
     }
@@ -235,20 +217,13 @@ public class ReadDB {
                     row[i] = set.getObject(i + 1);
                 }
                 result.add(row);
-            }
-            
-            con.disconnect();
-//            E[] columns = table.getEnumConstants();
-//            for(int i = 0; i < result.size(); i++){
-//                for(int j = 0; j < columns.length; j++){
-//                    System.out.println(columns[j].name() + " : " + result.get(i)[j]);
-//                }
-//            }
-                
+            }    
         }catch(SQLException e){
             System.out.println("Error was occurred at execution time 2: " + e.getMessage());
         }catch(Exception e){
             System.out.println("Error en los datos: " + e.getMessage());
+        }finally{
+            con.disconnect();
         }
         return result;
     }

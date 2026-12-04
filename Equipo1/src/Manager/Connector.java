@@ -7,6 +7,7 @@ package Manager;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -32,9 +33,9 @@ public class Connector {
             this.con = DriverManager.getConnection(url, user, passwd);
             System.out.println("Session is connected");
         }catch(ClassNotFoundException e){
-            System.out.println("MySQL Driver not found: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "MySQL Driver not found: " + e.getMessage());
         }catch(SQLException e){
-            System.out.println("Connection errror: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Connection errror: " + e.getMessage());
         }
     }
     
@@ -46,6 +47,8 @@ public class Connector {
             }
         }catch(SQLException e){
             System.out.println("Session isn't disconnected because: " + e.getMessage());
+        }catch(Exception e){
+            System.out.println("Error:" + e.getMessage());
         }
     }
 }

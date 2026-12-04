@@ -9,6 +9,7 @@ import java.sql.Date;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import Utils.SqlTypes;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -52,9 +53,15 @@ public class CreateDB {
             }
             statement.executeUpdate();
             System.out.println("Valores registrados en " + table.getSimpleName() + " Exitosamente");
+            JOptionPane.showMessageDialog(null, "Valores registrados en " + table.getSimpleName() + " Exitosamente");
             con.disconnect();
         }catch(SQLException e){
             System.out.println("Error al tratar de insertar: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Error al tratar de insertar: " + e.getMessage());
+        }catch(Exception e){
+            System.out.println("Error en los datos: " + e.getMessage());
+        }finally{
+            con.disconnect();
         }
     }
 }

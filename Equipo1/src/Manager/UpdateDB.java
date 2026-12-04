@@ -9,6 +9,7 @@ import java.sql.PreparedStatement;
 import java.sql.Date;
 import java.time.LocalDate;
 import Utils.SqlTypes;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -42,8 +43,10 @@ public class UpdateDB {
             statement.setInt(2, cond);
             statement.executeUpdate();
             System.out.println(statement.toString());
+            JOptionPane.showMessageDialog(null, "Datos actualizados correctamente");
         }catch(SQLException e){
             System.out.println("Error al actualizar: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Error al actualizar: " + e.getMessage());
         }catch(Exception e){
             System.out.println("Error en los datos: " + e.getMessage());
         }finally{
@@ -72,8 +75,10 @@ public class UpdateDB {
             statement.setInt(3, cond2);
             statement.executeUpdate();
             System.out.println(statement.toString());
+            JOptionPane.showMessageDialog(null, "Datos actualizados correctamente");
         }catch(SQLException e){
             System.out.println("Error al actualizar " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Error al actualizar " + e.getMessage());
         }catch(Exception e){
             System.out.println("Error en los datos: " + e.getMessage());
         }finally{
