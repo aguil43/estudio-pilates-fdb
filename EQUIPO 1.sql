@@ -144,8 +144,8 @@ CREATE TABLE reservacion(
     CONSTRAINT fk_reservacion_reservacion1 FOREIGN KEY (idClienteGenerador, idGenerador) REFERENCES reservacion(idCliente, id) ON DELETE SET NULL,
     CONSTRAINT chk_rsv_hora_1 CHECK(horaInicio regexp '^([01][0-9]|2[0-3]):[0-5][0-9]$'),
     CONSTRAINT chk_rsv_hora_2 CHECK(horaFin regexp '^([01][0-9]|2[0-3]):[0-5][0-9]$'),
-    CONSTRAINT chk_reservacion_fechaRes CHECK(YEAR(fechaReserva) BETWEEN 5020 AND 2100),
-    CONSTRAINT chk_reservacion_horas CHECK(horaFin > horaFin)
+    CONSTRAINT chk_reservacion_fechaRes CHECK(YEAR(fechaReserva) BETWEEN 2020 AND 2100),
+    CONSTRAINT chk_reservacion_horas CHECK(horaFin > horaInicio)
 );
 
 CREATE TABLE mantenimiento(
@@ -159,7 +159,7 @@ CREATE TABLE mantenimiento(
     CONSTRAINT chk_mtto_hora_1 CHECK(horaInicio regexp '^([01][0-9]|2[0-3]):[0-5][0-9]$'),
     CONSTRAINT chk_mtto_hora_2 CHECK(horaFin regexp '^([01][0-9]|2[0-3]):[0-5][0-9]$'),
 	CONSTRAINT chk_mtto_fechaMtto CHECK(YEAR(fechaMantenimiento) BETWEEN 2020 AND 2100),
-    CONSTRAINT chk_mtto_horas CHECK(horaFin > horaFin)
+    CONSTRAINT chk_mtto_horas CHECK(horaFin > horaInicio)
 );
 
 CREATE TABLE playlist(
