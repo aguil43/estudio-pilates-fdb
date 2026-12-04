@@ -4,6 +4,8 @@
  */
 package Clases;
 
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Random;
 
 /**
@@ -92,18 +94,18 @@ public class DatosAleatorios
     
     public String nombresPropios()
     {
-        String [] nombres = {"Sofía", "Camila", "Valentina", "Isabella", "Valeria", "Mariana", 
-            "Gabriela", "Lucía", "Victoria", "Martina", "Daniela", "Natalia", "Paula", "Elena",
-            "Sara", "Carla", "Claudia", "Andrea", "Ana", "María", "Laura", "Marta", "Luciana", 
-            "Jimena", "Renata", "Regina", "Ximena", "Fernanda", "Mónica", "Verónica", "Patricia",
-            "Silvia", "Beatriz", "Teresa", "Rosa", "Julia", "Alicia", "Raquel", "Irene", "Cristina",
-            "Nuria", "Lorena", "Miriam", "Sandra", "Sonia", "Susana", "Yolanda", "Esther", "Eva",
-            "Rocío", "Pilar", "Inés", "Celia", "Blanca", "Lidia", "Diana", "Carolina", "Adriana", 
-            "Alejandra", "Paola", "Fabiola", "Rebeca", "Elisa", "Clara", "Aitana", "Alma", "Noa", 
-            "Chloe", "Emma", "Mía", "Zoe", "Lola", "Vega", "Abril", "Julieta", "Mateo", "Santiago",
-            "Sebastián", "Leonardo", "Matías", "Emiliano", "Diego", "Daniel", "Alejandro", "Carlos",
-            "Luis", "Javier", "Miguel", "José", "Juan", "David", "Gabriel", "Adrián", "Lucas", "Hugo",
-            "Martín", "Álvaro", "Pablo", "Nicolás", "Samuel"};
+        String [] nombres = {"Sofía", "Valentina", "Camila", "Valeria", "Luciana", "Ximena", "Mariana",
+            "Victoria", "Daniela", "Regina", "Renata", "Natalia", "María", "Fernanda", "Andrea", "Paula",
+            "Emilia", "Isabella", "Jimena", "Elena", "Gabriela", "Sara", "Adriana", "Alejandra", "Ana",
+            "Mónica", "Claudia", "Patricia", "Laura", "Beatriz", "Verónica", "Silvia", "Carolina", "Diana",
+            "Lorena", "Paola", "Carla", "Fátima", "Paulina", "Julieta", "Romina", "Aitana", "Miranda", 
+            "Alondra", "Nicole", "Samanta", "Abril", "Itzel", "Citlali", "Araceli", "Leticia", "Martha",
+            "Guadalupe", "Yolanda", "Teresa", "Rosa", "Carmen", "Alicia", "Irma", "Susana", "Rocío",
+            "Marisol", "Berenice", "Yesenia", "Karina", "Estefanía", "Alejandrina", "Lucía", "Clara", 
+            "Inés", "Irene", "Julia", "Martina", "Alma", "Celia", "Gloria", "Pilar", "Rebeca", "Ruth", 
+            "Saraí", "Tamara", "Vanesa", "Zoe", "Ariana", "Bianca", "Cecilia", "Dafne", "Elisa", "Florencia",
+            "Gema", "Helena", "Ivonne", "Jazmín", "Katia", "Liliana", "Melisa", "Nadia", "Olivia", "Perla",
+            "Raquel"};
         return nombres[azar.nextInt(100)];
     }
     
@@ -218,6 +220,7 @@ public class DatosAleatorios
     
     public String codigoPostal()
     {
+        // Son deacuerdo a las ciudades
         String [] cp = {"27000", "27100", "27250", "27260", "27018", "27140", "64000", "64610", "66220", "64989",
             "06700", "06140", "11560", "03100", "01219", "44100", "44630", "45040", "25000", "25240", "35000", 
             "35150", "76000", "72000", "97000", "78000", "31000", "37000", "20000", "22000"};
@@ -272,29 +275,20 @@ public class DatosAleatorios
         return String.format("%02d:%02d-%02d:%02d", horaInicio, minuto, horaFin, minuto);
     }
     
-    public String horaInicio()
-    {
-        int horaInicio = azar.nextInt(20 - 6 + 1) + 6;
-        
-        // Minutos: 00 o 30 (50% de probabilidad cada uno)
-        int minuto = azar.nextBoolean() ? 0 : 30;
-        
-        // Formatear para que en ambas partes solo sean dos números = ##:##-##:##
-        return String.format("%02d:%02d", horaInicio, minuto);
-    }
-    
-    public String horaFin()
-    {
-        int horaInicio = azar.nextInt(20 - 6 + 1) + 6;
-        
-        // Minutos: 00 o 30 (50% de probabilidad cada uno)
-        int minuto = azar.nextBoolean() ? 0 : 30;
-        
-        // La clase dura 2 horas
-        int horaFin = horaInicio + 2;
+    private LocalTime ultimaHoraInicio = LocalTime.of(8, 0);
+    private final DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("HH:mm");
 
-        // Formatear para que en ambas partes solo sean dos números = ##:##-##:##
-        return String.format("%02d:%02d",horaFin, minuto);
+    public String horaInicio() {
+        int hora = azar.nextInt(6, 20);
+        int minuto = azar.nextBoolean() ? 0 : 30;
+
+        ultimaHoraInicio = LocalTime.of(hora, minuto);
+        return ultimaHoraInicio.format(formatoHora);
+    }
+
+    public String horaFin() {
+        int duracion = 60 + azar.nextInt(5) * 15;
+        return ultimaHoraInicio.plusMinutes(duracion).format(formatoHora);
     }
     
     public String nombreCertificado()
