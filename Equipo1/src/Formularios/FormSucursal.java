@@ -494,6 +494,9 @@ public class FormSucursal extends javax.swing.JFrame {
         CreateDB cr = new CreateDB(con);
         cr.insertAllValues(StrongTable.sucursal.class, info);
         
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(StrongTable.sucursal.class));
+        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
@@ -512,6 +515,9 @@ public class FormSucursal extends javax.swing.JFrame {
         for(int i = 1; i < info.length; i++){
             up.updateTable(StrongTable.sucursal.class, i, info[i].toString(), 0, id);
         }
+        
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(StrongTable.sucursal.class));
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
@@ -538,6 +544,9 @@ public class FormSucursal extends javax.swing.JFrame {
                 dl.deleteValue(StrongTable.sucursal.class, 0, id);
             }
         }
+        
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(StrongTable.sucursal.class));
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_EliminarActionPerformed

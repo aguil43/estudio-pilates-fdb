@@ -402,6 +402,9 @@ public class FormPlayList extends javax.swing.JFrame {
         
         cr.insertAllValues(WeakTable.playlist.class, info);
         
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(WeakTable.playlist.class));
+        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 

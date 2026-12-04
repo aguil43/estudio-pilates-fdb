@@ -519,6 +519,9 @@ public class FormCertificacion extends javax.swing.JFrame {
             cr.insertAllValues(OtherTable.certificacion_clasificacion.class, new Object[]{id, clasificacion2});
         }
         
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(StrongTable.certificacion.class));
+        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
@@ -544,6 +547,9 @@ public class FormCertificacion extends javax.swing.JFrame {
             cr.insertAllValues(OtherTable.certificacion_clasificacion.class, new Object[]{id, clasificacion2});
         }
         
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(StrongTable.certificacion.class));
+        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
@@ -567,6 +573,9 @@ public class FormCertificacion extends javax.swing.JFrame {
                 dl.deleteValue(StrongTable.certificacion.class, 0, id);
             }
         }
+        
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(StrongTable.certificacion.class));
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_EliminarActionPerformed

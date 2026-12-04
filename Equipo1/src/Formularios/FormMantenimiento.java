@@ -400,6 +400,9 @@ public class FormMantenimiento extends javax.swing.JFrame {
         CreateDB cr = new CreateDB(con);
         cr.insertAllValues(WeakTable.mantenimiento.class, info);
         
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(WeakTable.mantenimiento.class));
+        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 

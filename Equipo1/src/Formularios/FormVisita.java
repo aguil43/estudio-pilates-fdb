@@ -388,6 +388,9 @@ public class FormVisita extends javax.swing.JFrame {
         CreateDB cr = new CreateDB(con);
         cr.insertAllValues(WeakTable.visita.class, info);
         
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(WeakTable.visita.class));
+        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 

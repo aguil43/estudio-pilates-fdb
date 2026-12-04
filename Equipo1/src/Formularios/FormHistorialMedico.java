@@ -518,6 +518,9 @@ public class FormHistorialMedico extends javax.swing.JFrame {
             cr.insertAllValues(OtherTable.historial_hospital.class, new Object[]{idCliente, idHistorial, hospital2});
         }
         
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(WeakTable.historial_medico.class));
+        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
@@ -560,6 +563,9 @@ public class FormHistorialMedico extends javax.swing.JFrame {
         if(hospital2 != null && !hospital2.equals("") && !hospital2.equals(hospital1)){
             cr.insertAllValues(OtherTable.historial_hospital.class, new Object[]{idCliente, idHistorial, hospital2});
         }
+        
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(WeakTable.historial_medico.class));
 
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed

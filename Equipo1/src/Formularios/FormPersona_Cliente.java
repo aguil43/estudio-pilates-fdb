@@ -14,12 +14,10 @@ import Tables.OtherTable;
 import Tables.StrongTable;
 import Utils.Opcion;
 import com.formdev.flatlaf.FlatLightLaf;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Random;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
-import java.util.Date;
 import javax.swing.JComboBox;
 
 /**
@@ -699,6 +697,10 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
             }
         }
         
+        ReadDB rd = new ReadDB(con);
+        ArrayList<Object[]> info = rd.readTableJoin(StrongTable.persona.class,new int[]{0, 1, 2, 3, 4, 5}, StrongTable.cliente.class, new int[]{1, 2, 3, 4, 5}, new int[]{0,0});
+        this.mostrarTabla(info);
+        
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
@@ -767,6 +769,10 @@ public class FormPersona_Cliente extends javax.swing.JFrame {
                 dl.deleteValue(StrongTable.persona.class, 0, id);
             }
         }
+        
+        ReadDB rd = new ReadDB(con);
+        ArrayList<Object[]> info = rd.readTableJoin(StrongTable.persona.class,new int[]{0, 1, 2, 3, 4, 5}, StrongTable.cliente.class, new int[]{1, 2, 3, 4, 5}, new int[]{0,0});
+        this.mostrarTabla(info);
         
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_EliminarActionPerformed

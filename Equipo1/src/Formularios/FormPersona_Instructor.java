@@ -760,6 +760,10 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
             cr.insertAllValues(OtherTable.instructor_certificacion.class, new Object[]{id, idCertificacion, validez, fechaCertificacion});
         }
         
+        ReadDB rd = new ReadDB(con);
+        ArrayList<Object[]> info = rd.readTableJoin(StrongTable.persona.class, new int[]{0, 1, 2, 3, 4, 5}, StrongTable.instructor.class, new int[]{1, 2, 3}, new int[]{0, 0});
+        mostrarTabla(info);
+        
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
@@ -792,6 +796,10 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
         for(int i = 1; i < instructor.length; i++){
             up.updateTable(StrongTable.instructor.class, i, instructor[i] != null ? instructor[i].toString() : null, 0, id);
         }
+        
+        ReadDB rd = new ReadDB(con);
+        ArrayList<Object[]> info = rd.readTableJoin(StrongTable.persona.class, new int[]{0, 1, 2, 3, 4, 5}, StrongTable.instructor.class, new int[]{1, 2, 3}, new int[]{0, 0});
+        mostrarTabla(info);
         
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
@@ -827,6 +835,10 @@ public class FormPersona_Instructor extends javax.swing.JFrame {
                 dl.deleteValue(StrongTable.persona.class, 0, id);
             }
         }
+        
+        ReadDB rd = new ReadDB(con);
+        ArrayList<Object[]> info = rd.readTableJoin(StrongTable.persona.class, new int[]{0, 1, 2, 3, 4, 5}, StrongTable.instructor.class, new int[]{1, 2, 3}, new int[]{0, 0});
+        mostrarTabla(info);
         
         this.jPanelDatosAdicionales.setVisible(false);
     }//GEN-LAST:event_jButton_EliminarActionPerformed

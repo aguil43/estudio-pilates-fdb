@@ -461,6 +461,9 @@ public class FormReservacion extends javax.swing.JFrame {
         CreateDB cr = new CreateDB(con);
         cr.insertAllValues(WeakTable.reservacion.class, info);
         
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(WeakTable.reservacion.class));
+        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 

@@ -443,6 +443,9 @@ public class FormMembresia extends javax.swing.JFrame {
         Object[] info = {id, tipo, costo};
         cr.insertAllValues(StrongTable.membresia.class, info);
         
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(StrongTable.membresia.class));
+        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
@@ -457,6 +460,9 @@ public class FormMembresia extends javax.swing.JFrame {
         for(int i = 1; i < info.length; i++){
             up.updateTable(StrongTable.membresia.class, i, info[i].toString(), 0, id);
         }
+        
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(StrongTable.membresia.class));
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
@@ -482,6 +488,9 @@ public class FormMembresia extends javax.swing.JFrame {
                 dl.deleteValue(StrongTable.membresia.class, 0, id);
             }
         }
+        
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(StrongTable.membresia.class));
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_EliminarActionPerformed

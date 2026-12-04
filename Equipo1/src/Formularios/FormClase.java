@@ -503,6 +503,9 @@ public class FormClase extends javax.swing.JFrame {
             cr.insertAllValues(OtherTable.clase_clasificacion.class, new Object[]{id, clasificacion2});
         }
         
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(StrongTable.clase.class));
+        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_GuardarActionPerformed
 
@@ -533,6 +536,9 @@ public class FormClase extends javax.swing.JFrame {
             cr.insertAllValues(OtherTable.clase_clasificacion.class, new Object[]{id, clasificacion2});
         }
         
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(StrongTable.clase.class));
+        
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_ActualizarActionPerformed
 
@@ -555,6 +561,9 @@ public class FormClase extends javax.swing.JFrame {
                 dl.deleteValue(StrongTable.clase.class, 0, id);
             }
         }
+        
+        ReadDB rd = new ReadDB(con);
+        mostrarTabla(rd.readTable(StrongTable.clase.class));
         
         this.jPanelDatos.setVisible(false);
     }//GEN-LAST:event_jButton_EliminarActionPerformed
