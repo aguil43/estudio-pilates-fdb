@@ -1,3 +1,6 @@
+// DULCE MARIA AYALA ORTEGA 25131000
+// PEDRO ALEJANDRO GARZA AGUILAR 25130754
+
 // ENTIDADES FUERTES
 PERSONA				( id(PK), prNom, sgNom, apPat, apMat, fechaNacimiento )
 MEMBRESIA			( id(PK), tipo, costoMensual )
@@ -30,4 +33,5 @@ HISTORIAL_HOSPITAL		( idCliente(PK, FK), idHistorial(PK, FK), hospital(PK) )
 // RELACIONES M:N
 CLIENTE_SESION			( idCliente(PK, FK), idClase(PK, FK), idSesion(PK, FK) )
 INSTRUCTOR_CERTIFICACION	( idInstructor(PK, FK), idCertificacion(PK, FK), validez, fechaCertificacion )
+
 
